@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="298" height="60" viewBox="0 0 298 60" role="img" aria-label="Instalar en Windows">
+  <defs>
+    <linearGradient id="blue" x2="1" y2=".6">
+      <stop stop-color="#006da9"/>
+      <stop offset="1" stop-color="#3644c7"/>
+    </linearGradient>
+  </defs>
+  <rect width="298" height="60" rx="15" fill="url(#blue)"/>
+  <path fill="white" d="M22 19h10v10H22zm12 0h10v10H34zM22 31h10v10H22zm12 0h10v10H34z"/>
+  <text x="60" y="37" fill="white" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="bold">Instalar en Windows</text>
+  <path d="M267 19v15m-6-6 6 6 6-6m-14 9v4h16v-4" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

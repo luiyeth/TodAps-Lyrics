@@ -1,8 +1,12 @@
 # TodAps Lyrics
 
+[![Instalar en Windows](docs/instalar-windows.svg)](https://github.com/luiyeth/TodAps-Lyrics/releases/download/v3.1.0/TodAps-Lyrics-3.1.0-Windows-x64.exe)
+
+**Gratis · Windows 10 y 11 · x64 · 56 MB**<br/>Abre el archivo `.exe` descargado y sigue el asistente. El instalador aún no tiene firma digital, por lo que Windows puede mostrar «Editor desconocido».
+
 Letras sincronizadas para Spotify y otros reproductores en Windows. La app lee la sesión multimedia del equipo y adapta los colores de cada tema a la portada del álbum.
 
-[Probar la demo](https://todaps.com/lyrics/#temas) · [Descargar para Windows](https://todaps.com/lyrics/#descarga) · [Guía de uso](docs/GUIA.md)
+[Probar la demo](https://todaps.com/lyrics/#temas) · [Descargar el instalador y verificar SHA-256](https://github.com/luiyeth/TodAps-Lyrics/releases/latest) · [Guía de uso](docs/GUIA.md)
 
 ![TodAps Lyrics con un vinilo y la carátula de la demo](docs/lyrics.jpg)
 
