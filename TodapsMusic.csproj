@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup>
+<TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+<OutputType>WinExe</OutputType><UseWindowsForms>true</UseWindowsForms>
+<Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings>
+<RuntimeIdentifier>win-x64</RuntimeIdentifier><SelfContained>true</SelfContained>
+<PublishSingleFile>true</PublishSingleFile><IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+<EnableCompressionInSingleFile>true</EnableCompressionInSingleFile><DebugType>none</DebugType>
+<RootNamespace>TodapsMusic</RootNamespace><AssemblyName>TodapsLyrics</AssemblyName><Product>TodAps Lyrics</Product><Title>TodAps Lyrics</Title><Company>TodAps</Company><Description>Letras sincronizadas para Windows</Description><Version>3.1.0</Version><ApplicationIcon>TodapsLyrics.ico</ApplicationIcon>
+</PropertyGroup>
+<ItemGroup><PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4370.26" />
+<PackageReference Include="NAudio.Wasapi" Version="2.2.1" />
+<EmbeddedResource Include="TodapsMusic.html" /><EmbeddedResource Include="LICENSE-*.txt" /></ItemGroup>
+<Target Name="OnlyWinFormsWebView" BeforeTargets="ResolveAssemblyReferences">
+  <ItemGroup>
+    <Reference Remove="@(Reference)" Condition="'%(Filename)' == 'Microsoft.Web.WebView2.Wpf'" />
+  </ItemGroup>
+</Target>
+</Project>
+
+

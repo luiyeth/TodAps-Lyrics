@@ -1,0 +1,20 @@
+﻿TodAps Lyrics   /   3.1.0
+Windows 10 (2004 o posterior) y Windows 11 · x64
+
+Para empezar
+Reproduce música en Spotify en esta PC. Si usas un navegador u otro reproductor, elige Windows · Auto. También puedes probar la demo o abrir audio y letras LRC desde tu equipo.
+
+Controles
+T cambia de tema. F o doble clic activa la pantalla completa. Esc regresa a la ventana. En Temas puedes ocultar la letra. Si la letra se adelanta, aumenta el ajuste de sincronización en Personalizar.
+
+Conexión y privacidad
+El instalador incluye .NET. Si falta Microsoft Edge WebView2, el asistente de Microsoft lo descargará e instalará con conexión a internet.
+
+Con Spotify o Windows · Auto, la aplicación envía título, artista, álbum y duración a LRCLIB para buscar letras. Si activas KuGou, también busca por título, artista y duración en ese servicio. Para mejorar las portadas de Spotify, consulta título y artista en Apple. La disponibilidad de letras y portadas depende de cada catálogo.
+
+El medidor de volumen funciona en tu equipo. TodAps no graba ni envía audio y no solicita tu contraseña de Spotify.
+
+Actualizaciones y desinstalación
+Cierra TodAps Lyrics antes de actualizar. Para quitarlo, busca TodAps Lyrics en Aplicaciones instaladas de Windows y elige Desinstalar. Las preferencias y la caché permanecen en %LOCALAPPDATA%\TodapsMusicLyrics.
+
+Las licencias de los componentes se incluyen en la carpeta Licencias.

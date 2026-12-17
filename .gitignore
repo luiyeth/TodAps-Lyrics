@@ -1,0 +1,14 @@
+bin/
+obj/
+dist/
+instalador/
+.vs/
+.vscode/
+*.user
+*.suo
+*.exe
+*.zip
+*.log
+*.png
+result.txt
+.env*

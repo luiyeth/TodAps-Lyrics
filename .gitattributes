@@ -1,0 +1,6 @@
+* text=auto
+*.cs text eol=lf
+*.html text eol=lf
+*.iss text eol=crlf
+*.ico binary
+*.jpg binary

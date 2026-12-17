@@ -1,0 +1,1706 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TodAps Lyrics · Letras en movimiento</title>
+<style>*{box-sizing:border-box}body{margin:0;overflow:hidden;color:white;background:#110e20;font:500 15px "Segoe UI Variable Display","Segoe UI",sans-serif;--a:#dcc2ff;--b:#ef739d;--c:#6864ff;--size:1;--cover:min(32vw,49vh);--type:min(3.65vw,6vh);user-select:none;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}button,select{border:0;outline:none;background:none;font:inherit;color:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;border-radius:99px;padding:11px;transition:background .24s,transform .36s cubic-bezier(.2,1.8,.4,1),color .22s}button:focus-visible,select:focus-visible{outline:2px solid white;outline-offset:2px}button:hover,.on{background:#ffffff1f}button:active{transform:scale(.9)}svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#sky,.haze,#grain{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}.haze{background:radial-gradient(ellipse at 38% 16%,transparent 8%,#0904132e 50%,#040316a0 105%),linear-gradient(100deg,#140c2414,transparent 30%,#0d091c55 69%)}#grain{opacity:.032;mix-blend-mode:screen}
+header,footer,.group,.row,.brand,.record,.stage{display:flex;align-items:center}.group{gap:9px}.row,header{justify-content:space-between}header,footer{position:fixed;z-index:4;transition:opacity .55s,translate .6s cubic-bezier(.16,.84,.26,1)}
+header{left:4vw;right:4vw;top:4.3vh}.brand{gap:11px;letter-spacing:-1.1px;font-weight:700;font-size:23px}.brand span{font-weight:400;color:#ffffffbf;margin-left:-5px}
+.logo{background:linear-gradient(140deg,#fff9,#fff1 40%),linear-gradient(130deg,#ff8b9d,#cd488d 44%,#7345cb);border-radius:29%;width:39px;height:39px;display:flex;align-items:center;justify-content:center;gap:2.5px;box-shadow:inset 0 1px 1px #fff9,0 6px 18px #23083933}.logo i,.meter i{width:3px;height:11px;border-radius:10px;background:white;transform:skew(-9deg)}.logo i:nth-child(2){height:19px}.logo i:nth-child(3){height:25px}.logo i:nth-child(4){height:17px}
+.glass,dialog{border:1px solid #ffffff40;background:linear-gradient(155deg,#ffffff29,#fff1 47%,#ffffff0c 74%,#fff2),#1b112219;box-shadow:inset 0 1px 1px #ffffff42,inset 0 -1px 1px #ffffff27,inset 1px 0 2px #ffffff27,0 9px 30px #04001624;backdrop-filter:saturate(145%) blur(20px);border-radius:100px}
+.glass{position:relative;isolation:isolate}.glass:before{content:"";position:absolute;inset:-1px;pointer-events:none;border-radius:inherit;background:radial-gradient(ellipse 145px 65px at var(--x,18%) 0,#fff3,transparent),linear-gradient(125deg,#ffffff3d,transparent 19%,transparent 85%,#ffffff24);z-index:-1}
+header .glass{height:45px;font-size:14px;font-weight:600}.source{padding:0 14px 0 17px;display:flex;align-items:center;gap:8px}.online.playing .source:after{content:"";order:-1;flex:none;width:7px;height:7px;box-shadow:0 0 12px #65ffac99;border-radius:50%;background:#73f7aa}.source svg{width:14px;height:14px}#source{position:absolute;inset:0;opacity:0;width:100%;height:100%}option{background:#271f35}#open{padding:0 18px}#settings{width:45px}#open svg{width:19px}
+.stage{position:fixed;inset:13% 6% 17% 8%;gap:8vw}.record{flex:none;flex-direction:column;width:var(--cover);position:relative;transition:scale .6s}
+#art{width:100%;aspect-ratio:1;position:relative;background:#39234a;border-radius:6.8%;box-shadow:0 26px 52px -10px #08021975,0 5px 12px #11082333;transition:scale .6s cubic-bezier(.24,.94,.4,1);overflow:hidden}
+#art img,#art canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#art:after{position:absolute;content:"";inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff33;pointer-events:none}
+@keyframes appear{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+.meta{width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:clamp(12px,3vh,40px);padding:0 2px}.meta>div{min-width:0}b,small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}b{font-weight:680;font-size:clamp(18px,2vw,42px);letter-spacing:-.04em}small{color:#fffd;font-size:clamp(14px,1.44vw,27px);margin-top:3px;letter-spacing:-.02em}
+.meter{height:30px;display:flex;gap:3px;align-items:center;padding-right:4px}.meter i{transform:none;height:5px;opacity:.9}.playing .meter i{animation:eq .83s alternate ease-in-out infinite}.meter i:nth-child(2){animation-delay:-.51s}.meter i:nth-child(3){animation-delay:-.28s}.meter i:nth-child(4){animation-delay:-.7s}.meter i:nth-child(5){animation-delay:-.14s}@keyframes eq{to{height:24px}}
+main{height:100%;position:relative;min-width:0;flex:1;overflow:hidden;mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent)}
+#verses{position:absolute;inset:0;display:flex;justify-content:center;flex-direction:column;align-items:start;gap:min(3.7vh,3vw);padding:0 2%}
+#line,.side{font-size:calc(var(--type)*var(--size));font-weight:720;line-height:1.145;letter-spacing:-.048em;overflow-wrap:anywhere;text-align:left;padding:0;display:block;flex:none;width:100%;text-wrap:balance}
+#line span{display:inline-block;max-width:100%;padding:0 .065em;margin:0 -.065em;color:transparent;background:linear-gradient(90deg,white var(--p),#ffffffa6 calc(var(--p) + 26%));background-clip:text;transition:transform .22s,text-shadow .22s}
+#line span.lit{text-shadow:0 0 24px #fff5}.side{color:#ffffff80;filter:blur(.48px);font-size:calc(var(--type)*.84*var(--size));transition:color .3s,filter .3s}.side:hover{background:none;filter:none;color:#fff}.side:empty{display:none}
+#above,#below{position:absolute;display:flex;flex-direction:column;gap:min(3.8vh,3vw);left:2%;right:2%}
+
+#launch{align-self:flex-start;background:#effff6;color:#18151d;padding:13px 22px;font-weight:650}
+footer.glass{position:fixed;bottom:5vh;width:min(86vw,1080px);left:50%;transform:translateX(-50%);padding:11px 19px;gap:2vw;justify-content:space-between}
+.controls{gap:6px}.controls button{padding:9px}.controls svg{fill:currentColor;stroke-width:1.35;width:23px;height:23px}#play{background:white;color:#20172b;width:48px;height:48px;box-shadow:0 4px 14px #16082529}#play:hover{transform:scale(1.06)}#play:active{transform:scale(.93)}
+.focus .stage #verses:has(#launch:not([hidden])){align-items:center}
+@media(min-width:851px){footer.glass{height:clamp(68px,8.5vh,96px)}.full footer.glass{width:min(78vw,1220px)}}
+.timeline{font-size:13px;letter-spacing:.01em;font-variant-numeric:tabular-nums;gap:13px;flex:1;min-width:100px;color:#fffe}.right{gap:3px}.right button{padding:9px}#vol{width:72px}.online :is(#vol,#mute){display:none}
+input{accent-color:white}input[type=range]{margin:0;cursor:pointer;width:100%;min-width:0}#seek{appearance:none;background:transparent;height:24px}
+#seek::-webkit-slider-runnable-track{border-radius:12px;height:5px;background:linear-gradient(90deg,#fff var(--t,0%),#ffffff43 var(--t,0%))}
+#seek::-webkit-slider-thumb{appearance:none;background:white;box-shadow:0 1px 5px #0002;border-radius:50%;width:12px;height:12px;margin-top:-3.5px;transition:scale .2s}#seek:hover::-webkit-slider-thumb{scale:1.25}
+#credit{position:fixed;bottom:1.45vh;left:50%;transform:translateX(-50%);font-size:12px;color:#ffffff96;cursor:pointer;transition:opacity .35s}
+#notice{position:fixed;bottom:20%;left:0;right:0;text-align:center;pointer-events:none;z-index:7}#notice span{display:inline-block;padding:14px 19px;background:#171426db;border-radius:22px}
+dialog{color:white;width:min(396px,94vw);max-height:91vh;padding:25px 27px;border-radius:31px;background:linear-gradient(155deg,#ffffff21,#ffffff04),#1a142ac7;scrollbar-width:thin;scrollbar-color:#fff4 transparent}dialog[open]{animation:appear .23s}dialog::backdrop{background:#0b041a45;backdrop-filter:blur(6px)}h2{font-size:24px;letter-spacing:-.05em;margin:0}dialog .pill,dialog .on{background:#fff2;padding:10px 15px}label{display:block;margin:16px 0 6px;font-size:14px}details{font-size:12px;white-space:pre-wrap;color:#fffd}summary{cursor:pointer;padding:15px 0}p{line-height:1.5;color:#fffd}
+.full{--cover:min(34vw,54vh);--type:min(3.85vw,6.5vh)}.full .stage{inset:10% 5% 12% 7%;gap:7vw}.full.idle{cursor:none}.idle header,.idle footer,.idle #credit{opacity:0;pointer-events:none}.idle header{translate:0 -28px}.idle footer{translate:0 32px}
+.focus .record{display:none}.focus .stage{inset:12% 10% 16%}.focus main,.focus .side,.focus #line{text-align:center}.focus #launch{align-self:center}.focus{--type:min(5.3vw,8vh)}
+#back{display:none}
+@media(max-aspect-ratio:11/10){body:not(.compact){--cover:min(32vw,29vh);--type:min(5vw,5.5vh)}.stage,.full .stage{flex-direction:column;gap:3vh;inset:13% 6% 16%}.record{width:90%;flex-direction:row;gap:4vw}#art{width:var(--cover);flex:none}.meta{margin:0;min-width:0}main{width:100%}#line,.side{text-align:center}#launch{align-self:center}}
+@media(max-width:850px),(max-height:560px){#mute,#vol,.brand span{display:none}footer.glass{width:94vw;gap:9px;padding:7px 11px}#credit{display:none}.right button,.controls button{padding:6px}.timeline{gap:5px;font-size:11px}header{top:2vh}.stage,.full .stage{top:16%;bottom:21%}.right,.controls{gap:0}#play{width:37px;height:37px}#open{font-size:0;gap:0;padding:0 12px}.brand{font-size:18px}#settings,header .glass{height:39px}.meta{margin-top:9px}}
+@media(max-width:620px){.brand{font-size:0;gap:0}#layout{display:none}.group{gap:3px}.controls svg,.right svg{width:18px;height:18px}}
+.compact header,.compact footer,.compact #credit,.compact .record,.compact .side,.compact #launch,.compact #notice{display:none}.compact .stage{inset:0 6%;cursor:move}.compact main{mask:none}.compact #line{font-size:calc(25vh * var(--size));text-align:center}.compact #back{display:flex;position:fixed;right:5px;top:5px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#themes{padding:0 16px}#themes svg{width:19px}#gallery{width:min(620px,95vw);padding:24px}#gallery p{font-size:14px;margin:4px 0 16px}
+#cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#cards button{display:block;text-align:left;border-radius:20px;padding:7px 7px 12px;background:#ffffff0c;border:1px solid #ffffff20;position:relative}
+#cards button:hover{background:#fff2;transform:translateY(-2px)}#cards [aria-pressed=true]{border-color:#fffd;background:#fff2}#cards [aria-pressed=true]:after{content:'✓';position:absolute;top:14px;right:14px;background:white;color:#1e1437;border-radius:50%;width:22px;text-align:center;line-height:22px}
+#cards b{font-size:17px;letter-spacing:-.025em;margin:8px 6px 2px}#cards small{font-size:12px;margin:0 6px;white-space:normal;color:#ddd6eb}
+.sample{height:clamp(66px,14vh,136px);border-radius:14px;display:flex;align-items:center;justify-content:center;overflow:hidden;letter-spacing:-.055em;font-weight:850;font-size:26px;background:linear-gradient(145deg,#a35380,#322570)}
+.sample i{width:29%;aspect-ratio:1;background:radial-gradient(circle at 63% 38%,#fff6da 0 18%,transparent 19%),linear-gradient(#473394,#fa887a 60%,#38163d 61%);border-radius:9px;box-shadow:0 7px 20px #20123266;margin-right:12px}
+.sample.classic{font-size:18px;line-height:1.25;text-shadow:0 21px #ffffff52,0 -21px #ffffff52}
+.sample.pop{background:linear-gradient(125deg,#0f145d,#2823de);color:#ccff40;font-size:32px}
+.sample.tunnel{background:radial-gradient(ellipse at 72% 95%,var(--c),transparent 72%),linear-gradient(115deg,var(--b),color-mix(in srgb,var(--b) 25%,black));color:white;flex-direction:column;line-height:1}
+.sample.tunnel span:first-child{font-size:12px;opacity:.55;transform:translateX(18px)}.sample.tunnel span:last-child{font-size:36px;filter:blur(3px);opacity:.7;transform:translateX(-24px)}
+.sample.mix{background:linear-gradient(115deg,#210042,#ff4886 49.5%,#12081b 50%,#2d1640);font-style:italic;font-size:30px}
+#scene{position:fixed;inset:0;pointer-events:none;overflow:hidden;display:none;isolation:isolate;--paper:#161d99;--ink:#ccff42;--mist:#baebff}
+body[data-fx] #scene{display:block}body[data-fx] .stage{visibility:hidden}body[data-fx] #grain{z-index:2}body[data-fx] #credit{z-index:3}
+#scene:before,#scene:after{position:absolute;inset:0;content:"";z-index:-1;pointer-events:none}
+
+[data-fx=pop] #scene:after{background:radial-gradient(ellipse at 22% 5%,color-mix(in srgb,var(--b) 30%,transparent),transparent 62%);opacity:.38}
+#burst,#depth{position:absolute;inset:0;display:none}
+[data-fx=pop] #burst{display:flex;align-items:center;justify-content:center;padding:0 8vw 4vh}
+#phrase{width:100%;text-align:center;line-height:1.06;letter-spacing:-.027em;font-weight:900;font-family:"Segoe UI Black","Arial Black","Segoe UI",sans-serif;text-wrap:balance;color:var(--ink);overflow-wrap:anywhere}
+#phrase span{display:inline-block;max-width:100%;transform-origin:center 82%;will-change:transform}
+#phrase svg{height:1.14em;width:1.14em;vertical-align:-.21em;stroke:none;fill:#fff;fill-rule:evenodd;margin-inline:.09em;overflow:visible;transform-origin:50% 60%}
+[data-fx=tunnel] #depth{display:block}#depth span{position:absolute;top:47%;left:50%;font:900 min(10vw,17vh)/1 "Segoe UI Black","Segoe UI",sans-serif;letter-spacing:-.026em;white-space:nowrap;will-change:transform,opacity;transform-origin:center}
+#tunnelSky{display:none;position:absolute;inset:-3px;overflow:hidden}
+[data-fx=tunnel] #tunnelSky{display:block}
+#tunnelSky canvas{position:absolute;width:100%;height:100%;inset:0}
+#fxLabel{position:absolute;left:50%;translate:-50% 0;bottom:calc(5vh + clamp(68px,8.5vh,96px) + 2vh);font-size:13px;font-weight:600;letter-spacing:.015em;color:#ffffffab;max-width:80%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:opacity .35s}.idle #fxLabel{opacity:0}
+@media(max-width:810px){#themes{font-size:0;gap:0;padding:0 10px}#cards small{font-size:11px}#gallery{padding:16px}.sample{font-size:20px}.sample.pop,.sample.mix{font-size:23px}}
+@media(max-height:555px){#fxLabel{display:none}#gallery p{display:none}#cards small{display:none}}
+
+#gallery{width:min(790px,95vw)}
+#cards{grid-template-columns:repeat(4,1fr)}
+#cards button{min-width:0}#cards .sample{font-size:clamp(15px,2vw,22px);height:clamp(78px,14vh,128px)}
+#cards .sample.classic{font-size:14px}#cards small{min-height:34px;line-height:1.36}
+#cards .disc{background:radial-gradient(circle,#211b28 2%,#ffb36c 3% 11%,#100c15 12%,#575461 13%,#16101a 22%,#3d3649 31%,#111018 32% 38%,transparent 39%),linear-gradient(125deg,#c46939,#46123c)}
+.sample.orbit{background:repeating-radial-gradient(ellipse at center,#bd99ff88 0 1px,transparent 2px 13px),#180c30;font-weight:300;letter-spacing:.14em}
+.sample.movie{background:linear-gradient(15deg,#100918 15%,transparent),radial-gradient(circle at 64% 44%,#ffebc4 0 10%,transparent 11%),linear-gradient(#622848,#fc9e67 62%,#322239 63%);align-items:end;justify-content:start;padding:12px}
+@media(max-width:690px){#cards{grid-template-columns:1fr 1fr}}
+#feature{display:none;position:absolute;inset:0;overflow:hidden}
+:is([data-fx=disc],[data-fx=movie],[data-fx=orbit]) #feature{display:block}
+#decor,#backArt,#backArt>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#backArt,#vinyl{display:none}
+#vinyl{position:absolute;top:47%;left:24%;translate:-50% -50%;width:min(34vw,58vh);aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#fff1 0 .45px,#0000 .8px 3px),conic-gradient(from 14deg,#08080c,#494650,#141219 19%,#050508 28%,#282631 31%,#040408 40%,#17151d,#55515d,#17151e 69%,#07060d 75%,#383645 79%,#05060b 86%,#08080c);box-shadow:0 32px 65px #04030b99,0 0 0 1px #fff5,inset 0 0 0 6px #09090c}
+#vinyl>*{position:absolute;width:88%;height:88%;top:6%;left:6%;border-radius:100%;object-fit:cover;box-shadow:0 0 0 4px #101018,0 0 0 5px #ffffff29}
+#vinyl:after{content:"";position:absolute;inset:48.9%;background:#17141d;box-shadow:0 0 0 2px #ffffff99;border-radius:50%}
+#scripted{position:absolute;inset:17% 9% 23%;display:flex;justify-content:center;flex-direction:column;align-items:center;text-align:center}
+#cue{font-size:calc(min(6.9vw,12vh)*var(--size));font-weight:740;letter-spacing:-.055em;line-height:1.08;text-wrap:balance;overflow-wrap:anywhere;width:100%;color:white;text-shadow:0 3px 30px #0004}
+#cue span{display:inline-block;max-width:100%;transition:color .17s,opacity .22s,transform .2s}
+#hintLine{margin-top:2.4vh;font-size:min(2.4vw,4vh);font-weight:550;letter-spacing:-.025em;color:#fffa;width:100%;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+[data-fx=disc] #vinyl{display:block}
+[data-fx=disc] #scripted{left:47%;right:7%;align-items:start;text-align:left}
+[data-fx=disc] #cue{font-size:calc(min(5.2vw,10vh)*var(--size))}
+[data-fx=movie] #backArt{display:block;transform:scale(1.06);transform-origin:55% 45%}
+[data-fx=movie] #backArt:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#040308f5 4%,#0604108c 48%,#08040b20 80%,#03030877),linear-gradient(80deg,color-mix(in srgb,var(--c) 52%,#06030980),transparent 75%)}
+[data-fx=movie] #scripted{align-items:start;text-align:left;justify-content:end;inset:19% 17% 27% 8%}
+[data-fx=movie] #cue{font-size:calc(min(6vw,11vh)*var(--size));font-weight:650}
+[data-fx=movie] #cue:before{content:"";display:block;height:5px;width:1.2em;background:var(--a);margin-bottom:2.4vh;border-radius:6px}
+[data-fx=orbit] #cue{font-size:calc(min(5vw,9vh)*var(--size));font-weight:350;letter-spacing:.035em;text-transform:uppercase}
+[data-fx=orbit] #scripted{left:20%;right:20%}
+:is([data-fx=orbit],[data-fx=movie]) #hintLine{display:none}
+
+
+
+
+
+
+#fxLabel{max-width:70%}
+@media(max-aspect-ratio:1/1){[data-fx=disc] #vinyl{top:30%;left:50%;width:min(42vw,31vh)}[data-fx=disc] #scripted{inset:49% 8% 20%;text-align:center}[data-fx=disc] #cue{font-size:calc(6.4vw*var(--size))}[data-fx=orbit] #scripted{left:10%;right:10%}}
+
+[data-fx=tunnel] #depth span{color:var(--a)}
+[data-fx=pop] #scene:before{background:radial-gradient(ellipse at 72% 68%,var(--paper),var(--edge) 98%)}
+[data-fx=disc] #scene:before{background:linear-gradient(110deg,color-mix(in srgb,var(--b) 70%,#141423),color-mix(in srgb,var(--c) 46%,#0d0d14))}
+
+[data-fx=orbit] #scripted{display:none}
+[data-fx=orbit] #decor{background:#010105}
+[data-fx=orbit] ~ #grain,body[data-fx=orbit] #grain{opacity:.012}
+.sample.orbit{color:white;text-shadow:0 0 8px black;font-weight:700;letter-spacing:0;background:radial-gradient(circle at center,#020206 5%,color-mix(in srgb,var(--b) 50%,black) 25%,var(--a) 30%,#100917 33%,black 58%)}
+.sample.disc{background:radial-gradient(circle,#0c0a0c 2%,var(--a) 3%,var(--b) 21%,var(--c) 33%,#16121a 34% 38%,transparent 39%),linear-gradient(130deg,var(--c),#111)}
+#quality{font-size:13px;color:#fffd;background:#fff1;border-radius:14px;padding:12px}
+#cards .sample.pop{color:var(--a);background:color-mix(in srgb,var(--c) 48%,black)}
+#cards .sample.mix{background:linear-gradient(115deg,var(--b),var(--c) 49.5%,#06040c 50%,var(--c))}
+#cards .sample.classic{background:linear-gradient(145deg,var(--b),var(--c))}
+#vinyl>*{image-rendering:auto}#art img,#backArt img{image-rendering:auto}
+#decor{display:none}[data-fx=orbit] #decor{display:block}
+#cards button:nth-child(4){order:2;grid-column:span 2}#cards .sample.mix{background:linear-gradient(120deg,var(--c),var(--b) 51%,#05050e 51%,var(--c))}
+#cards .sample.disc{background:radial-gradient(circle,#09070c 2%,var(--a) 3%,var(--b) 23%,var(--c) 33%,#111016 34% 38%,transparent 39%),linear-gradient(125deg,var(--c),#0a0b12)}
+#cards .sample.movie{background:linear-gradient(15deg,#100918 15%,transparent),radial-gradient(circle at 64% 44%,var(--a) 0 10%,transparent 11%),linear-gradient(var(--c),var(--b) 62%,#241e28 63%)}
+#flight{display:none;position:absolute;inset:0;isolation:isolate;overflow:hidden}
+[data-fx=orbit] #flight{display:block}
+#flight>div{position:absolute;top:50%;left:50%;font:680 92px/1.14 "Segoe UI Variable Display","Segoe UI",sans-serif;letter-spacing:-.048em;white-space:nowrap;will-change:transform,opacity;transform-origin:50% 50%}
+#flight span{display:inline-block;transition:color .1s,text-shadow .16s}
+#scripted,#phrase,#verses{will-change:translate}#cue{transform-origin:left center}
+#cards .sample.orbit{color:white;letter-spacing:.09em;font-size:16px;text-shadow:0 0 12px var(--a);background:radial-gradient(1.4px 1.4px at 14px 6px,#fffd,transparent) 0 0/29px 23px,radial-gradient(1.4px 1.4px at 8px 4px,var(--a),transparent) 0 0/17px 31px,linear-gradient(145deg,#02020a 15%,color-mix(in srgb,var(--b) 42%,#010105),#040417 72%)}
+
+#interlude{display:none;position:absolute;inset:15% 7% 22%;align-items:center;justify-content:center;text-align:center;flex-direction:column;gap:min(2.1vh,22px);z-index:4;pointer-events:none}
+body.interlude[data-fx] #interlude{display:flex}
+body.interlude :is(#burst,#depth span,#flight,#scripted,#fxLabel){display:none!important}
+#floatArt{height:min(31vh,31vw);aspect-ratio:1;position:relative;border-radius:9%;box-shadow:0 18px 55px #0007,inset 0 0 0 1px #fff3;flex:none}
+#floatArt>*{border-radius:inherit;width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+#floatArt:before{position:absolute;content:"";inset:-16%;border-radius:50%;background:linear-gradient(100deg,var(--b),var(--c));z-index:-1;filter:blur(48px);opacity:.48}
+#restTitle,#restArtist{max-width:100%;line-height:1.12;overflow-wrap:anywhere;white-space:normal;text-wrap:balance}
+#restTitle{font-size:min(5.5vw,7vh);font-weight:720;letter-spacing:-.045em;text-shadow:0 4px 30px #0006}
+#restArtist{font-size:min(2.4vw,3.6vh);font-weight:500;margin:0;color:#fffd}
+[data-fx=disc] #interlude{left:47%;align-items:start;text-align:left}
+[data-fx=movie] #interlude{inset:16% 8% 27%;justify-content:end;align-items:start;text-align:left}
+:is([data-fx=disc],[data-fx=movie],[data-fx=pop]) #floatArt{display:none}
+[data-fx=pop] #restTitle{font-size:min(12vw,18vh);font-family:"Segoe UI Black","Segoe UI",sans-serif;color:var(--ink);letter-spacing:-.055em}
+[data-fx=pop] #restArtist{color:var(--ink);font-weight:650;font-size:min(4vw,5.5vh)}
+[data-fx=orbit] #floatArt{box-shadow:0 0 0 1px #fff4,0 0 70px color-mix(in srgb,var(--b) 44%,transparent)}
+[data-fx=tunnel] #interlude{perspective:900px}
+.interlude:not([data-fx]) .meta{visibility:hidden}.interlude:not([data-fx]) .record{translate:0 4vh}#prismRest{display:none;position:absolute;inset:6% 4%;align-items:start;justify-content:center;gap:3vh;flex-direction:column}
+.interlude:not(.compact):not([data-fx]) #prismRest{display:flex}
+.interlude:not(.compact) #verses{visibility:hidden}
+#prismText{font-size:min(4vw,7vh);font-weight:720;line-height:1.16;letter-spacing:-.045em;overflow-wrap:anywhere;max-width:100%;text-wrap:balance}
+#prismText small{font-size:.51em;letter-spacing:-.02em;color:#fffb}
+.focus #prismRest{align-items:center;text-align:center}
+.flowbars{display:flex;height:clamp(18px,4.6vh,60px);gap:clamp(2px,.27vw,5px);align-items:center;justify-content:center}
+.flowbars i{width:clamp(2px,.27vw,6px);height:100%;border-radius:20px;display:block;background:linear-gradient(var(--a),color-mix(in srgb,var(--b) 54%,white));transform-origin:center}
+[data-fx=pop] .flowbars i{background:var(--ink)}
+
+@media(max-aspect-ratio:1/1){[data-fx=disc] #interlude{inset:48% 9% 19%;align-items:center;text-align:center}#prismRest{align-items:center;text-align:center}#prismText{font-size:min(7vw,6vh)}}
+@media(max-aspect-ratio:11/10){.interlude:not([data-fx]) .meta{visibility:visible}.interlude:not([data-fx]) .record{translate:0}.interlude #prismText{display:none}.interlude.focus #prismText{display:block}.interlude #prismRest{align-items:center}}
+
+#vinyl:after{display:none}
+#mechanism{display:none;position:absolute;top:47%;left:24%;translate:-50% -50%;width:min(34vw,58vh);aspect-ratio:1;pointer-events:none}
+[data-fx=disc] #mechanism{display:block}
+#mechanism svg{display:block;width:100%;height:100%;overflow:visible;stroke:none;fill:none}
+#pickup{transform-origin:405px 47px;transform:rotate(-15deg);transition:transform .63s cubic-bezier(.25,.72,.22,1)}
+.playing #pickup{transform:rotate(var(--arm,-4deg))}
+@media(max-aspect-ratio:1/1){#mechanism{top:30%;left:50%;width:min(42vw,31vh)}}
+
+.brand svg{width:39px;height:39px;stroke:none}
+:root{view-transition-name:none}
+body:not([data-fx]) main,body.interlude[data-fx] #interlude,
+body:not(.interlude)[data-fx=orbit] #flight,body:not(.interlude)[data-fx=pop] #burst,
+body:not(.interlude)[data-fx=tunnel] #depth,body:not(.interlude):is([data-fx=movie],[data-fx=disc]) #scripted{view-transition-name:words}
+::view-transition-group(words){z-index:1;animation-duration:.68s}
+::view-transition-old(words){animation:wordsOut .32s ease-in both}
+::view-transition-new(words){animation:wordsIn .5s .24s ease-out both}
+@keyframes wordsOut{to{transform:translateY(-12px);opacity:0;filter:blur(6px)}}
+@keyframes wordsIn{from{transform:translateY(12px);opacity:0;filter:blur(6px)}}
+body[data-fx] #scene,body:not([data-fx]) .stage{view-transition-name:music}
+::view-transition-group(music){animation-duration:.84s;animation-timing-function:cubic-bezier(.36,0,.2,1)}
+::view-transition-old(music){animation:leaveSong .84s cubic-bezier(.36,0,.2,1) both;mix-blend-mode:plus-lighter}
+::view-transition-new(music){animation:enterSong .84s cubic-bezier(.36,0,.2,1) both;mix-blend-mode:plus-lighter}
+@keyframes enterSong{from{opacity:0}}
+@keyframes leaveSong{to{opacity:0}}
+#displayMode{display:flex;background:#08091070;border:1px solid #ffffff21;padding:4px;border-radius:24px;gap:4px;margin:10px 0}
+#displayMode button{flex:1;padding:9px;font-size:14px;font-weight:650}
+#displayMode [aria-pressed=true]{background:#fff;color:#12131a;box-shadow:0 2px 6px #0002}
+.artOnly #layout{display:none}
+[data-fx=pop] #floatArt{display:block;height:min(25vh,32vw)}
+[data-fx=pop] #restTitle{font-size:min(7vw,10vh)}
+#sky{filter:saturate(1.27)}
+[data-fx=disc] #scene:before{filter:saturate(1.32)}
+#vinyl>*{filter:saturate(1.1)}
+#flight svg{fill:#fff;fill-rule:evenodd;stroke:none;width:.95em;height:.95em;vertical-align:-.13em;margin-inline:.13em;filter:drop-shadow(0 0 .06em #ffffff60)}
+#phrase{line-height:1.19}
+#phrase span{will-change:auto}
+#phrase span.sung{color:#fff!important;-webkit-text-stroke:0!important;text-shadow:0 0 .085em #ffffff52,0 .02em .08em #0004!important}
+#line,.side{transform-origin:left center}
+.focus #line,.focus .side{transform-origin:center}
+@media(max-aspect-ratio:11/10){#line,.side{transform-origin:center}}
+#verses .side{filter:none}
+.full header,.full footer{transition-duration:.24s}
+#platter{transform-origin:200px 200px}
+#flight span{transition:opacity .2s,text-shadow .19s}
+@media(prefers-reduced-motion:reduce){#pickup{transition:none}}
+#depth span svg{width:.94em;height:.94em;vertical-align:-.085em;margin-inline:.12em;fill:white;stroke:none;fill-rule:evenodd;filter:drop-shadow(0 0 .095em var(--b))}
+/* Home when there is no media session */
+#home{display:none}
+.awaiting:not(.compact) :is(.stage,footer,#credit){visibility:hidden}
+.awaiting:not(.compact) #home{display:flex;position:fixed;inset:16% 3% 8%;flex-direction:column;align-items:center;justify-content:center;text-align:center;animation:appear .45s .28s backwards}
+#home h1{font:750 clamp(34px,5.4vw,84px)/1.08 "Segoe UI",sans-serif;letter-spacing:-.055em;margin:0;text-wrap:balance}
+#home p{font-size:clamp(15px,1.6vw,21px);color:#ffffffe0;max-width:40ch;margin:16px auto 32px;text-wrap:balance}
+#home .group{justify-content:center;flex-wrap:wrap;gap:12px}
+#home button{height:48px;padding:0 24px;font-weight:650;font-size:15px}
+#home .primary{background:white;color:#171525}
+#signal{display:flex;align-items:center;gap:5px;height:65px;margin-bottom:24px}
+#signal i{height:var(--h);width:7px;border-radius:8px;background:#fff;box-shadow:0 0 20px #ffffff56;animation:tuneIn 1.5s ease-in-out infinite alternate}
+#signal i:nth-child(even){animation-delay:-.9s}
+@keyframes tuneIn{to{transform:scaleY(.52);opacity:.68}}
+#panel output{float:right;font-variant-numeric:tabular-nums;color:#fff}
+#panel .pill{margin-top:18px;width:100%}
+:focus-visible,.source:focus-within{outline:3px solid white;outline-offset:3px}
+@media(max-height:480px){#signal{display:none}#home p{margin:10px auto 16px}#home h1{font-size:32px}}
+@media(prefers-reduced-motion:reduce){#signal i,#home{animation:none!important}}
+</style>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs id="filters"></defs></svg>
+<canvas id="sky"></canvas><div class="haze"></div><div id="grain"></div>
+<section id="home">
+<div id="signal" aria-hidden="true"><i style="--h:17px"></i><i style="--h:33px"></i><i style="--h:54px"></i><i style="--h:36px"></i><i style="--h:61px"></i><i style="--h:43px"></i><i style="--h:24px"></i><i style="--h:36px"></i><i style="--h:16px"></i></div>
+<h1>Tu música, en palabras</h1>
+<p id="homeHint"></p><div class="group"><button class="primary" id="startMusic">Abrir Spotify</button><button class="glass" id="sample">Probar la demo</button></div>
+</section><header><div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="39" height="39" aria-hidden="true">
+<defs><linearGradient id="sea" x2=".26" y2="1"><stop stop-color="#15ceff"/><stop offset=".55" stop-color="#00a8e2"/><stop offset="1" stop-color="#0177be"/></linearGradient></defs>
+<rect width="128" height="128" rx="30" fill="url(#sea)"/>
+<g fill="white">
+<path d="M14 90 41 36Q42 34 45 34H60L31 94H17Q12 94 14 90Z"/>
+<rect x="39" y="81" width="8" height="13" rx="4"/>
+<rect x="50.2" y="65" width="8" height="29" rx="4"/>
+<rect x="61.4" y="48" width="8" height="46" rx="4"/>
+<rect x="72.6" y="32" width="8" height="62" rx="4"/>
+<rect x="83.8" y="48" width="8" height="46" rx="4"/>
+<rect x="95" y="65" width="8" height="29" rx="4"/>
+<rect x="106.19999999999999" y="81" width="8" height="13" rx="4"/>
+</g></svg>TodAps<span>Lyrics</span></div>
+<div class="group"><div class="glass source"><span id="sourceName">Spotify</span><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg><select id="source" aria-label="Fuente"><option value="spotify">Spotify</option><option value="auto">Windows · Auto</option><option value="local">Archivos y demo</option></select></div><button id="themes" class="glass" data-i="themes">Temas</button><button id="open" class="glass" title="Abrir música y letras" data-i="folder">Abrir</button><button class="glass" id="settings" title="Personalizar" data-i="sliders"></button></div></header>
+<div id="scene" aria-hidden="true"><div id="feature"><canvas id="decor"></canvas><div id="flight"></div><div id="backArt"></div><div id="vinyl"></div><div id="mechanism" aria-hidden="true">
+<svg viewBox="0 0 400 400">
+<defs>
+ <linearGradient id="alloy" x1="0" y1="0" x2=".95" y2=".25"><stop stop-color="#11121a"/><stop offset=".14" stop-color="#808590"/><stop offset=".32" stop-color="#f7f6ed"/><stop offset=".52" stop-color="#b3b9bd"/><stop offset=".68" stop-color="#48474f"/><stop offset=".92" stop-color="#c4c5c9"/><stop offset="1" stop-color="#373840"/></linearGradient>
+ <linearGradient id="carbon" x1="0" x2="1" y2=".2"><stop stop-color="#080811"/><stop offset=".3" stop-color="#44434b"/><stop offset=".63" stop-color="#232329"/><stop offset="1" stop-color="#090a0d"/></linearGradient>
+ <radialGradient id="pin" cx=".34" cy=".2" r=".83"><stop stop-color="white"/><stop offset=".33" stop-color="#c6c9cb"/><stop offset=".69" stop-color="#6a6b72"/><stop offset="1" stop-color="#16161a"/></radialGradient>
+ <linearGradient id="shine" x1=".1" y1=".8" x2=".9" y2=".2"><stop stop-color="#ffffff00"/><stop offset=".45" stop-color="#ffffff00"/><stop offset=".64" stop-color="#ffffff12"/><stop offset=".83" stop-color="#ffffff00"/></linearGradient>
+</defs>
+<g id="platter"><circle cx="200" cy="200" r="199" fill="url(#shine)" stroke="#ffffff50" stroke-width=".8"/>
+<g stroke="#ffffff32" stroke-width=".55" fill="none"><circle cx="200" cy="200" r="196"/><circle cx="200" cy="200" r="192"/><circle cx="200" cy="200" r="186"/><circle cx="200" cy="200" r="181"/></g>
+<g transform="translate(200 200)">
+ <circle r="30" stroke="#05050963" stroke-width="2"/><circle r="28.4" stroke="#ffffff4d" stroke-width="1" fill="#0002"/>
+ <circle r="20" fill="#0c0b118f" stroke="#ffffff63" stroke-width=".8"/>
+ <circle r="15" fill="url(#carbon)" stroke="#15151c" stroke-width="1.4"/>
+ <circle r="12.5" fill="url(#alloy)" stroke="#ffffff75" stroke-width=".55"/>
+ <circle r="9.3" fill="#12131b" stroke="#232327" stroke-width=".8"/>
+ <circle r="6.4" fill="url(#pin)" stroke="#999" stroke-width=".6"/>
+</g>
+</g><g style="filter:drop-shadow(2px 6px 5px #0009)">
+ <circle cx="405" cy="47" r="29" fill="url(#carbon)" stroke="#08080c" stroke-width="2"/>
+ <circle cx="405" cy="47" r="24" fill="url(#alloy)" stroke="#f2f4ff88" stroke-width=".7"/>
+ <circle cx="405" cy="47" r="20" fill="#131319"/>
+ <g id="pickup">
+  <path d="M405 13V157 Q405 179 394 194L387 205" fill="none" stroke="#08090d" stroke-width="10"/>
+  <path d="M405 13V157 Q405 179 394 194L387 205" fill="none" stroke="#777b82" stroke-width="7.5"/>
+  <path d="M404 13V157 Q404 179 393 194L386 205" fill="none" stroke="#faf9f4" stroke-width="2.5"/>
+  <path d="M407 13V157 Q407 179 396 194L389 205" fill="none" stroke="#d2d4d7" stroke-width="1"/>
+  <rect x="393" y="4" rx="3" width="24" height="19" fill="url(#carbon)" stroke="#0f1015"/>
+  <rect x="393" y="9" width="24" height="3" fill="url(#alloy)" stroke="none"/>
+  <rect x="398" y="38" width="14" height="41" rx="3" fill="url(#carbon)" stroke="#15161e"/>
+  <rect x="398" y="73" width="14" height="3" fill="url(#alloy)" stroke="none"/>
+  <circle cx="405" cy="47" r="14.5" fill="url(#pin)" stroke="#282833" stroke-width="1.5"/>
+  <circle cx="405" cy="47" r="10" fill="url(#carbon)" stroke="#151515"/>
+  <circle cx="405" cy="47" r="4.1" fill="url(#alloy)" stroke="none"/>
+  <g transform="translate(395 194) rotate(24)">
+   <rect x="-6" y="-6" width="12" height="14" fill="url(#alloy)" stroke="#15161c" stroke-width="1"/>
+   <path d="M8 19h19l4 -3" fill="none" stroke="url(#alloy)" stroke-width="3.5"/>
+   <path d="M-9 4H9L11 27 6 37H-6L-11 27Z" fill="url(#carbon)" stroke="#0c0c10" stroke-width="1.5"/>
+   <rect x="-7" y="27" width="14" height="6" rx="1.4" fill="var(--a)" stroke="none"/>
+   <path d="M-5 12V21M0 12V21M5 12V21" stroke="#05070c" stroke-width="2.6"/>
+   <circle cx="-5" cy="8" r="1.3" fill="#eee" stroke="none"/><circle cx="5" cy="8" r="1.3" fill="#eee" stroke="none"/>
+  </g>
+ </g>
+</g>
+</svg></div><div id="scripted"><div id="cue"></div><div id="hintLine"></div></div></div><div id="burst"><div id="phrase"></div></div><div id="tunnelSky"><canvas id="trail"></canvas><canvas id="streaks"></canvas></div><div id="depth"></div><div id="interlude"><div id="floatArt"></div><b id="restTitle"></b><small id="restArtist"></small><div class="flowbars"></div></div><div id="fxLabel"></div></div>
+<dialog id="gallery"><div class="row"><h2>Temas</h2><button title="Cerrar" data-i="close"></button></div><div id="displayMode" role="group" aria-label="Mostrar en todos los temas"><button id="withText">Con letra</button><button id="withoutText">Sin letra</button></div><p>Aplica a todos los temas. Pulsa T para cambiar de tema.</p>
+<div id="cards">
+<button><div class="sample classic"><i></i>Medianoche</div><b>Cristal</b><small>Portada y versos en movimiento</small></button>
+<button><div class="sample pop">Latidos ♡</div><b>Cartel</b><small>Color intenso y dibujos al cantar</small></button>
+<button><div class="sample tunnel"><span>en</span><span>el</span><span>aire</span></div><b>Túnel</b><small>Palabras en profundidad y color envolvente</small></button>
+<button><div class="sample mix">A tu ritmo</div><b>Mezcla</b><small>Seis estilos con cambios por frase</small></button>
+<button><div class="sample disc"></div><b>Vinilo</b><small>Disco giratorio con brazo y aguja</small></button>
+<button><div class="sample orbit">COSMO</div><b>Cosmo</b><small>Viaje entre estrellas y frases flotantes</small></button>
+<button><div class="sample movie">Cine</div><b>Cine</b><small>La carátula ocupa toda la pantalla</small></button></div><button id="tryTheme" class="pill" style="margin:15px auto 0">Probar con la demo</button></dialog><section class="stage">
+<div class="record"><div id="art" title="Doble clic para pantalla completa"></div><div class="meta"><div><b id="song">Luz de medianoche</b><small id="artist">TodAps Lyrics · Demo instrumental</small></div><div class="meter"><i></i><i></i><i></i><i></i><i></i></div></div></div>
+<main><div id="prismRest"><div id="prismText"></div><div class="flowbars"></div></div><div id="verses"><div id="above"><button class="side" id="earlier"></button><button class="side" id="before"></button></div><div id="line"></div><div id="below"><button class="side" id="after"></button><button class="side" id="later"></button><button class="side" id="far"></button></div><button id="launch" hidden>Abrir Spotify</button></div></main>
+</section><button id="back" data-i="pip" title="Restaurar · Esc"></button><div id="credit" title="Volver a buscar la letra"></div>
+<footer class="glass"><div class="controls group"><button id="prev" title="Verso anterior" data-i="prev"></button><button id="play" title="Reproducir o pausar" data-i="play"></button><button id="next" title="Verso siguiente" data-i="next"></button></div>
+<div class="group timeline"><span id="now">0:00</span><input id="seek" type="range" aria-label="Posición" value="0" step=".01"><span id="end">1:04</span></div><div class="group right"><button id="mute" title="Silenciar" data-i="sound"></button><input id="vol" type="range" aria-label="Volumen" value="65"><button id="layout" title="Solo letras (L)" data-i="layout"></button><button id="pip" title="Letras flotantes" data-i="pip"></button><button id="full" title="Pantalla completa" data-i="full"></button></div>
+</footer><dialog id="files"><div class="row"><h2>Tu música</h2><button data-i="close" title="Cerrar"></button></div><p>Selecciona una canción y su letra sincronizada en formato LRC. Puedes abrirlas juntas o arrastrarlas aquí.</p><button id="pick" class="pill" data-i="folder">Elegir archivos</button><input hidden type="file" multiple accept="audio/*,.lrc" id="file"><p>En modo Spotify o Windows se consulta LRCLIB con el título, artista, álbum y duración. Para mejorar la portada de Spotify se consultan artista y título en Apple. La comparación de imágenes se hace en tu equipo. Puedes abrir solo un LRC para sustituir la letra.</p><details><summary>TodAps Lyrics 3.1.0 · Licencias</summary>Adaptado de sidpi/LyricsOverlay 1.1.5.
+%%MIT%%</details><button id="demo" class="pill">Cargar demo</button></dialog>
+<dialog id="panel"><div class="row"><h2>Personalizar</h2><button data-i="close" title="Cerrar"></button></div><p id="quality">Colores de la carátula</p><label for="size">Tamaño</label><input id="size" type="range" min="60" max="145" value="100"><label for="glow">Intensidad de luz</label><input id="glow" type="range" max="160" value="100"><label for="speed">Movimiento</label><input id="speed" type="range" max="200" value="70"><label for="stars">Partículas</label><input id="stars" type="range" value="28"><label><input id="extra" type="checkbox"> Buscar también en KuGou si falta la letra</label><label for="delay">Ajuste de letra <output id="offset">0 s</output></label><input id="delay" type="range" min="-5" max="5" step=".1" value="0"><button class="pill" id="defaults">Restablecer ajustes visuales y sincronización</button></dialog>
+<div id="notice"></div><audio id="audio"></audio>
+<script>
+window.onerror=m=>window.err=m
+let remote=true,connected=false,anchor=0,at=0,lengthSec=0,rate=1,manual=false,caption='Pon música en Spotify',sourceName='Spotify',isMini=false,isFull=false
+const post=s=>chrome.webview.postMessage(s), storage=new Map()
+const prefkeys=['lumcolors','lumstyles','lumsize','lumglow','lumspeed','lumstars','theme','artOnly','delayTicks','extra','autoSource'],init=%%PREFS%%
+if(init.length>=6&&init[0]>=0&&init[0]<5&&init[1]>=0&&init[1]<3)prefkeys.slice(0,init.length).forEach((k,i)=>storage.set(k,init[i]));
+// Profiles predating the theme selector keep their original Mix default.
+const firstTheme=init.length?3:6
+storage.set('theme',[0,1,2,3,4,6,7].includes(init[6])?init[6]:firstTheme)
+let saving,drag=false
+storage.getItem=k=>storage.get(k);storage.setItem=(k,v)=>{storage.set(k,+v);clearTimeout(saving);saving=setTimeout(()=>post('prefs:'+JSON.stringify(prefkeys.map(k=>storage.get(k)??0))),200)}
+
+const $=id=>document.getElementById(id),a=$('audio'),ln=$('line'),c=$('sky'),g=c.getContext('2d')
+const icons={themes:'M12 2 2 7l10 5 10-5zM2 12l10 5 10-5M2 17l10 5 10-5',layout:'M4 5h16M4 10h11M4 15h16M4 20h9',folder:'M2 19V5h7l3 3h9v3M2 19l3-8h18l-3 8z',sliders:'M3 7h4m4 0h10M3 17h10m4 0h4M7 5h4v4H7zM13 15h4v4h-4z',prev:'M6 5v14M19 5L8 12l11 7z',next:'M18 5v14M5 5l11 7-11 7z',play:'M7 4l13 8-13 8z',pause:'M6 5h4v14H6zM14 5h4v14h-4z',sound:'M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6M19 5q6 7 0 14',off:'M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5l-5 5',pip:'M20 9V4H3v15h5M11 12h11v8H11z',full:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',close:'M6 6l12 12M6 18L18 6'}
+function icon(el,k){el.innerHTML='<svg viewBox="0 0 24 24"><path d="'+icons[k]+'"/></svg>'+el.textContent}
+document.querySelectorAll('[data-i]').forEach(b=>{icon(b,b.dataset.i);if(b.dataset.i=='close')b.onclick=()=>b.closest('dialog').close()})
+let pal=['#dddddd','#535353','#191919'],phase=0,last=0,idx=-9,mini
+function choose(id,n){[...$(id).children].forEach((v,i)=>v.classList.toggle('on',n==i));storage.setItem('lum'+id,n)}
+
+ln.className='bold';storage.set('lumcolors',0);storage.setItem('lumstyles',1)
+for(let k of ['size','glow','speed','stars','delay']){let r=$(k);r.value=k==='delay'?(init[8]??0)/10:storage.getItem('lum'+k)??r.value
+ const out=k==='delay'?$('offset'):r.labels[0].appendChild(document.createElement('output'))
+ r.oninput=()=>{
+ if(k==='delay')storage.setItem('delayTicks',Math.round(+r.value*10))
+ else {storage.setItem('lum'+k,r.value);out.value=r.value+(k==='size'||k==='glow'?'%':'')}
+ document.body.style.setProperty('--size',$('size').value/100);$('offset').value=$('delay').value+' s';idx=-9;if(c.dataset.ready)sky(phase)};r.oninput()}
+
+const dots=Array.from({length:130},()=>[Math.random(),Math.random(),Math.random(),Math.random()*6])
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
+function sky(t){
+ let w=c.width,h=c.height
+ g.fillStyle='#161027';g.fillRect(0,0,w,h)
+ g.globalAlpha=Math.min(1,+$('glow').value/122)
+ for(let [x,y,r,col] of [[.12,.17,.69,pal[2]],[.42,.03,.51,pal[1]],[.94,.63,.66,pal[2]],[.16,.92,.6,pal[1]],[.85,-.1,.38,pal[0]],[.55,.87,.48,'#170d2c']]){
+ let u=w*(x+Math.sin(t*.67+y*5)*.119),v=h*(y+.15*Math.cos(t*.55+x*6)),R=Math.max(w,h)*r
+ let f=g.createRadialGradient(u,v,0,u,v,R);f.addColorStop(0,col);f.addColorStop(.45,col+'88');f.addColorStop(1,col+'00');g.fillStyle=f;g.fillRect(0,0,w,h)
+ }
+ g.fillStyle='#07021933';g.fillRect(0,0,w,h)
+ g.fillStyle='#fff'
+ for(let i=0;i<+$('stars').value;i++){let [x,y,r,k]=dots[i];g.globalAlpha=(.19+.18*Math.sin(k+t))*r;g.beginPath();g.arc(w*x,h*((y+1-(t*.009*r)%1)%1),.72*r,0,7);g.fill()}
+ g.globalAlpha=1
+}
+function resize(){c.width=440;c.height=Math.round(c.width*innerHeight/Math.max(innerWidth,1));idx=-9;sky(phase);clearTimeout(resize.debounce);resize.debounce=setTimeout(lenses,150)}
+onresize=resize;resize();c.dataset.ready=1
+function lenses(){
+ let svg=$('filters'),defs=''
+ document.querySelectorAll('.glass').forEach((el,i)=>{
+ let w=el.offsetWidth,h=el.offsetHeight;if(!w||!h)return
+ let m=document.createElement('canvas');m.width=w;m.height=h
+ let ctx=m.getContext('2d'),img=ctx.createImageData(w,h),r=h/2
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+ let dx=x+.5-Math.max(r,Math.min(w-r,x+.5)),dy=y+.5-r,len=Math.hypot(dx,dy)||1
+ let s=Math.min(1,Math.max(0,(r-len)/Math.min(13,r*.48))),a=Math.acos(s),k=123*Math.sin(a-Math.asin(Math.sin(a)/1.5))*(1-s*s)
+ let n=(y*w+x)*4;img.data[n]=128-dx/len*k;img.data[n+1]=128-dy/len*k;img.data[n+2]=128;img.data[n+3]=255
+ }
+ ctx.putImageData(img,0,0)
+ defs+='<filter id="lens'+i+'" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feImage href="'+m.toDataURL()+'" width="'+w+'" height="'+h+'" result="map"/><feDisplacementMap in="SourceGraphic" in2="map" scale="34" xChannelSelector="R" yChannelSelector="G"/></filter>'
+ el.style.backdropFilter='url(#lens'+i+') saturate(1.45) blur(7px)'
+ })
+ svg.innerHTML=defs
+}
+function artwork(){
+ let tile=document.createElement('canvas');tile.width=tile.height=820
+ let v=tile.getContext('2d'),seed=148
+ const rand=()=>((seed=seed*16807%2147483647)/2147483647)
+ let fill=v.createLinearGradient(0,0,0,820)
+ ;['#160d48','#583496','#ee6994','#ffbf8a','#613577','#150c3e'].forEach((color,i)=>fill.addColorStop([0,.26,.48,.62,.72,1][i],color));v.fillStyle=fill;v.fillRect(0,0,820,820)
+ for(let i=0;i<580;i++){v.fillStyle='rgba(255,240,213,'+rand()+')';v.fillRect(820*rand(),440*rand(),rand()*2,rand()*2)}
+ v.fillStyle='#fff4da';v.shadowBlur=70;v.shadowColor='#ffdaa6';v.beginPath();v.arc(480,325,151,0,7);v.fill();v.shadowBlur=0
+ for(let j=0;j<6;j++){
+ v.beginPath();v.moveTo(0,555);let z=0
+ for(let x=0;x<=820;x++){z=z*.96+rand()*5-2.5;v.lineTo(x,364+j*37+Math.sin(x*.009+j*7)*43+Math.sin(x*.027+j)*12+z-Math.pow(Math.abs(x-420)/420,2)*115)}
+ v.lineTo(820,555);v.closePath();v.fillStyle=['#db6183','#ab497e','#743374','#46205d','#271545','#100e30'][j];v.fill()
+ }
+ for(let y=554;y<820;y++){let j=y-554;v.globalAlpha=.77-j/490;v.drawImage(tile,0,554-j,820,1,(rand()-.5)*(12+j/6),y,820,1);v.fillStyle='#ffa688';v.globalAlpha=rand()*.7;v.fillRect(400+rand()*125,y,rand()*77,1)}
+ v.globalAlpha=1
+ let pixels=v.getImageData(0,0,820,820)
+ for(let i=0;i<pixels.data.length;i+=4){let amount=(rand()-.5)*17;for(let j=0;j<3;j++)pixels.data[i+j]+=amount}
+ v.putImageData(pixels,0,0)
+ return tile
+}
+const cover=artwork()
+$('art').append(cover)
+const grain=document.createElement('canvas');grain.width=grain.height=172
+const noise=grain.getContext('2d'),pixels=noise.createImageData(172,172)
+for(let i=0;i<pixels.data.length;i+=4){pixels.data[i]=pixels.data[i+1]=pixels.data[i+2]=Math.random()*255;pixels.data[i+3]=255}
+noise.putImageData(pixels,0,0);$('grain').style.backgroundImage='url('+grain.toDataURL()+')'
+const demoLines=['Nos queda la noche','Y un cielo de papel','Tu risa entre las luces','Me vuelve a encender','La ciudad se aleja','El tiempo deja de correr','Dos sombras en el agua','Bailando sin saber','Si mañana cambia el viento','Si nos toca amanecer','Guárdame un instante','Donde pueda volver','Mientras giran los planetas','Solo quiero recordar','Que nos queda la noche','Y otra vuelta al sol'].map((s,i)=>[i*4,s])
+let lines=demoLines,demo=true,ctx,master,origin=0,pos=0,running=false,url,timer
+function music(start){
+ctx??=new AudioContext();ctx.resume();master=ctx.createGain();master.connect(localMeter());master.gain.value=a.muted?0:a.volume
+origin=ctx.currentTime-start
+function tone(at,n,len,amp,slide=0){
+if(at+len<=start)return
+let o=ctx.createOscillator(),v=ctx.createGain(),s=Math.max(ctx.currentTime,origin+at),e=origin+at+len,f=440*2**((n-69)/12)
+o.frequency.value=f;if(slide)o.frequency.exponentialRampToValueAtTime(slide,e)
+v.gain.setValueAtTime(0,s);v.gain.linearRampToValueAtTime(amp*Math.exp(-5*Math.max(0,start-at)/len),Math.min(s+(slide?.01:.055),e));v.gain.exponentialRampToValueAtTime(.0001,e);o.connect(v).connect(master);o.start(s);o.stop(e)}
+for(let i=Math.floor(start/4);i<16;i++){
+let ch=[[50,57,61,66,69],[45,52,59,61,64],[52,59,62,66,71],[47,54,57,62,66]][i%4],t=i*4
+ch.forEach((n,j)=>tone(t+j*.055,n,Math.min(5,64-t-j*.055),.104))
+for(let j=0;j<8;j++){let k=t+j*.5;if(j%2==0)tone(k,45,.32,.14,36);tone(k,ch[[1,3,2,4,3,1,4,2][j]]+(j%3?12:0),Math.min(1.45,64-k),.057)}
+tone(t,ch[0]-12,3.8,.16);tone(t+2,ch[0]-12,2,.12)
+}}
+function time(){if(remote)return Math.min(lengthSec||Infinity,anchor+(running?(performance.now()-at)*rate/1000:0));return demo?(running?ctx.currentTime-origin:pos):a.currentTime}
+function duration(){if(remote)return lengthSec;return demo?64:a.duration||0}
+function pause(){if(demo&&running){pos=time();master.disconnect()}a.pause();running=false;icon($('play'),'play')}
+async function play(){if(time()>=duration()&&duration())seek(0);if(demo)music(pos);else try{const output=localMeter();if(!mediaNode){mediaNode=ctx.createMediaElementSource(a);mediaNode.connect(output)}await a.play()}catch{return msg('No se pudo reproducir el audio. Prueba con MP3.')};running=true;icon($('play'),'pause')}
+function seek(x){if(remote)return post("seek:"+Math.max(0,x));x=Math.min(duration(),Math.max(0,x));if(demo){pos=x;if(running){master.disconnect();music(x)}}else a.currentTime=x}
+function jump(n){if(idx<=-8)idx=lines.findLastIndex(l=>l[0]<=time()-$('delay').value);if(idx<0&&n<0)return seek(0);if(!lines.length)return seek(time()+5*n);let l=lines[(idx+n+lines.length)%lines.length];seek(l[0]+Number($('delay').value)+.005)}
+$('prev').onclick=$('before').onclick=()=>jump(-1);$('next').onclick=$('after').onclick=()=>jump(1)
+$('play').onclick=()=>remote?(connected?post('toggle'):$('launch').click()):running?pause():play();a.onended=()=>{pause();seek(0)}
+$('seek').oninput=e=>seek(+e.target.value)
+function volume(){a.volume=$('vol').value/100;if(master)master.gain.value=a.muted?0:a.volume;icon($('mute'),a.muted||!a.volume?'off':'sound')}
+$('vol').oninput=()=>{a.muted=false;volume()};$('mute').onclick=()=>{a.muted=!a.muted;volume()};volume()
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+$('open').onclick=()=>$('files').showModal();$('settings').onclick=()=>$('panel').showModal();$('pick').onclick=()=>$('file').click()
+$('demo').onclick=()=>{local();pause();showArt(cover);mixStart=0;demo=true;lines=demoLines;pos=0;idx=-9;$('song').textContent='Luz de medianoche';$('artist').textContent='TodAps Lyrics · Demo instrumental';$('files').close()}
+function msg(s){clearTimeout(timer);$('notice').innerHTML='<span></span>';$('notice').firstChild.textContent=s;timer=setTimeout(()=>$('notice').replaceChildren(),3500)}
+// Embedded JPEG/PNG artwork in the first ID3 or FLAC metadata blocks.
+async function embeddedCover(track,token){
+ try{
+ let bytes=new Uint8Array(await track.slice(0,16*1024*1024).arrayBuffer())
+ let tag=String.fromCharCode(...bytes.slice(0,4)),limit=bytes.length,offset=0
+ if(tag.startsWith('ID3')){
+ limit=Math.min(limit,10+bytes.slice(6,10).reduce((x,b)=>128*x+(b&127),0))
+ offset=10
+ }else if(tag==='fLaC'){
+ offset=4
+ while(offset+4<limit){
+ let type=bytes[offset]&127,len=bytes[offset+1]*65536+bytes[offset+2]*256+bytes[offset+3]
+ if(type===6){limit=Math.min(limit,offset+4+len);break}
+ if(bytes[offset]&128)return
+ offset+=4+len
+ }
+ }else return
+ for(let i=offset;i<limit-4;i++){
+ if((bytes[i]===255&&bytes[i+1]===216&&bytes[i+2]===255)||(bytes[i]===137&&bytes[i+1]===80&&bytes[i+2]===78&&bytes[i+3]===71)){
+ let reader=new FileReader()
+ reader.onload=()=>{let img=new Image();img.onload=()=>{if(!remote&&!demo&&url===token&&img.naturalWidth>=64)showArt(img)};img.src=reader.result}
+ reader.readAsDataURL(new Blob([bytes.slice(i,limit)],{type:bytes[i]===255?'image/jpeg':'image/png'}))
+ return
+ }
+ }
+ }catch{}
+}
+async function loadFiles(list){
+let fs=[...list],track=fs.find(f=>f.type.startsWith('audio/')||/\.(mp3|wav|ogg|m4a|flac)$/i.test(f.name)),lrc=fs.find(f=>/\.lrc$/i.test(f.name))
+if(!track&&!lrc)return msg('Selecciona un audio o un archivo .lrc')
+$('files').close()
+if(track){local();serial++;pause();clearTimeout(missingTimer);missingTimer=setTimeout(()=>showArt(cover),850);if(url)URL.revokeObjectURL(url);demo=false;a.src=url=URL.createObjectURL(track);embeddedCover(track,url);lines=[];$('song').textContent=track.name.replace(/\.[^.]+$/,'');$('artist').textContent='Audio local · Abre un LRC';idx=-9}
+if(lrc){let raw=await lrc.text(),arr=[],off=Number(raw.match(/\[offset:([+-]?\d+)\]/i)?.[1]||0)/1000
+for(let row of raw.split(/\r?\n/)){let s=row.replace(/\[[^\]]*\]|<\d+:[\d.]+>/g,'').trim();for(let m of row.matchAll(/\[(\d+):(\d+(?:\.\d+)?)\]/g))arr.push([60*m[1]+Number(m[2])-off,s||'♪'])}
+if(arr.length){manual=true;$('credit').textContent='LRC local';lines=arr.sort((x,y)=>x[0]-y[0]);if(!remote)$('artist').textContent=lrc.name;idx=-9}else msg('El LRC necesita tiempos como [00:12.50]')}
+}
+$('file').onchange=e=>{loadFiles(e.target.files);e.target.value=''};ondragover=e=>e.preventDefault();ondrop=e=>{e.preventDefault();loadFiles(e.dataTransfer.files)}
+onkeydown=e=>{if(document.querySelector('dialog[open]')||(e.target.tagName=='INPUT'&&e.code!='Space'))return;if(e.target.tagName==='SELECT')return;if(e.code=='Space'&&e.target.closest('button,input'))return;if(e.code=='Space'){e.preventDefault();$('play').click()}if(e.key=='ArrowRight')jump(1);if(e.key=='ArrowLeft')jump(-1)}
+$('pip').onclick=async()=>{try{if(mini&&!mini.closed)return mini.close();mini=await documentPictureInPicture.requestWindow({width:560,height:160});mini.document.body.style.cssText='background:#100c20;color:white;display:grid;place-items:center;margin:0;height:100vh;font:italic 7vw Georgia;text-align:center';idx=-9}catch{msg('Para letras flotantes usa Brave, Chrome o Edge en PC.')}}
+function fmt(x){return Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0')}
+let motionTime=0,motionStamp=0,speedScale=1
+const logoBars=[...document.querySelectorAll('.brand g rect')]
+const barHeight=logoBars.map(el=>+el.getAttribute('height'))
+let livePeak=0,peakTime=-Infinity,fast=0,average=.08,crest=.16,logoEnergy=0
+let analyzer,mediaNode
+const samples=new Float32Array(512)
+const ripple=[0,0,0,0]
+function localMeter(){
+ ctx??=new AudioContext()
+ ctx.resume()
+ if(!analyzer){
+  analyzer=ctx.createAnalyser()
+  analyzer.fftSize=samples.length
+  analyzer.connect(ctx.destination)
+ }
+ return analyzer
+}
+function animateLogo(ms,dt){
+ if(reduce||isMini)return
+ let peak=0
+ if(running){
+  if(remote)peak=ms-peakTime<235?livePeak:0
+  else if(analyzer){
+   analyzer.getFloatTimeDomainData(samples)
+   for(const v of samples)peak=Math.max(peak,Math.abs(v))
+  }
+ }
+ const ease=(v,to,rate)=>v+(to-v)*(1-Math.exp(-dt*rate))
+ crest=Math.max(.012,peak,ease(crest,peak,1.3))
+ fast=ease(fast,peak,peak>fast?58:18)
+ average=ease(average,peak,3.5)
+ const hit=Math.max(0,(fast-average)/crest)
+ const target=running?Math.min(1,fast/crest*.48+hit*2.7):0
+ logoEnergy=ease(logoEnergy,target,target>logoEnergy?48:13)
+ if(document.body.classList.contains('idle'))return
+ // The crest leads, then each mirrored pair follows. Constrain every slope.
+ for(let k=0;k<4;k++)ripple[k]=k?ease(ripple[k],ripple[k-1],29):logoEnergy
+ let inner=Infinity
+ for(let k=0;k<4;k++){
+  const base=barHeight[3+k]
+  const height=Math.min(inner-7,base*(running?.71+.29*ripple[k]:1))
+  inner=height
+  for(const j of k?[3-k,3+k]:[3]){
+   const el=logoBars[j],v=height.toFixed(2)
+   if(el.getAttribute('height')!==v){el.setAttribute('height',v);el.setAttribute('y',(94-height).toFixed(2))}
+  }
+ }
+}
+function drift(ms){
+ const dt=Math.min(.07,Math.max(0,(ms-motionStamp)*.001));motionStamp=ms
+ animateLogo(ms,dt)
+ if(reduce||!running)return
+ speedScale+=(Math.max(.18,+$('speed').value/70)-speedScale)*(1-Math.exp(-dt*3))
+ motionTime+=dt*speedScale
+ const t=motionTime,kind=document.body.dataset.fx
+ if(!kind){
+ const dy=isMini?1.4:Math.min(innerHeight*.008,9)
+ $('verses').style.translate=(Math.sin(t*.63)*dy*.61)+'px '+(Math.cos(t*1.12)*dy)+'px'
+ ln.style.scale=1+.009*Math.sin(t*1.52)
+ $('art').style.translate='0 '+(Math.sin(t*.83+.4)*dy*.72)+'px'
+ }else if(kind==='pop'){
+ phrase.style.translate=(.66*Math.sin(t*.83))+'vw '+(.84*Math.cos(t*1.13))+'vh'
+ phrase.style.scale=1+.006*Math.sin(t*1.68)
+ phrase.style.rotate='none'
+ }else if(kind==='tunnel'){
+ $('depth').style.translate=(1.15*Math.sin(t*.65))+'vw '+(1.25*Math.cos(t*.94))+'vh'
+ $('depth').style.scale=1+.024*Math.sin(t*1.28)
+ }else if(kind==='disc'||kind==='movie'){
+ $('scripted').style.translate=(.46*Math.sin(t*.88))+'vw '+(.81*Math.cos(t*1.16))+'vh'
+ $('cue').style.scale=1+.011*Math.sin(t*1.37)
+ $('hintLine').style.translate='0 '+(.34*Math.sin(t*.96))+'vh'
+ }
+}
+let mixRows,plan=[]
+function mixIndex(i){
+ if(mixRows!==lines){
+ mixRows=lines;plan=[];let start=0,block=0
+ for(let j=0;j<lines.length;j++){
+ if(j-start>=4&&lines[j][0]-lines[start][0]>=4.2){block++;start=j}
+ plan.push(block)
+ }
+ }
+ return plan[i]||0
+}
+function verseDuration(i,limit){
+ return Math.min(limit,Math.max(96,((lines[i+1]?.[0]??(lines[i]?.[0]||0)+1)-(lines[i]?.[0]||0))*450))
+}
+function tick(ms){
+ drift(ms)
+let dt=ms-last
+if(!reduce&&running&&!document.hidden&&!document.body.dataset.fx&&!colorJob&&dt>29){last=ms;phase=motionTime*.7;sky(phase)}
+if(document.body.classList.contains('playing')!==running)document.body.classList.toggle('playing',running);if(demo&&time()>=64){pause();pos=0}
+if(!running&&idx!==-9&&tick.prev===time()&&tick.d===duration())return;tick.prev=time();tick.d=duration();let t=time(),d=duration(),s=t-$('delay').value,i=lines.findLastIndex(l=>l[0]<=s)
+$('now').textContent=fmt(t);$('end').textContent=fmt(d);$('seek').max=d;if(!drag)$('seek').value=t;$('seek').style.setProperty('--t',(100*(drag?+$('seek').value:t)/(d||1))+'%')
+renderScene(s,i,d)
+if(document.body.dataset.fx){idx=i;return}
+if(flightPhase&&!isMini){idx=-8;return}
+if(artOnly&&isMini)i=-1
+if(i===idx-1&&running&&lines[idx]&&lines[idx][0]-s<.025)i=idx
+if(i!==idx){let delta=idx<=-8?0:i-idx;
+const previous=readLines(delta)
+idx=i;let str=lines[i]?.[1]||((!remote||connected)?$('song').textContent:caption)
+$('before').textContent=lines[i-1]?.[1]||(demo&&lines===demoLines?lines.at(-1)[1]:'');$('after').textContent=lines[i+1]?.[1]||(demo&&lines===demoLines?lines[0][1]:'')
+ln.replaceChildren();let tokens=lines[i]?.[2];if(!tokens?.length)tokens=str.split(/\s+/).map(x=>[x]);tokens.forEach(([word,start,end,glue],j)=>{let sp=document.createElement('span');sp.textContent=word;if(j&&!glue)ln.append(' ');ln.append(sp)})
+ln.style.fontSize='';let f=parseFloat(getComputedStyle(ln).fontSize);while((ln.offsetHeight>$('verses').clientHeight*(isMini?.88:.63)||ln.scrollWidth>ln.clientWidth+3)&&f>14){f*=.94;ln.style.fontSize=f+'px'}
+positionLines(i,delta,previous)
+if(mini&&!mini.closed){mini.document.body.textContent=str;mini.document.body.style.textShadow='0 0 22px '+pal[0]}}
+let p=i<0?1:(s-lines[i][0])/Math.max(.1,(lines[i+1]?.[0]??d)-lines[i][0])
+Array.from(ln.children).forEach((el,j)=>{let timing=lines[i]?.[2]?.[j];let q=timing?(s-timing[1])/Math.max(.01,timing[2]-timing[1]):p*ln.children.length-j;el.style.setProperty('--p',Math.max(-35,Math.min(100,q*130))+'%');el.classList.toggle('lit',q>=0&&q<1);el.style.transform=reduce?'none':'translateY('+((q>=0&&q<1?-.045:0)+.016*Math.sin(motionTime*1.93+j*.9))+'em)'})
+}
+$('defaults').onclick=()=>{for(const id of ['size','glow','speed','stars','delay']){const r=$(id);r.value=r.defaultValue;r.oninput()}}
+$('sample').onclick=()=>{$('demo').click();play()}
+$('startMusic').onclick=()=>{if($('source').value==='spotify')post('launch');else $('open').click()}
+function local(){
+ document.body.classList.remove('awaiting')
+ if(remote){finishSong();remote=false;running=false;connected=false;post('local');$('source').value='local';document.body.classList.remove('online');$('launch').hidden=true;$('credit').textContent='';icon($('play'),'play')}
+}
+function waiting(){
+ const spotify=$('source').value==='spotify'
+ document.body.classList.add('awaiting')
+ $('homeHint').textContent=spotify?'Reproduce una canción en Spotify en esta PC para buscar su letra.':'Reproduce música en esta PC o abre una canción y su archivo LRC.'
+ $('startMusic').textContent=spotify?'Abrir Spotify':'Abrir archivos'
+ if(!connected&&caption===($('source').value==='spotify'?'Pon música en Spotify':'Reproduce una canción')&&idx!==-9&&lines.length===0)return
+ connected=false;manual=false;running=false;anchor=lengthSec=0;lines=[];idx=-9;icon($('play'),'play')
+ caption=$('source').value==='spotify'?'Pon música en Spotify':'Reproduce una canción'
+ $('launch').hidden=$('source').value!=='spotify';$('song').textContent='Esperando música';$('artist').textContent='Sesión de Windows';showArt(cover);$('credit').textContent='Letras sincronizadas · LRCLIB'
+}
+function connect(){
+ if($('source').value==='local')return $('demo').click()
+ if(!remote)pause();finishSong();remote=true;demo=false;document.body.classList.add('online');idx=-9;waiting();post($('source').value)
+}
+$('extra').checked=init[9]===1
+$('extra').onchange=()=>{storage.setItem('extra',+$('extra').checked);post($('extra').checked?'extra':'basic')}
+$('source').addEventListener('change',()=>{if($('source').value!=='local')storage.setItem('autoSource',+($('source').value==='auto'))})
+let colorJob=0,serial=0,missingTimer,waitUntil=0,lastTitle='',mixStart=0,lastMix=-1,prevMode=0
+const mixOrder=[6,4,1,7,2,0],modeNames=['','pop','tunnel','','disc','','orbit','movie']
+const rgb=v=>v.slice(1).match(/../g).map(x=>parseInt(x,16))
+const rgbhex=arr=>'#'+arr.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('')
+const blend=(a,b,t)=>a.map((v,j)=>v+(b[j]-v)*t)
+function extractPalette(img){
+ const cv=document.createElement('canvas');cv.width=cv.height=48
+ const cx=cv.getContext('2d');cx.drawImage(img,0,0,48,48)
+ let data=cx.getImageData(0,0,48,48).data,bins=new Map()
+ for(let j=0;j<data.length;j+=4){
+ if(data[j+3]<100)continue
+ let v=[data[j],data[j+1],data[j+2]],hi=Math.max(...v),lo=Math.min(...v),sat=hi-lo
+ let key=v.map(x=>x>>5).join(''),b=bins.get(key)||{mean:[0,0,0],n:0,score:0}
+ b.mean=blend(b.mean,v,1/++b.n);b.score+=(.2+sat/74)*(.19+Math.sin(Math.PI*(hi+lo)/510));bins.set(key,b)
+ }
+ let items=[...bins.values()].filter(b=>b.n>=4).sort((a,b)=>b.score-a.score)
+ if(!items.length)return ['#eeeeee','#888888','#363636']
+ let main=items[0].mean
+ let distance=(a,b)=>Math.hypot(...a.map((v,j)=>v-b[j]))
+ let pick=(fn)=>items.reduce((best,v)=>fn(v)>fn(best)?v:best).mean
+ let accent=pick(b=>distance(main,b.mean)*Math.sqrt(b.score)*(1+(Math.max(...b.mean)-Math.min(...b.mean))/80))
+ let light=pick(b=>Math.pow(b.score,.23)*Math.max(...b.mean)*(.5+Math.min(distance(b.mean,main),distance(b.mean,accent))/145))
+ function level(col,goal){let tone=(Math.max(...col)+Math.min(...col))/2;return rgbhex(blend(col,Array(3).fill(tone>goal?0:255),Math.abs(goal-tone)/(tone>goal?tone:255-tone)))}
+ function rich(v){
+ let high=Math.max(...v),low=Math.min(...v),mid=(high+low)/2
+ if(high-low<8)return v
+ let boost=Math.min(1.55,mid/((high-low)*.5),(255-mid)/((high-low)*.5))
+ return v.map(c=>mid+(c-mid)*boost)
+ }
+ if(Math.max(...accent)-Math.min(...accent)<12)accent=blend(accent,main,.65)
+ return [level(light,212),level(rich(main),118),level(rich(accent),91)]
+}
+function paintColors(next){
+ cancelAnimationFrame(colorJob)
+ const origin=pal.map(rgb),end=next.map(rgb),start=performance.now()
+ function step(now){
+ const x=reduce?1:Math.max(0,Math.min(1,(now-start)/1380))
+ const t=x*x*(3-2*x)
+ // Interpolate light energy to keep complementary palettes luminous midway.
+ pal=origin.map((v,j)=>rgbhex(v.map((channel,k)=>Math.sqrt(channel**2*(1-t)+end[j][k]**2*t))))
+ pal.forEach((v,j)=>document.body.style.setProperty('--'+'abc'[j],v))
+ if(!document.body.dataset.fx||document.body.dataset.fx==='disc'||x===1)sky(phase)
+ scenePalette()
+ if(document.body.dataset.fx==='tunnel'&&!running)tunnel(time()-Number($('delay').value),flightPhase)
+ colorJob=x<1?requestAnimationFrame(step):0
+ } 
+ step(start)
+}
+function artCopy(img){
+ if(img===cover||img.tagName==='CANVAS'){let el=img.cloneNode();el.getContext('2d').drawImage(img,0,0);return el}
+ return img.cloneNode()
+}
+let candidate=null,initialWidth=0
+function upgradeIfReady(){
+ let thumb=initialWidth?$('art').lastElementChild:null
+ if(!candidate||!thumb||candidate.naturalWidth<=thumb.naturalWidth)return
+ const sample=el=>{let v=document.createElement('canvas');v.width=v.height=24;let ctx=v.getContext('2d');ctx.imageSmoothingQuality='high';ctx.drawImage(el,0,0,24,24);return ctx.getImageData(0,0,24,24).data}
+ let sm=sample(thumb),lg=sample(candidate),err=0
+ for(let j=0;j<sm.length;j+=4)for(let k=0;k<3;k++)err+=Math.abs(sm[j+k]-lg[j+k])
+ if(err/(24*24*3)<16)showArt(candidate,true)
+ candidate=null
+}
+let discTicket=-1,discStart=-Infinity
+function exchangeDisc(){
+ discStart=performance.now()
+ const vinyl=$('vinyl'),platter=$('platter'),arm=$('pickup')
+ for(const node of [vinyl,platter,arm])node.getAnimations().filter(a=>a.id==='exchange').forEach(a=>a.cancel())
+ const frames=[
+  {transform:'translateX(0) scale(1)',opacity:1,offset:0},
+  {transform:'translateX(0) scale(1)',opacity:1,offset:.18},
+  {transform:'translateX(-52%) scale(.78) rotate(-32deg)',opacity:0,offset:.44},
+  {transform:'translateX(44%) scale(.82) rotate(-24deg)',opacity:0,offset:.46},
+  {transform:'translateX(0) scale(1)',opacity:1,offset:.82},
+  {transform:'translateX(0) scale(1)',opacity:1,offset:1}
+ ]
+ const slide=frames.map(frame=>({...frame,transform:frame.transform.replace(/translateX\([^)]+\) /,''),translate:(frame.offset===.44?'-102%':frame.offset===.46?'-6%':'-50%')+' -50%'}))
+ vinyl.animate(slide,{id:'exchange',duration:1300})
+ platter.animate(frames,{id:'exchange',duration:1300})
+ arm.animate([{}, {transform:'rotate(-16deg)',offset:.18},{transform:'rotate(-16deg)',offset:.81},{}],{id:'exchange',duration:1300})
+}
+function showArt(img,hd=false){
+ $('quality').textContent=img===cover?'Ilustración local · Color automático':(!remote?'Archivo · ':hd?'Apple · ':'Windows · ')+img.naturalWidth+' × '+img.naturalHeight+' px · Color automático'
+ 
+ clearTimeout(missingTimer)
+ const exchanging=!hd&&discTicket!==serial&&document.body.dataset.fx==='disc'&&!reduce&&$('vinyl').childElementCount>0
+ if(exchanging)exchangeDisc()
+ discTicket=serial
+ for(let id of ['art','backArt','vinyl','floatArt']){
+  const slot=$(id),next=id==='art'?img:artCopy(img)
+  if(reduce||!slot.childElementCount||slot.lastChild===next){slot.replaceChildren(next);continue}
+  // Each incoming layer dissolves over the visible composite, including rapid skips.
+  slot.append(next)
+  const vinylSwap=id==='vinyl'&&exchanging
+  const fade=next.animate([{opacity:0},{opacity:1}],{delay:vinylSwap?568:id==='vinyl'&&hd?Math.max(0,discStart+600-performance.now()):0,duration:vinylSwap?26:hd?420:1120,fill:'backwards',easing:'cubic-bezier(.36,0,.2,1)'})
+  fade.onfinish=()=>{if(next.parentNode===slot)while(next.previousSibling)next.previousSibling.remove()}
+ }
+ if(!hd)paintColors(extractPalette(img))
+}
+function sweep(){
+ if(reduce||isMini||!document.body.dataset.fx)return
+ document.getElementById('fading')?.remove()
+ let root=document.createElement('div');root.id='fading';root.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden'
+ let shadow=root.attachShadow({mode:'open'}),old=scene.cloneNode(true),wrap=document.createElement('div')
+ wrap.dataset.fx=document.body.dataset.fx;if(flightPhase){wrap.classList.add('interlude');old.querySelector('#interlude').style.display='flex'}wrap.append(old);old.style.display='block'
+ let style=document.createElement('style');style.textContent=document.querySelector('style').textContent+' #scene{display:block} #fxLabel{display:none}'
+ shadow.append(style,wrap)
+ let originals=scene.querySelectorAll('canvas')
+ old.querySelectorAll('canvas').forEach((canvas,i)=>{if(originals[i].offsetWidth)canvas.getContext('2d').drawImage(originals[i],0,0)})
+ document.body.append(root)
+ const anim=root.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(1.09)',filter:'blur(12px)'}],{duration:540,easing:'cubic-bezier(.35,0,.18,1)',fill:'forwards'})
+ anim.onfinish=()=>root.remove()
+}
+function newSong(title,artist,playing){candidate=null;initialWidth=0;
+ serial++;let v=serial
+ clearTimeout(missingTimer)
+ let id=title+' / '+artist,changed=id!==lastTitle
+ if(changed&&lastTitle){mixStart=(mixStart+2)%mixOrder.length;if(mixOrder[mixStart]===lastMix)mixStart=(mixStart+1)%mixOrder.length}
+ lastTitle=id
+ missingTimer=setTimeout(()=>{if(v===serial&&!initialWidth)showArt(cover)},1250)
+ if(changed){sceneKey='';restKey='';idx=-9}
+}
+function finishSong(){
+ serial++;lastTitle='';clearTimeout(missingTimer)
+}
+// Boost chroma along the sleeve's hue, limiting brightness behind the lettering.
+function printColor(hex,light){
+ const v=rgb(hex),lo=Math.min(...v),range=Math.max(...v)-lo
+ const chroma=Math.min(1,range/38)
+ const hue=v.map(x=>(x-lo)/Math.max(range,1))
+ if(light)return rgbhex(hue.map(x=>252-64*chroma*(1-x)))
+ const color=hue.map(x=>32+chroma*(218*x-26))
+ const luminance=c=>c.reduce((sum,x,i)=>sum+[.2126,.7152,.0722][i]*Math.pow(x/255,2.2),0)
+ return rgbhex(color.map(x=>x*Math.min(1,Math.pow(.10/Math.max(.001,luminance(color)),1/2.2))))
+}
+const clamp01=x=>Math.min(1,Math.max(0,x)),smooth=x=>{x=clamp01(x);return x*x*(3-2*x)}
+function scenePalette(){
+ let code=pal.join()
+ if(code===cachedColor)return
+ cachedColor=code
+ scene.style.setProperty('--paper',printColor(pal[1],false))
+ scene.style.setProperty('--ink',printColor(pal[0],true))
+ scene.style.setProperty('--edge',printColor(pal[2],false))
+ scene.style.setProperty('--mist',rgbhex(blend(rgb(pal[0]),[255,255,255],.46)))
+}
+$('launch').onclick=()=>post('launch');$('source').onchange=connect
+$('full').onclick=()=>post('full');$('pip').onclick=$('back').onclick=()=>post('mini')
+document.querySelector('main').onmousedown=e=>{if(isMini&&e.button===0)post('move')}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]')){if(isMini)post('mini');else if(isFull)post('full')}})
+$('prev').onclick=()=>remote?post('prev'):jump(-1);$('next').onclick=()=>remote?post('next'):jump(1)
+$('seek').onpointerdown=()=>drag=true;window.addEventListener('pointerup',()=>drag=false)
+$('seek').oninput=()=>{$('seek').style.setProperty('--t',100*$('seek').value/(duration()||1)+'%');if(!remote)seek(+$('seek').value)};$('seek').onchange=()=>{if(remote)seek(+$('seek').value)}
+// Buffer artwork and lyric messages only while Chromium captures the outgoing frame.
+let pendingFrame=null,trackTransition=null
+function dissolve(update){
+ if(reduce||isMini||document.hidden||!document.startViewTransition){update();return}
+ trackTransition?.skipTransition()
+ $('fading')?.remove()
+ const transition=document.startViewTransition(()=>{
+  update()
+  tick(performance.now())
+ })
+ trackTransition=transition
+ transition.ready.catch(()=>{})
+ transition.finished.finally(()=>{if(trackTransition===transition)trackTransition=null})
+}
+chrome.webview.addEventListener('message',({data:d})=>{
+ if(pendingFrame){pendingFrame.push(d);return}
+ if(remote&&connected&&d.changed&&d.track&&lastTitle!==d.title+' / '+d.artist){
+  pendingFrame=[d]
+  dissolve(()=>{
+   const messages=pendingFrame
+   pendingFrame=null
+   for(const event of messages)receive(event)
+  })
+ }else receive(d)
+})
+function receive(d){
+ if(d.peak!==undefined){livePeak=d.peak;peakTime=performance.now();return}
+ if(d.error)msg(d.error)
+ if('compact' in d){isMini=d.compact;isFull=d.full;document.body.classList.toggle('compact',isMini);document.body.classList.toggle('full',isFull);$('full').title=isFull?'Salir de pantalla completa (Esc)':'Pantalla completa (F)';wake();resize()}
+ if(!remote)return
+ if(d.waiting){if(!connected)return waiting();if(!waitUntil)waitUntil=performance.now()+1400;if(performance.now()>waitUntil){finishSong();waiting()}return}
+ if(d.track){if(!connected)wake();document.body.classList.remove('awaiting');waitUntil=0;
+ if(d.changed||!connected){newSong(d.title,d.artist,d.playing);manual=false;lines=[];idx=-9;caption=d.title;sourceName=d.source;$('song').textContent=d.title;$('artist').textContent=d.artist||sourceName;$('launch').hidden=true;$('credit').textContent=sourceName+'  ·  Buscando letra…'}
+ const predicted=time(),err=d.position-predicted
+ const steady=connected&&!d.changed&&running&&d.playing&&Math.abs(err)<.35
+ anchor=steady?predicted+Math.max(-.012,err*.14):d.position;at=performance.now()
+ if(!connected||running!==d.playing)icon($('play'),d.playing?'pause':'play')
+ connected=true;running=d.playing;rate=d.rate;lengthSec=d.duration
+ }
+ if(d.cover){let v=serial,img=new Image();img.onload=()=>{if(v!==serial||!remote)return;clearTimeout(missingTimer);initialWidth=img.naturalWidth;showArt(img);upgradeIfReady()};img.onerror=()=>{if(v===serial)post('missingArt')};img.src='data:image/jpeg;base64,'+d.cover}
+ if(d.upgrade){let ticket=serial,hd=new Image();hd.onload=()=>{if(ticket===serial&&remote){candidate=hd;upgradeIfReady()}};hd.src='data:image/jpeg;base64,'+d.upgrade}
+ if(d.status&&!manual){$('credit').textContent=sourceName+'  ·  '+(d.status.startsWith('Sin letra')?'Sin letra sincronizada':d.status);if(d.rows){lines=d.rows;idx=-9}}
+}
+$('credit').onclick=()=>{if(remote)connect()}
+const rowIds=['earlier','before','line','after','later','far']
+function readLines(delta){
+ if(reduce||isMini||Math.abs(delta)!==1)return
+ return rowIds.map(id=>{
+  const node=$(id),box=node.getBoundingClientRect()
+  return {y:box.top+box.height/2,size:parseFloat(getComputedStyle(node).fontSize),visible:!!node.textContent}
+ })
+}
+function positionLines(i,advance,previous){
+ for(let [id,delta] of [['earlier',-2],['later',2],['far',3]]){
+ let btn=$(id),j=i+delta
+ btn.textContent=lines[j]?.[1]||''
+ btn.onclick=()=>{if(lines[j])seek(lines[j][0]+Number($('delay').value)+.005)}
+ }
+ const gap=Math.min(innerHeight*.039,innerWidth*.03)
+ $('above').style.bottom=($('verses').clientHeight-ln.offsetTop+gap)+'px'
+ $('below').style.top=(ln.offsetTop+ln.offsetHeight+gap)+'px'
+ for(const id of rowIds)$(id).getAnimations().forEach(a=>a.cancel())
+ if(!previous)return
+ const duration=verseDuration(i,520)
+ rowIds.forEach((id,j)=>{
+  const old=previous[j+advance],el=$(id)
+  if(!old?.visible||!el.textContent)return
+  const box=el.getBoundingClientRect(),offset=old.y-box.top-box.height/2
+  const scale=old.size/parseFloat(getComputedStyle(el).fontSize)
+  el.animate([{transform:'translateY('+offset+'px) scale('+scale+')'},{transform:'none'}],
+   {duration,easing:'cubic-bezier(.22,.71,.25,1)'})
+ })
+}
+let hideTimer
+function wake(){
+ document.body.classList.remove('idle');clearTimeout(hideTimer)
+ if(isFull)hideTimer=setTimeout(()=>{if(!document.body.classList.contains('awaiting')&&!document.querySelector('dialog[open]')&&isFull&&!drag)document.body.classList.add('idle')},1150)
+}
+let mousePoint
+addEventListener('pointermove',e=>{
+ if(e.pointerType==='mouse'&&mousePoint&&Math.abs(mousePoint[0]-e.screenX)+Math.abs(mousePoint[1]-e.screenY)<3)return
+ mousePoint=[e.screenX,e.screenY];wake()
+})
+addEventListener('pointerup',()=>{if(!document.body.classList.contains('idle'))wake()})
+document.querySelectorAll('dialog').forEach(d=>{d.onclose=wake;d.addEventListener('click',e=>{if(e.target===d){let b=d.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)d.close()}})})
+document.querySelectorAll('.glass').forEach(el=>el.onpointermove=e=>el.style.setProperty('--x',e.clientX-el.getBoundingClientRect().left+'px'))
+$('layout').onclick=()=>{if(artOnly)return;if(theme!==0){selectTheme(0);document.body.classList.remove('focus')}let yes=document.body.classList.toggle('focus');$('layout').classList.toggle('on',yes);$('layout').title=yes?'Mostrar portada':'Solo letras';resize()}
+addEventListener('dblclick',e=>{
+ if(!isMini&&!e.target.closest('header,footer,dialog,select,input,button,#credit')&&!document.querySelector('dialog[open]')){
+  clearTimeout(sideClick);e.preventDefault();post('full')
+ }
+})
+let sideClick
+document.querySelectorAll('.side').forEach(btn=>btn.addEventListener('click',e=>{
+ if(e.detail===0)return
+ e.stopImmediatePropagation()
+ clearTimeout(sideClick)
+ if(e.detail===1){const fn=btn.onclick;sideClick=setTimeout(()=>fn?.(),310)}
+},true))
+addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||e.target.tagName==='SELECT')return;if(e.key.toLowerCase()==='f'&&!e.ctrlKey&&!e.altKey)post('full');if(e.key.toLowerCase()==='l'&&!e.ctrlKey&&!e.altKey)$('layout').click()})
+function updateMode(){
+ $('sourceName').textContent=$('source').selectedOptions[0].text
+ $('prev').title=remote?'Canción anterior':'Verso anterior';$('next').title=remote?'Canción siguiente':'Verso siguiente'
+}
+$('source').addEventListener('change',updateMode)
+new MutationObserver(updateMode).observe(document.body,{attributes:true,attributeFilter:['class']})
+
+// Animations use the track clock so pausing, seeking and changing songs work identically.
+const cards=[...$('cards').children], phrase=$('phrase'), scene=$('scene'), trail=$('trail'), pen=trail.getContext('2d')
+let theme=storage.getItem("theme"), sceneKey='', wordList=[], activeWords=[], previousRows=null, cachedColor=''
+let artOnly=!!init[7]
+function displayMode(value,save=true){
+ artOnly=value
+ document.body.classList.toggle('artOnly',value)
+ if(value){document.body.classList.remove('focus');$('layout').classList.remove('on')}
+ $('withText').setAttribute('aria-pressed',String(!value))
+ $('withoutText').setAttribute('aria-pressed',String(value))
+ if(save){storage.setItem('artOnly',Number(value));sceneKey='';restKey='';idx=-9}
+}
+$('withText').onclick=()=>displayMode(false)
+$('withoutText').onclick=()=>displayMode(true)
+displayMode(artOnly,false)
+const themeIds=[0,1,2,3,4,6,7];if(!themeIds.includes(theme))theme=firstTheme
+const targets=Array.from({length:8},()=>{let el=document.createElement('span');$('depth').append(el);return el})
+function selectTheme(n,save=true){
+ theme=n;sceneKey='';idx=-9;if(n!==0){document.body.classList.remove('focus');$('layout').classList.remove('on')}
+ cards.forEach((b,i)=>b.setAttribute('aria-pressed',String(themeIds[i]===n)))
+ $('themes').title='Temas · '+cards[themeIds.indexOf(n)].querySelector('b').textContent+' (T)'
+ if(save)storage.setItem('theme',n)
+ if($('gallery').open)$('gallery').close()
+ wake()
+}
+cards.forEach((b,i)=>b.onclick=()=>selectTheme(themeIds[i]))
+$('themes').onclick=()=>$('gallery').showModal()
+addEventListener('keydown',e=>{
+ if(e.repeat||e.altKey||e.ctrlKey||document.querySelector('dialog[open]')||e.target.tagName==='SELECT')return
+ if(e.key.toLowerCase()==='t'){selectTheme(themeIds[(themeIds.indexOf(theme)+1)%cards.length]);msg(cards[themeIds.indexOf(theme)].querySelector('b').textContent)}
+})
+selectTheme(theme,false);showArt(cover)
+function clockWords(rows,d){
+ let all=[]
+ rows.forEach(([start,str,words],row)=>{
+ let end=rows[row+1]?.[0]??(d>start?d:start+4)
+ let parts=words?.length?words:str.trim().split(/\s+/).map(t=>[t])
+ let weight=parts.reduce((n,[s])=>n+Math.sqrt(s.length||1),0),t=start
+ parts.forEach(([text,from,to,glue],j)=>{
+ let next=t+Math.min(10,Math.max(.2,end-start))*Math.sqrt(text.length||1)/weight
+ if(text.trim())all.push({text:text.trim(),from:from??t,to:to??next,row,j,glue})
+ t=next
+ })
+ })
+ return annotate(all)
+}
+// Match complete words, including accented Spanish and English lyrics.
+const symbols=[
+ ['bebe vida amor corazon corazones tequiero quiero quererte amar amo love loves loved loving heart hearts baby querer carino querida querido amame quiereme amorcito fond affection lovers nena nene nenas quieras','M50 91C27 73 5 56 5 31C5 8 35 1 50 22C65 1 95 8 95 31C95 56 73 73 50 91Z'],
+ ['luna noche noches moon night tonight midnight medianoche','M56 6A44 44 0 1 0 93 66A42 42 0 0 1 56 6ZM78 7L83 22L98 27L83 32L78 47L73 32L58 27L73 22Z'],
+ ['estrella estrellas brilla brillar brillo sky star stars shining shine sparkle','M50 5L62 35L95 38L70 60L78 92L50 75L22 92L30 60L5 38L38 35Z'],
+ ['sol dia dias amanecer verano sun sunny sunshine daylight summer calor bronceo soleado','M27 50a23 23 0 1 0 46 0a23 23 0 1 0 -46 0ZM84 50a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM73 78a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM45 89a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM17 78a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM6 50a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM17 22a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM45 11a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM73 22a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z'],
+ ['duro fuego arde quemar quema llama caliente fire flame burn burning hot','M43 6Q78 23 69 51Q82 44 82 36C104 74 72 94 50 94S1 71 22 36Q22 52 34 53Q51 32 43 6ZM50 94Q25 83 52 57Q75 84 50 94Z'],
+ ['rayo rayos tormenta trueno electrico lightning thunder power electric','M56 5L14 58H45L38 95L87 40H55L70 5Z'],
+ ['musica cancion canciones canta music melody sing song beat dance dancing sonidos','M26 21L88 6V71C88 88 56 94 56 77C56 68 67 61 78 63V32L36 42V81C36 97 4 102 4 87C4 76 14 70 26 72Z'],
+ ['tiempo reloj segundos minutos hora horas time clock hours hour seconds espera','M5 50a45 45 0 1 0 90 0a45 45 0 1 0 -90 0ZM45 20H55V47L73 58L68 67L45 53Z'],
+ ['vista viste visto ojos ojo mirada mirar mirame ver veo eyes eye look see looking vio ves ojitos looked looks gaze mirarte verte miras','M3 50Q50 -8 97 50Q50 108 3 50ZM32 50a18 18 0 1 0 36 0a18 18 0 1 0 -36 0ZM42 50a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z'],
+ ['sensual sexy besos besame labios boca kissing lips mouth besaste besarme kissed','M3 46Q30 12 50 29Q70 12 97 46Q50 112 3 46ZM18 47Q50 40 82 47Q50 59 18 47Z'],
+ ['llueve lluvia nubes nube rain raining clouds cloud','M23 60C-2 60 -1 28 21 26C32 -2 70 2 75 30C100 26 104 60 78 60ZM26 67H36L26 88H16ZM48 67H58L46 95H36ZM70 67H80L70 88H60Z'],
+ ['agua tear water banas bath','M50 4C37 26 17 43 17 62A33 33 0 0 0 83 62C83 43 63 26 50 4ZM28 60H36Q37 74 51 76V84Q29 82 28 60Z'],
+ ['mar olas ola ocean sea waves wave beach','M4 65Q20 66 31 38C43 6 77 9 95 34Q69 24 61 46Q54 70 95 65V74Q75 80 50 69Q28 80 4 74ZM4 82Q27 88 50 77Q75 88 95 82V91Q73 97 50 86Q25 97 4 91Z'],
+ ['rosa rosas flor flores rose roses flower flowers','M50 19C65 -9 98 16 80 35C112 41 92 78 68 63C72 95 28 95 32 63C8 78 -12 41 20 35C2 16 35 -9 50 19ZM39 43a11 11 0 1 0 22 0a11 11 0 1 0 -22 0Z'],
+ ['mundo planeta tierra world earth planet','M5 50a45 45 0 1 0 90 0a45 45 0 1 0 -90 0ZM32 18Q14 29 14 46H27Q27 31 32 18ZM68 18Q86 29 86 46H73Q73 31 68 18ZM32 82Q14 71 14 54H27Q27 69 32 82ZM68 82Q86 71 86 54H73Q73 69 68 82ZM36 46Q37 22 50 13Q63 22 64 46ZM36 54Q37 78 50 87Q63 78 64 54Z'],
+ ['volar vuelo vuela avion fly flying flight plane vuele vole','M4 39L96 5L67 96L44 62L78 24L36 55Z M36 66L46 79L36 88Z'],
+ ['casa hogar home house','M3 47L50 6L97 47H84V92H60V63H40V92H16V47Z'],
+ ['miss chica reina rey corona queen king crown','M5 24L30 45L50 8L70 45L95 24L82 73H18ZM18 80H82V90H18Z'],
+ ['dinero billete money cash dollar dollars','M44 2H56V12Q74 13 82 25L70 35Q62 26 50 26C30 26 28 39 52 42C95 48 88 84 56 87V98H44V87Q25 85 16 73L29 63Q39 74 53 73C70 73 74 60 48 57C6 50 13 16 44 12Z'],
+ ['carro coche auto car drive driving manejar','M6 51L13 43L23 19Q25 14 32 14H68Q75 14 77 19L87 43L94 51V84H75V74H25V84H6ZM23 41H77L69 24H31ZM17 58a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM71 58a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z'],
+ ['mensaje mensajes text message phone celular llamame call','M7 13H93V74H49L23 93V74H7ZM23 43a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM44 43a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM65 43a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z'],
+ ['sonrisa sonrie smiling smiled smile','M5 50a45 45 0 1 0 90 0a45 45 0 1 0 -90 0ZM28 39a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM60 39a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM25 56H75Q50 95 25 56Z'],
+ ['luz luces light lights magic','M43 4Q49 44 87 50Q49 56 43 96Q37 56 1 50Q37 44 43 4ZM80 1L84 14L97 18L84 22L80 35L76 22L63 18Z'],
+ ['poderoso diamante diamantes joya diamond diamonds','M20 17H80L97 40L50 92L3 40ZM19 36H33L40 24H28ZM43 36H57L50 24ZM67 36H81L72 24H60ZM21 45L41 71L32 45ZM42 45L50 72L58 45ZM68 45L59 71L79 45Z'],
+ ['infinito siempre eternidad infinity forever always','M50 37C23 -7 -13 49 9 71Q29 89 50 62C77 108 113 51 91 29Q71 11 50 37ZM41 50C15 83 10 20 35 43ZM59 50C85 17 90 80 65 57Z'],
+ ['pasarela pasarelas tacon tacones zapatos zapatillas heels runway catwalk','M17 10Q27 28 43 48L58 65Q64 72 79 68L94 76Q101 88 86 88H59Q48 88 43 79L26 53Q19 42 16 59L14 88H7L9 53Q9 44 5 36Q2 24 17 10Z'],
+ ['modelo modelos moda fashion vestido vestidos model dress ropa outfit estilo style lookbook','M31 6H41Q50 31 59 6H69L72 27L63 40H37L28 27ZM37 47H63Q82 62 91 85Q50 102 9 85Q18 62 37 47Z'],
+ ['rotar rotate vueltas vuelta girar gira giro girando spin turn around cambio change changes','M8 46A41 41 0 0 1 75 18L86 7L92 40L58 36L66 28A27 27 0 0 0 22 46ZM92 54A41 41 0 0 1 25 82L14 93L8 60L42 64L34 72A27 27 0 0 0 78 54Z'],
+ ['fama famosa famoso revista foto fotos camara paparazzi camera flash photo picture selfie portada','M6 31Q6 23 15 23H30L36 12H64L70 23H85Q94 23 94 31V78Q94 86 85 86H15Q6 86 6 78ZM72 55A22 22 0 1 0 28 55A22 22 0 1 0 72 55ZM63 55A13 13 0 1 1 37 55A13 13 0 1 1 63 55ZM76 31H86V38H76Z'],
+ ['copas copa brindis drink drinks trago tragos bar champan champagne chinchin bebida bebidas embriagado drunk toast','M4 18H95L56 60V82L76 88V95H24V88L44 82V60ZM24 27L32 36H68L76 27Z'],
+ ['abanico fan viento aire breeze wind','M50 89L3 38Q50 -14 97 38ZM45 69L23 32L17 37ZM49 67L44 19L37 21ZM51 67L63 21L56 19ZM55 69L83 37L77 32ZM43 91L50 84L57 91L50 98Z'],
+ ['arriba sube subelo up higher high top altura cima','M50 4L97 50H70V92H30V50H3Z'],
+ ['escandalo grita ruido grito loud scream shout volumen suena voceado gritar','M6 37H30L58 13V87L30 63H6ZM65 36L72 29Q90 50 72 71L65 64Q76 50 65 36ZM78 21L85 14Q112 50 85 86L78 79Q100 50 78 21Z'],
+ ['carretera calle camino acera street road highway ruta','M36 7H64L95 94H5ZM48 14L47 30H53L52 14ZM46 40L45 55H55L54 40ZM44 67L42 90H58L56 67Z'],
+ ['lao lado lados right izquierda derecha','M3 50L35 17V38H65V17L97 50L65 83V62H35V83Z'],
+ ['rumba mambo reggaeton salsa perreo perrear regueton disco dj club bass bajo sonido','M6 48A44 44 0 0 1 94 48V72Q94 87 79 87H66V47H81A31 31 0 0 0 19 47H34V87H21Q6 87 6 72Z'],
+ ['millones billetes rico ricos millon million rich lujo marca cadena joyas oro gold','M50 4L89 32L74 82L50 96L26 82L11 32ZM50 17L36 39L50 77L64 39ZM23 35L35 65L27 37L39 21ZM77 35L65 65L73 37L61 21Z'],
+ ['lucete cosita cositas lucir deslumbrar deslumbra luciendo magia brillas superestrella superestrellas universo universe galaxia galaxy diferente cliche','M40 6Q44 46 80 51Q44 56 40 96Q36 56 0 51Q36 46 40 6ZM80 1Q83 19 99 21Q83 24 80 41Q77 24 61 21Q77 19 80 1ZM81 66L86 77L97 82L86 86L81 97L77 86L66 82L77 77Z'],
+ ['oh yeah ayeh ayoh hey ole aja aha descomunal boom bang energia pow ohh ah ahh ahah ahyay oheh eyo ohohoh woo woah yea yaquiyaquiah yaquiyaquiyaquieh','M50 1L58 30L81 10L73 38L99 36L77 55L97 71L66 68L69 97L49 75L31 97L33 68L3 72L23 53L1 36L29 38L19 10L42 30Z'],
+ ['artista artistas micro microfono cantante rapper rap cantar singer voice mic microphone royce zzoilo aitana cantarte conciertos','M41 29A25 25 0 1 1 71 59ZM34 34L66 66L21 95L5 79Z'],
+ ['enojo enojado enojada enojas enfado enfada enfadado enfadada molesto molesta coraje furioso furiosa odio odiar odias angry mad anger annoyed hate enoja enojar enojarme enoje peleo pleito','M5 50a45 45 0 1 0 90 0a45 45 0 1 0 -90 0ZM19 28L45 39V49L19 38ZM81 28L55 39V49L81 38ZM26 75Q50 38 74 75H64Q50 57 36 75Z'],
+ ['tristeza tristesa triste tristes pena dolor duele dolio doler dolido dolida deprimido deprimida depresion sufrir sufro sufrimiento sad sadness hurting hurt sorrow pain tristemente tristisimo tristezas cruel mala malas mess tired broken sufri sufriendo sufres','M5 50a45 45 0 1 0 90 0a45 45 0 1 0 -90 0ZM18 38Q31 50 44 38V47Q31 59 18 47ZM56 38Q69 50 82 38V47Q69 59 56 47ZM26 75Q50 38 74 75H64Q50 57 36 75ZM23 53Q12 65 22 66Q31 65 23 53Z'],
+ ['desamor ruptura roto rota rompio rompiste decepcion traicion traicionaste infiel infidelidad abandonaste abandono mentira mentiras engano enganaste ex heartbreak heartbroken breakup cheating betrayal dejado fallas falla fail pretend','M45 87C26 72 4 54 4 31C4 9 32 3 47 21L34 44L50 51L38 65L49 72ZM55 87L61 68L49 62L64 47L46 40L57 18C74 2 96 10 96 31C96 53 76 72 55 87Z'],
+ ['alegria ok okay alegre alegres felicidad feliz felices contento contenta sonrio sonriendo disfruta gozar gozo joy joyful delighted happiness happy','M5 50a45 45 0 1 0 90 0a45 45 0 1 0 -90 0ZM15 41Q29 17 43 41V48Q29 31 15 48ZM57 41Q71 17 85 41V48Q71 31 57 48ZM24 55H76Q72 80 50 80Q28 80 24 55Z'],
+ ['festejar festejo festeja festejando festejamos celebracion celebrar celebra celebramos celebrando fiesta fiestas party partying celebrate celebration carnaval cheers brindemos brindar brindando festeje festejen festejan celebran celebro festejemos celebremos','M4 96L25 32L68 75ZM22 57L17 70L26 78L39 74ZM37 31Q55 26 46 7L56 4Q68 32 42 40ZM62 57Q77 38 97 54L92 64Q78 53 69 65ZM52 43L78 18L85 25L59 50ZM19 15a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM85 36a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM76 80a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM63 7a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z'],
+ ['rabia ira furia rabioso rabiosa furor grrr rabiar rage furious wrath enraged','M50 2L60 21L80 12L78 34L98 40L82 55L94 76L71 75L67 96L50 83L33 96L29 75L6 76L18 55L2 40L22 34L20 12L40 21ZM26 35L46 42V51L26 44ZM74 35L54 42V51L74 44ZM32 69Q50 39 68 69H58Q50 56 42 69Z'],
+ ['nostalgia extrano extranas extranando extranarte anoro anhelo recordar ayer memoria memories yesterday missing acuerdas acordaba recordarte','M8 15H92V85H8ZM18 31L50 54L82 31V21L50 44ZM18 43V73L38 58ZM82 43V73L62 58Z'],
+ ['miedo terror asusta asustado asustada temor panico afraid scared scary fear terrified','M5 50a45 45 0 1 0 90 0a45 45 0 1 0 -90 0ZM27 39a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM61 39a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM39 66a11 11 0 1 0 22 0a11 11 0 1 0 -22 0Z'],
+ ['llanto llorar llora lloras lloro lloraba llore llorando lagrima lagrimas tears crying cried cry','M5 50a45 45 0 1 0 90 0a45 45 0 1 0 -90 0ZM18 38Q31 50 44 38V47Q31 59 18 47ZM56 38Q69 50 82 38V47Q69 59 56 47ZM26 55H35V78H26ZM65 55H74V78H65ZM42 71Q50 55 58 71V78Q50 69 42 78Z'],
+ ['paz calma tranquilo tranquila tranquilidad respirar respiro relajar peace peaceful calm relax quiet','M5 50a45 45 0 1 0 90 0a45 45 0 1 0 -90 0ZM18 38Q31 50 44 38V47Q31 59 18 47ZM56 38Q69 50 82 38V47Q69 59 56 47ZM24 57H34Q50 81 66 57H76Q50 98 24 57Z'],
+ ['sorpresa sorprende sorprendido sorprendida sorprendi asombro wow incredible omg shock surprise chimba acaso chido','M5 50a45 45 0 1 0 90 0a45 45 0 1 0 -90 0ZM25 38a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM59 38a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM43 69a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z'],
+ ['risas risa reir riendo reimos jajaja jaja haha lol laugh laughing laughter','M5 50a45 45 0 1 0 90 0a45 45 0 1 0 -90 0ZM18 27L43 39L18 50V41L28 39L18 36ZM82 27L57 39L82 50V41L72 39L82 36ZM23 55H77Q69 84 50 84Q31 84 23 55Z'],
+ ['enamorado enamorada enamore enamoras enamorar enamoraste adoro adorar encantado encanta fascina crush adore gosto zaitut gogoko','M5 50a45 45 0 1 0 90 0a45 45 0 1 0 -90 0ZM31 49C-2 26 26 19 31 30C37 19 63 26 31 49ZM69 49C37 26 63 19 69 30C74 19 102 26 69 49ZM24 57H34Q50 81 66 57H76Q50 98 24 57Z'],
+ ['cumpleanos cumple cumpleanera cumpleanero pastel birthday cake','M7 63H93V91H7ZM7 55V46Q7 38 18 38H82Q93 38 93 46V55ZM22 31Q10 24 22 9Q34 24 22 31ZM50 31Q35 22 50 2Q65 22 50 31ZM78 31Q66 24 78 9Q90 24 78 31Z'],
+ ['suerte fortuna afortunado afortunada lucky luck','M46 45C43 30 16 18 30 7Q42 0 50 12Q58 0 70 7C84 18 57 30 54 45L54 46C70 40 82 14 93 30Q100 42 88 50Q100 58 93 70C82 86 70 60 54 54C57 70 84 82 70 93Q58 100 50 88Q42 100 30 93C16 82 43 70 46 54C30 60 18 86 7 70Q0 58 12 50Q0 42 7 30C18 14 30 40 46 46Z'],
+ ['besito besitos besar besarte beso kisses kiss','M5 50a45 45 0 1 0 90 0a45 45 0 1 0 -90 0ZM20 41Q31 19 43 41V48Q31 33 20 48ZM56 37H79V45H56ZM42 54Q71 54 59 65Q71 76 42 76V69H52V61H42Z'],
+ ['soledad solo sola solos solas vacio vacia nadie alone lonely emptiness','M30 28a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM12 92V81C12 38 88 38 88 81V92Z'],
+ ['celos celoso celosa envidia jealous jealousy envy','M5 50a45 45 0 1 0 90 0a45 45 0 1 0 -90 0ZM15 34H43V42H36V50H25V42H15ZM57 34H85V42H75V50H64V42H57ZM29 66L70 58V68L29 76Z'],
+ ['sueno suenos sonar sonando dormir dormido dormida durmiendo descansa cansada cansado dream dreams dreaming asleep sleep sleepy','M5 50a45 45 0 1 0 90 0a45 45 0 1 0 -90 0ZM18 38Q31 50 44 38V47Q31 59 18 47ZM56 38Q69 50 82 38V47Q69 59 56 47ZM39 60H61V66L51 73H61V80H39V73L49 66H39Z'],
+ ['promesa prometo prometi casar boda casarme casarnos matrimonio anillo wedding ring married marry sincero verdad sincera truth honest juro','M18 63a32 32 0 1 0 64 0a32 32 0 1 0 -64 0ZM30 63a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM27 12L36 3H64L73 12L50 28Z'],
+ ['libertad libre libres volando freedom free wings butterfly mariposas mariposa','M45 43C9 -17 -12 24 19 55C-5 84 33 103 45 66ZM55 43C91 -17 112 24 81 55C105 84 67 103 55 66Z'],
+ ['secreto secretos silencio callar callado callada callate shh secret silence silent','M5 50a45 45 0 1 0 90 0a45 45 0 1 0 -90 0ZM27 39a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM61 39a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM23 60H32V55H39V60H46V55H54V60H61V55H68V60H77V68H68V73H61V68H54V73H46V68H39V73H32V68H23Z'],
+ ['adios despedida despedir despedirme goodbye bye farewell irme marchar marcho viaje maleta','M7 28H28V10H72V28H93V86H7ZM38 20V28H62V20ZM22 37V77H30V37ZM70 37V77H78V37Z'],
+ ['victoria ganar ganamos triunfo campeon campeones logro exito ganador ganadora winner winning victory champion win trophy brave glory increibles','M21 8H79V18H96Q96 52 71 54Q65 64 56 65V79H74V93H26V79H44V65Q35 64 29 54Q4 52 4 18H21ZM15 27Q15 39 25 43L22 27ZM85 27H78L75 43Q85 39 85 27Z'],
+ ['atardecer atardeceres ocaso anochecer sunset sundown dusk','M5 60H95V68H5ZM16 74H84V81H16ZM32 87H68V94H32ZM22 54A28 28 0 0 1 78 54ZM46 5H54V19H46ZM13 20L19 14L29 24L23 30ZM87 20L81 14L71 24L77 30ZM4 42H16V50H4ZM84 42H96V50H84Z'],
+ ['conocer encontrar encontre encontrarnos encontrarte encontrara buscame busco busca perdi hallar destino rumbo norte sur compass find lost','M5 50a45 45 0 1 0 90 0a45 45 0 1 0 -90 0ZM23 77L40 40L77 23L60 60ZM44 50a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z'],
+ ['pregunto pregunta preguntas preguntar duda dudas sucedio hiciste why question hice sucedido','M17 33C17 -5 84 -5 84 31C84 55 59 52 59 68H40C40 43 64 44 64 31C64 17 37 17 37 33ZM39 85a10 10 0 1 0 20 0a10 10 0 1 0 -20 0Z'],
+ ['eheh eheheh eheheheh eheheheheh ohoh ey eyey yeahyeah tarareo tarareando improvisando melodia voz susurro gemido ritmo ohohohuhoh uhoh uohoh uohohoh uohohohohoh uh','M5 43a5 5 0 0 1 10 0v14a5 5 0 0 1 -10 0ZM18 30a5 5 0 0 1 10 0v40a5 5 0 0 1 -10 0ZM31 39a5 5 0 0 1 10 0v22a5 5 0 0 1 -10 0ZM44 13a5 5 0 0 1 10 0v74a5 5 0 0 1 -10 0ZM57 26a5 5 0 0 1 10 0v48a5 5 0 0 1 -10 0ZM70 36a5 5 0 0 1 10 0v28a5 5 0 0 1 -10 0ZM83 46a5 5 0 0 1 10 0v8a5 5 0 0 1 -10 0Z'],
+ ['cuarto cama habitacion dormitorio almohada bed bedroom room','M6 16H17V59H94V84H83V73H17V84H6ZM45 31H76Q94 31 94 49V53H45ZM21 43a10 10 0 1 0 20 0a10 10 0 1 0 -20 0Z'],
+ ['pies pie pasos paso caminar camina caminando huella huellas pisadas feet footsteps footprints walking','M18 63C18 54 8 44 11 32C14 18 35 15 40 32C44 45 34 54 35 63ZM18 70H35C38 95 15 96 18 70ZM65 74C64 63 56 57 60 45C65 29 86 32 89 45C92 57 82 65 82 74ZM65 81H82C84 101 62 100 65 81ZM27 12a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM14 14a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM61 25a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM78 27a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z'],
+ ['thinking think thoughts pensando pienso piensa pensarte pensamiento mente head mind faltaba falto pensandote imagines imagino','M25 66C0 66 -1 32 17 27C17 10 41 4 51 14C67 1 89 15 85 32C103 43 90 70 73 66ZM19 80a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM8 92a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM27 41a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM46 41a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM65 41a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z'],
+ ['caminos rutas cruzan juntan cruzamos juntarnos juntos volvernos reencuentro unir unidos crossroads paths together','M5 12H38L28 22L48 42L39 51L19 31L8 42ZM62 12H95L92 42L81 31L62 50L82 70L93 59V92H60L71 81L52 61L21 92L11 82L72 22Z'],
+ ['botellas botella botellita vino tequila ron whiskey whisky cerveza cervezas beber bebo wine bottles bottle beer tomando','M18 7H33V30Q43 36 43 47V84Q43 91 36 91H15Q8 91 8 84V47Q8 36 18 30ZM15 50V71H36V50ZM65 16H80V37Q90 43 90 54V84Q90 91 83 91H62Q55 91 55 84V54Q55 43 65 37ZM62 56V75H83V56Z'],
+ ['ojala deseo deseos desear suertecita esperanza espero wish wishes hope hopefully','M67 4L75 23L96 26L80 40L85 60L67 49L48 60L53 40L37 26L59 23ZM5 71L42 36L40 50L12 78ZM12 92L42 62L40 74L19 99ZM42 95L64 60L72 56L50 98Z'],
+ ['acariciarte acariciar caricia caricias abrazarte abrazar amantes placer mami hug hugs embrace darling besa besas besando','M34 90C21 79 4 68 4 52C4 37 24 33 34 45C45 33 64 37 64 52Q64 69 34 90ZM32 30Q29 6 54 11Q61 12 66 19C79 1 100 12 96 31Q93 47 72 61Q78 28 49 29L34 35Z'],
+ ['fuiste irte vas marchaste dejar dejaras dejare dejame vuelve volverte regresar regreso regresa vengas quedate quedo stay leave left return back quedarnos quedarno vete deja llegando','M9 6H63V30H54V15H32V86H54V68H63V95H9ZM43 42H71V28L96 50L71 72V58H43Z'],
+ ['olvido olvidar olvidarte olvide pasado semanas meses forget forgotten waiting','M18 5H82V14H77V23Q77 38 59 50Q77 62 77 77V86H82V95H18V86H23V77Q23 62 41 50Q23 38 23 23V14H18ZM33 14V24Q33 33 50 45Q67 33 67 24V14ZM33 84L50 65L67 84Q69 65 50 55Q31 65 33 84Z'],
+ ['suave suavecito despacio lentamente lento lenta suavemente flotar pluma feather soft slowly gentle','M6 88L25 69C18 27 57 1 93 7L31 82L14 96ZM38 83L95 16Q95 40 78 57L63 58L72 63Q57 82 38 83Z'],
+ ['escondio escondido escondida lugar sitio aqui alla donde lejos cerca distancia location place here where esconde','M50 96C39 79 15 56 15 38A35 35 0 0 1 85 38C85 56 61 79 50 96ZM36 38a14 14 0 1 0 28 0a14 14 0 1 0 -28 0Z'],
+ ['escribe escribes escribir escriba escribeme escribo dime digo carta letras texting write tell','M5 17Q5 10 13 10H87Q95 10 95 17V66Q95 73 87 73H56L29 94V73H13Q5 73 5 66ZM20 28V36H80V28ZM20 46V54H62V46Z'],
+ ['perfume perfumes aroma olor fragancia oler huele scent fragrance smell cologne scented','M35 5H65V19H35ZM42 25H58V33H71Q89 33 89 51V77Q89 94 72 94H28Q11 94 11 77V51Q11 33 29 33H42ZM29 50V77H71V50ZM70 9H87V15H70ZM89 24a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z'],
+ ['adiccion adicto adicta vicio addicted addiction addictive hooked magnet magnetismo iman magnetica magnetico irresistible attraction atraccion obsesion obsesionado obsesionada obsession obsessed crave craving desire','M9 9H34V53A16 16 0 0 0 66 53V9H91V53A41 41 0 0 1 9 53ZM15 25H28V32H15ZM72 25H85V32H72Z'],
+ ['pecho latido latidos corazoncito pulsos pulso palpita palpitando heartbeat heartbeats pulse beating racing chest alive living','M3 44H25L38 10L58 72L68 44H97V55H76L58 97L38 38L32 55H3Z'],
+ ['mano manos dedos palma piel tocar tocame tocando hands hand palm fingers finger touch touching skin held holding','M20 63L6 46Q5 37 15 38L29 51V19A5 5 0 0 1 39 19V43H43V9A5 5 0 0 1 53 9V43H57V14A5 5 0 0 1 67 14V45H71V24A5 5 0 0 1 81 24V64C81 104 38 105 20 63Z'],
+ ['acuerdo fotografia retrato memorias acordarme acordar recuerdo recuerdos remember remembering remembered photos polaroid memory retro','M9 5H91V95H9ZM18 15V70H82V15ZM26 61L43 37L56 50L65 41L78 61ZM58 29a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z'],
+ ['roca piedra veta mineral quartz crystal cristal gemstone gem montana montanas aventura reto subir escalar peso stone rocks mountain mountains hill climb climbing heights highs lows peak valley','M3 84L30 27L42 47L61 9L98 84ZM45 61L58 54L66 61L73 55L61 31Z'],
+ ['nino nina ninos ninas infancia pequeno pequena hijos hijo hija babies child children kids kid boy boys childhood young younger born nacimiento nacer','M13 40A15 15 0 1 1 31 18Q50 9 69 18A15 15 0 1 1 87 40C108 110 -8 110 13 40ZM28 46a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM62 46a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM38 61Q50 54 62 61L50 73Z'],
+ ['nombre nombres apellido identidad apodo name names named nickname face cara rostro carita persona gente woman hombre mujer','M5 18H95V82H5ZM21 40a10 10 0 1 0 20 0a10 10 0 1 0 -20 0ZM15 69Q31 37 47 69ZM56 35H84V43H56ZM56 55H76V63H56Z'],
+ ['futbol balon pelota gol goles juega juego jugar cancha estadio soccer football goal goals stadium game playing ball dai mundial maradona pele messi ronaldo mbappe maldini romario cristiano beckham iniesta kaka pibe salah','M4 50a46 46 0 1 0 92 0a46 46 0 1 0 -92 0ZM50 31L69 45L62 66H38L31 45ZM38 14Q50 10 62 14L56 23H44ZM13 49L20 30L25 42L21 55ZM87 49L80 30L75 42L79 55ZM23 73L37 75L42 87ZM77 73L63 75L58 87Z'],
+ ['bandera pais patria paises argentina brazil brasil colombia uruguay england inglaterra france francia germany alemania africa espana spain japan japon mexico korea corea netherlands holanda usa canada portugal italy italia america nation nations country countries flag flags homeland','M10 6H20V11C45 -5 59 30 92 11V60C59 79 45 44 20 60V95H10Z'],
+ ['valiente valientes valentia valor fuerte fuertes fuerza fuerzas poder guerrero luchar lucha bravery courage strong stronger strongest strength powerful fighting fighter fight warriors fearless bold tough resilience','M50 4Q72 18 91 17V45Q90 73 50 97Q10 73 9 45V17Q28 18 50 4ZM55 20L29 55H46L41 78L72 40H54Z'],
+ ['gloria medalla campeona premio premios medallero hazana honor orgullo orgulloso medal medals award awards proud pride success greatness best biggest','M9 5H32L47 32L26 41ZM91 5H68L53 32L74 41ZM20 66a30 30 0 1 0 60 0a30 30 0 1 0 -60 0ZM50 45L56 58L70 60L60 70L63 84L50 77L37 84L40 70L30 60L44 58Z'],
+ ['dale vamos venga animo ganas allez lets go run running faster speed move rush fast forward onward','M4 15H28L58 50L28 85H4L34 50ZM42 15H66L96 50L66 85H42L72 50Z'],
+ ['fe creer creo crees confianza confio confia believe believing believed faith trust hoping pray prayers blessing blessed miracle miracles milagro bendicion','M50 2L61 33L94 20L71 51L91 79L59 67L50 98L41 67L9 79L29 51L6 20L39 33ZM50 32L40 51L50 68L60 51Z'],
+ ['historia sabes aprender historias libro pagina cuento cuentos story stories book chapter pages page tale read reading learning learn learned understand','M5 15Q26 8 46 23V90Q26 75 5 82ZM54 23Q74 8 95 15V82Q74 75 54 90ZM14 29V36L37 43V36ZM14 46V53L37 60V53ZM63 36V43L86 36V29ZM63 53V60L86 53V46Z'],
+ ['direccion sendero way path route lead leading following journey trip step steps along reach future seguir sigue','M45 4H55V12H83L97 26L83 40H55V48H85V75H55V96H45V75H18L3 61L18 48H45V40H15V12H45Z'],
+ ['junio enero febrero marzo abril mayo julio agosto septiembre setiembre octubre noviembre diciembre calendario fecha mes hoy manana june january february march april july august september october november december calendar date month months today tomorrow weekend weekdays','M7 15H23V5H34V15H66V5H77V15H93V93H7ZM17 35H83V27H17ZM21 49H34V61H21ZM44 49H57V61H44ZM67 49H80V61H67ZM21 70H34V82H21ZM44 70H57V82H44Z'],
+ ['girasol girasoles margarita garden sunflower sunflowers daisy bloom blooming blossom petals petalos jardin primavera spring floral','M75 50a10 10 0 1 0 20 0a10 10 0 1 0 -20 0ZM68 71a10 10 0 1 0 20 0a10 10 0 1 0 -20 0ZM51 83a10 10 0 1 0 20 0a10 10 0 1 0 -20 0ZM29 83a10 10 0 1 0 20 0a10 10 0 1 0 -20 0ZM12 71a10 10 0 1 0 20 0a10 10 0 1 0 -20 0ZM5 50a10 10 0 1 0 20 0a10 10 0 1 0 -20 0ZM12 29a10 10 0 1 0 20 0a10 10 0 1 0 -20 0ZM29 17a10 10 0 1 0 20 0a10 10 0 1 0 -20 0ZM51 17a10 10 0 1 0 20 0a10 10 0 1 0 -20 0ZM68 29a10 10 0 1 0 20 0a10 10 0 1 0 -20 0ZM31 50a19 19 0 1 0 38 0a19 19 0 1 0 -38 0Z'],
+ ['playa isla islas caribe costa arena bronceado palmera vacaciones turks caicos island islands sand holiday vacation seaside coast tropical paradise paraiso','M5 91Q21 79 47 80L55 42Q33 46 30 64Q18 38 46 32Q31 24 11 38Q21 10 51 22Q47 9 31 6Q58 -3 62 20Q83 5 98 24Q76 20 70 30Q99 28 92 58Q84 40 69 42L58 80Q82 81 96 91Z'],
+ ['bonito bonita bellos bella bello hermoso hermosa belleza preciosas preciosa lindo linda guapa beautiful beauty pretty gorgeous stunning amazing lovely perfect perfecto perfecta perfection flawless handsome','M50 4Q87 5 87 42Q87 72 58 76V96H42V76Q13 72 13 42Q13 5 50 4ZM50 14A27 27 0 1 0 50 68A27 27 0 1 0 50 14ZM46 21L51 36L65 41L51 46L46 60L42 46L29 41L42 36Z'],
+ ['hablando hablo hablar dices dice dije dijeron diria contar voces talk told say said speak speaking conversation whisper whispered words diciendo explico','M5 9H74V53H39L21 68V53H5ZM83 31H96V81H78V95L59 81H38V62H83ZM17 31a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM34 31a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM51 31a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z'],
+ ['conectar conectando conexion conecta conectado vibra vibras conectados connected connecting connection vibe vibes bond link chain yours mine tuya tuyo contigo','M13 49L30 32Q48 14 68 35L58 45Q48 35 39 44L23 60Q8 80 31 82L51 62L61 72L43 90Q25 105 9 90Q-5 69 13 49ZM87 51L70 68Q52 86 32 65L42 55Q52 65 61 56L77 40Q92 20 69 18L49 38L39 28L57 10Q75 -5 91 10Q105 31 87 51Z'],
+ ['bruja brujeria hechizo encanto magica magico truco magical spell witch enchanted wizard wonder illusion','M6 84L61 29L73 41L18 96ZM51 51L61 41L63 43L53 53ZM22 3L27 18L42 23L27 28L22 43L17 28L2 23L17 18ZM80 50L85 66L99 71L85 76L80 92L75 76L61 71L75 66ZM82 1L86 11L97 15L86 19L82 29L78 19L68 15L78 11Z'],
+ ['novia novio novios pareja amores esposo esposa girlfriend boyfriend couple lover wife husband bride groom sweetheart girl honey babe','M13 25a16 16 0 1 0 32 0a16 16 0 1 0 -32 0ZM55 25a16 16 0 1 0 32 0a16 16 0 1 0 -32 0ZM4 85V69Q4 40 35 48L50 62L65 48Q96 40 96 69V85H64L50 96L36 85ZM50 84C21 65 42 57 50 69C58 57 79 65 50 84Z'],
+ ['dardo dardos certero diana meta objetivo punteria target targets dart darts bullseye aim aiming focus','M4 50a46 46 0 1 0 92 0a46 46 0 1 0 -92 0ZM15 50a35 35 0 1 0 70 0a35 35 0 1 0 -70 0ZM24 50a26 26 0 1 0 52 0a26 26 0 1 0 -52 0ZM35 50a15 15 0 1 0 30 0a15 15 0 1 0 -30 0ZM43 50a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z'],
+ ['senal perdida perdidas cobertura ringtone signal reception ringing calls calling missed online offline wifi','M3 32Q50 -11 97 32L89 42Q50 9 11 42ZM18 50Q50 20 82 50L73 60Q50 40 27 60ZM32 68Q50 51 68 68L59 78Q50 70 41 78ZM43 87a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z'],
+ ['llamada llamadas llamar llamo llamas contesta contestar telefono telephone phones dial hotline mobile','M12 8Q20 1 30 8L41 30L28 42Q34 62 58 72L70 59L92 70Q99 80 92 88Q75 105 43 82Q18 65 8 42Q0 21 12 8Z'],
+ ['caramelo caramelos dulce dulces azucar miel bombon caramel candy sugar sweet sweetness sweeter sweetest chocolate','M4 21L24 32Q12 50 24 68L4 79L7 50ZM96 21L76 32Q88 50 76 68L96 79L93 50ZM25 50a25 25 0 1 0 50 0a25 25 0 1 0 -50 0ZM34 57Q36 35 58 34L61 41Q46 44 41 60Z'],
+ ['cuidado peligro peligrosa peligroso veneno envenenado toxica toxico alerta auxilio ayuda danger warning careful poisonous poison toxic help sos trouble','M44 10Q50 0 56 10L96 82Q100 91 90 91H10Q0 91 4 82ZM43 32H57L54 61H46ZM44 75a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z'],
+ ['signo signos zodiaco horoscopo astrologia leo cancer venus libra escorpio aries piscis tauro virgo sagitario acuario capricornio geminis zodiac horoscope zodiacal constellation signs planets','M52 14L82 43L68 79L37 75L15 41L24 36L43 66L63 69L71 46L47 22ZM4 31a10 10 0 1 0 20 0a10 10 0 1 0 -20 0ZM36 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0ZM73 44a11 11 0 1 0 22 0a11 11 0 1 0 -22 0ZM56 82a11 11 0 1 0 22 0a11 11 0 1 0 -22 0ZM28 76a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z'],
+ ['herida heridas herido dolores desangrar sangre asfixiado vulnerable cicatriz dano lastima wounds wounded scars scar ouch blood bleeding bleed bones healing heal','M10 69L69 10Q81 0 92 12Q102 24 92 33L33 92Q21 102 9 91Q-1 80 10 69ZM31 50L50 69L69 50L50 31ZM17 78a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM75 22a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z'],
+ ['guitarra guitarras bachatero bachata acordes cuerda cuerdas guitar guitars strings acoustic chord chords blues band musician concierto concert serenade','M5 70Q5 50 25 47Q30 25 50 30L70 10L70 6L85 2L98 15L94 30L90 30L70 50Q75 70 53 75Q50 95 30 95Q5 95 5 70ZM34 56a10 10 0 1 0 20 0a10 10 0 1 0 -20 0ZM19 64L36 81L32 85L15 68Z'],
+ ['angel angeles cielo celestial alas bendita heaven heavenly angels halo divine','M50 5C8 5 8 29 50 29C92 29 92 5 50 5ZM50 13C75 13 75 21 50 21C25 21 25 13 50 13ZM44 51L5 28Q1 54 21 61L9 60Q16 79 33 76L22 82L44 94ZM56 51L95 28Q99 54 79 61L91 60Q84 79 67 76L78 82L56 94Z'],
+ ['pasto hierba cesped campo naturaleza plantas hoja hojas grass leaf leaves nature meadow fields barefoot grounded dirt','M42 89Q43 52 10 28Q39 31 50 62Q48 25 76 6Q63 26 63 55Q74 33 97 31Q75 47 63 89ZM5 86Q5 64 14 52Q34 57 35 88Z'],
+ ['bailar baile baila bailando bailamos bailarines danza danzar dancer dancers dances groove waltz','M44 15a10 10 0 1 0 20 0a10 10 0 1 0 -20 0ZM35 29L13 9L5 16L30 42L45 46L42 60L16 74L21 83L50 69L71 96L81 88L65 63L74 61L61 46L90 40L94 30L61 34Z'],
+ ['brazos abrazo abrazos abrazame abrazando refugio sostener hugging arms cuddle cuddling hold shelter safe abrazaste','M34 24a16 16 0 1 0 32 0a16 16 0 1 0 -32 0ZM8 34Q19 32 27 54L48 61V76L21 70Q4 66 8 34ZM92 34Q81 32 73 54L52 61V76L79 70Q96 66 92 34ZM25 78L50 84L75 78V93H25Z'],
+ ['escuchar escucho escucha oir oigo heard hear hearing listening listen louder breath breathing sound sounds ear headphones','M16 39C16 -6 84 -6 84 39Q84 56 66 68Q61 74 59 81C53 103 21 99 18 75L31 73Q36 89 46 78Q50 62 61 55C84 31 47 0 31 31L29 42ZM38 34C47 14 75 37 56 50L45 60L36 52L48 39L43 42Z'],
+ ['sumergir sumergirme bucear nadar nadando saltar salto dive diving swim swimming deep falling deeper fallen fell','M8 11H46L78 51L72 58L42 31L32 36L27 75H16V27L27 21H8ZM41 52a10 10 0 1 0 20 0a10 10 0 1 0 -20 0ZM4 82Q17 73 34 83Q50 94 66 83Q83 73 96 82V93Q80 84 65 94Q50 102 34 94Q18 84 4 93Z'],
+ ['futuro prometer promesas eternamente compartir familia family someday share sharing promise promises vow lifetime','M5 56a29 29 0 1 0 58 0a29 29 0 1 0 -58 0ZM15 56a19 19 0 1 0 38 0a19 19 0 1 0 -38 0ZM37 56a29 29 0 1 0 58 0a29 29 0 1 0 -58 0ZM47 56a19 19 0 1 0 38 0a19 19 0 1 0 -38 0ZM50 24C27 9 43 -3 50 8C57 -3 73 9 50 24Z'],
+ ['piano teclado teclas favorito favorita songs favourite favorite tune record records playlist vinyl keyboard keys instrumental','M4 22H96V78H4ZM18 32H24V55H29V72H18ZM33 32H39V55H44V72H33ZM48 32H58V72H48ZM62 32H68V55H73V72H62ZM77 32H83V55H88V72H77Z'],
+ ['corriente brisa sopla flow current river flowing breathe air blown blow storm','M4 30H52C63 30 59 12 48 20L41 12C56 -6 86 17 65 36Q61 40 52 40H4ZM8 47H77Q89 47 82 36L90 29Q110 52 80 58H8ZM4 65H51C86 65 67 110 39 91L46 82Q59 89 58 78L52 75H4Z'],
+ ['logica pensar razon cabeza answer reason reasons wondering clue mystery mysterious guess imagine','M7 11H39Q34 -1 50 1Q65 2 60 11H89V38Q73 33 73 49Q74 64 89 60V89H59Q64 74 49 74Q34 74 39 89H7V61Q1 65 1 50Q1 36 7 39Z'],
+ ['espalda cintura cuerpo flesh body shoulder shoulders waist hips figure','M36 6H64V19Q65 25 86 29L97 55L80 63L72 48L75 92H25L28 48L20 63L3 55L14 29Q35 25 36 19Z'],
+ ['nerviosa nervioso locura loca loco crazy nervous butterflies shiver shivers spark sparks chemistry energy contagious firework fireworks','M43 3H57L54 33H46ZM43 97H57L54 67H46ZM3 43V57L33 54V46ZM97 43V57L67 54V46ZM12 21L21 12L41 37L36 42ZM79 12L88 21L64 42L59 37ZM12 79L21 88L41 63L36 58ZM79 88L88 79L64 58L59 63ZM41 50a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z'],
+ ['oscuridad oscuro oscura sombra sombras oscuras dark darkness shadows shade nighttime twilight blackout','M50 4A46 46 0 1 0 96 50A46 46 0 0 0 50 4ZM50 14V86A36 36 0 0 0 50 14ZM30 27L33 38L44 41L33 44L30 55L27 44L16 41L27 38Z'],
+ ['viajar viajes ciudad ciudades distant far away leaving travel traveling streets city downtown skyline pueblos town','M4 93V41H27V93ZM33 93V16H44V4H55V16H66V93ZM72 93V29H96V93ZM12 50H19V61H12ZM42 27H56V36H42ZM42 47H56V56H42ZM42 66H56V75H42ZM80 39H88V50H80ZM80 61H88V72H80Z'],
+ ['alborada despertar despierto madrugada temprano sunrise dawn morning wake awake beginning begin start','M5 66H95V77H5ZM27 85H73V94H27ZM16 60A34 34 0 0 1 84 60ZM45 21H31L50 3L69 21H55V25H45ZM7 32L14 25L24 35L17 42ZM93 32L86 25L76 35L83 42Z'],
+ ['sentir siento siente sentimientos emocion emociones emocionado feel feelings passion apasionado soul souls spirit human','M10 46C-1 18 30 1 50 23C70 1 101 18 90 46H67L57 64L43 26L32 46ZM15 55H37L42 46L55 82L72 55H85L50 92Z'],
+ ['perdon perdoname perdonarte perdonalo perdonaria perdonar perdonas disculpa disculpame disculpas arrepentido arrepentida arrepiento lamento reconciliar forgive forgiven forgiveness forgiving sorry apology apologies apologize pardon regret redemption mercy','M50 60C36 48 20 37 20 23C20 6 41 4 50 16C59 4 80 6 80 23C80 37 64 48 50 60ZM4 39Q5 30 14 37L23 57L43 67V92L14 76Q7 72 4 39ZM96 39Q95 30 86 37L77 57L57 67V92L86 76Q93 72 96 39Z'],
+ ['ventana ventanas balcon balcones asomate cortina window windows balcony curtains','M9 85V43A41 41 0 0 1 91 43V85ZM19 42H45V13Q20 17 19 42ZM55 13V42H81Q80 17 55 13ZM19 51V75H45V51ZM55 51V75H81V51ZM3 90H97V98H3Z'],
+ ['contando cuenta regresiva countdown counting numbers numeros compas beats','M8 76H92V89H8ZM13 27H31V69H13ZM41 10H59V69H41ZM69 43H87V69H69Z'],
+ ['esperame esperare esperando esperar esperas tarde tardar ratito rato demora demoras paciencia aguardo wait waited waits patience late later delay','M10 18L21 29A43 43 0 1 1 9 61H22A30 30 0 1 0 31 39L43 49H10ZM46 31H56V51L71 62L65 70L46 56Z'],
+ ['buscar buscando buscandote buscarte buscare encontrarme encontraras seek searching searched search','M63 75A37 37 0 1 1 75 63L97 85L85 97ZM18 43a25 25 0 1 0 50 0a25 25 0 1 0 -50 0ZM43 58C11 34 36 26 43 36C50 26 75 34 43 58Z'],
+ ['coro coros vocal vocales armonia canto cantando choir chorus vocals singing humming sings','M42 5H58Q69 5 69 16V47Q69 61 50 61Q31 61 31 47V16Q31 5 42 5ZM38 21V28H51V21ZM38 35V42H51V35ZM15 38H24V46A26 26 0 0 0 76 46V38H85V46Q85 75 55 81V86H69V96H31V86H45V81Q15 75 15 46Z'],
+ ['helado helados nieve icecream gelato sundae','M13 49Q9 42 19 36A31 31 0 0 1 81 36Q91 42 87 49Q76 55 68 48Q58 56 50 49Q41 56 32 48Q23 55 13 49ZM27 60H73L50 98ZM33 26Q34 16 48 13V19Q41 21 39 28Z'],
+ ['pieza piezas encajar encajas complementas complemento rompecabezas puzzle pieces piece fit missingpiece','M7 19H36Q27 3 46 3Q65 3 56 19H84V44Q98 36 98 55Q98 74 84 66V93H56Q65 75 46 75Q27 75 36 93H7V67Q25 76 25 56Q25 36 7 45Z'],
+ ['amour amore taime amoureux amoureuse amourcito amori','M50 94C32 77 4 57 4 31C4 9 33 1 50 22C67 1 96 9 96 31C96 57 68 77 50 94ZM50 27C52 41 59 48 73 50C58 53 53 59 50 75C47 59 42 53 27 50C41 48 47 41 50 27Z'],
+ ['paris eiffel torre torres tower towers parisian','M46 4H54L57 24H63V31H58L63 52H71V60H66L90 94H70Q50 56 30 94H10L34 60H29V52H37L42 31H37V24H43ZM50 35L45 52H55ZM42 61L37 70H63L58 61Z'],
+ ['cafe cafes cafecito coffee espresso latte tea tecito cappuccino','M6 33H73V39H82Q96 39 96 52Q96 71 68 71Q61 80 48 80H29Q6 80 6 54ZM73 48V61Q87 61 87 52Q87 48 82 48ZM6 86H85V94H6ZM25 26Q17 17 27 5H36Q27 17 35 26ZM46 26Q38 17 48 5H57Q48 17 56 26Z'],
+ ['vamonos escaparme escaparnos maletas despegar escapada touring passport getaway','M3 45L39 31L41 11Q50 -3 59 11L61 31L97 45V58L61 52L58 75L74 85V95L50 90L26 95V85L42 75L39 52L3 58Z'],
+ ['grabando grabar estudio video videos grabacion filming film recording studio cinema movie movies','M4 21H61Q68 21 68 28V72Q68 79 61 79H4ZM74 39L96 25V75L74 61ZM15 40a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z'],
+ ['idioma idiomas language languages portugues portuguese ingles espanol frances vascos spanish french english spoken translation','M3 12H75V56H39L19 72V56H3ZM26 22H15V48H21V40H32V48H38V22ZM21 28H32V34H21ZM46 22H65V29H46ZM46 35H60V42H46ZM82 34H97V80H84V95L65 80H43V63H82Z'],
+ ['directa directo apuntar flecha adelante straight direction arrow','M5 41H61L40 20L53 7L96 50L53 93L40 80L61 59H5Z'],
+ ['elegante elegancia clase suit tie bowtie importante chic classy','M6 18Q19 16 37 37V63Q19 84 6 82Q-2 50 6 18ZM94 18Q81 16 63 37V63Q81 84 94 82Q102 50 94 18ZM43 37H57V63H43Z']
+]
+const wordIcons=new Map(symbols.flatMap(([words,path])=>words.split(' ').map(word=>[word,path])))
+function wordKey(text){
+ return text.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/^[^a-z]+|[^a-z]+$/g,'').replace(/[-'’‘ʼ‐‑]/g,'')
+}
+function posterIcon(text){
+ const key=wordKey(text).replace(/[,!¡.]/g,'')
+ return wordIcons.get(key)||(/^(?:u?oh|uh|ah|eh|la|na){2,}$/.test(key)?wordIcons.get('coros'):undefined)
+}
+// Evaluate phrases before short display segments split them across the screen.
+const cues=[
+ ['amour','mon amour|mon coeur|je taime|je t aime|ti amo|mi amore|mi amor|gosto de voce|gogoko zaitut'],
+ ['paris','torre eiffel|eiffel tower|en paris'],
+ ['cafe','un cafe|tomar cafe|a coffee|cup of coffee'],
+ ['directa','voy directa|voy directo|straight ahead'],
+ ['brazos','me abrazaste|tus abrazos'],
+ ['perdon','por favor|pido perdon|te pido perdon|dame otra oportunidad|lo siento|fue mi culpa|me equivoque|perdona mi error|forgive me|im sorry|i am sorry|so sorry|my mistake|my fault|take me back|second chance'],
+ ['ventana','por la ventana|en la ventana|al balcon|by the window|out the window'],
+ ['contando','uno dos tres|un dos tres|dos tres|one two three|three two one|count me in|cuenta atras'],
+ ['esperar','no puedo esperar|espera un poco|un ratito|ya es tarde|tan tarde|es muy tarde|cant wait|wait for me|too late|a little longer'],
+ ['buscando','te estoy buscando|buscando amor|looking for you|searching for you|find you'],
+ ['coros','estoy cantando|a cantar|sing with me|sing along|sing it'],
+ ['helado','ice cream|un helado'],
+ ['pieza','la ultima pieza|ultima pieza|me complementas|missing piece|fit together'],
+ ['adiccion','addicted to you|hooked on you|cant get enough|no puedo dejarte|mi vicio|mi adiccion|me atraes|drawn to you|cant resist|obsessed with you'],
+ ['perfume','tu perfume|tu olor|your scent|your perfume|smell of you'],
+ ['acuerdo','me acuerdo|te acuerdas|cada vez que recuerdo|i remember|remember when|memories of you|looking back'],
+ ['pecho','en el pecho|mi corazon late|hear my heartbeat|heart beats|my heart is racing|heart is beating'],
+ ['mano','tus manos|mi mano|hold my hand|holding hands|take my hand|in my hands|your hands|touch my skin'],
+ ['nombre','tu nombre|mi nombre|your name|my name|call me by|say my name'],
+ ['nino','cara de nino|just kids|little kids|we were young|when i was young|born to|you were born'],
+ ['enojo','no no no|no way out|no more lies|ni hablar'],
+ ['lucete','little things|little thing|small things|cada detalle|los detalles'],
+ ['historia','tu sabes|ya sabes|you already know|you knew|we know|never understood'],
+ ['sentir','how it feels|my soul|my feelings|all i feel|i can feel|lo que siento|de mi alma|no siento nada'],
+ ['dardo','dar en el blanco|tiro al blanco|tiro certero|en la mira|hit the target|bulls eye'],
+ ['futbol','dai dai|play the game|el partido|a jugar|la cancha|el balon|el juego|the game|score a goal|world cup|el mundial|game on'],
+ ['valiente','made you strong|be strong|stay strong|stand tall|through it all|through the storm|never give up|hold on|keep going|been through|all along|all the way|strong enough|contra todo|sin rendirme|sigue adelante|against all odds'],
+ ['dale','lets go|come on|we go|here we go|right now|bring it|you got this|dale dale|vamos vamos|mean it|come with me|run away|on the run'],
+ ['direccion','the way|my way|pave the way|lead the way|follow me|one step|take the lead|on my way|donde vas|a donde voy|a donde va'],
+ ['gloria','for the glory|the best|number one|made it|we made it|to the top|con orgullo|mi hazana'],
+ ['sentir','can you feel|you feel|feel it|deep inside|i feel|how i feel|i felt|what i feel|me siento|mi alma|en el alma'],
+ ['fe','believe in|have faith|have faith in|i believe|believe me|you can|you know|what it takes|you need|you needed|faith in|i trust|creo en|tener fe|confia en mi'],
+ ['historia','your story|my story|once upon a time|our story|la historia|nuestra historia|i know|i knew|never knew|not knowing|never know'],
+ ['roca','highs and lows|ups and downs|through it|por encima|a la cima|rock bottom|on top'],
+ ['junio','mes de junio|en junio|un dia|the day|one day|every day|from the day|that day|next year|last year|el dia|hoy por hoy'],
+ ['girasol','sun flower|flor amarilla|flores amarillas|gira el sol'],
+ ['playa','en la playa|en la arena|by the sea|in the sand|on the beach|by the ocean'],
+ ['bonito','tan bonita|que bella|so beautiful|look beautiful|you look perfect|looks perfect|so pretty|beautiful girl|beautiful woman|como te ves'],
+ ['novia','mi novia|mi novio|mi pareja|my girl|my man|my baby|my lover|my love|found a girl|found a woman|be my girl|a mi lado'],
+ ['bruja','me embrujaste|me hechizo|magia negra|magic spell|like magic|cast a spell'],
+ ['hablando','me dijeron|me dices|te dije|lo que dicen|malas lenguas|you said|she said|he said|they say|i said|i told you|you told me|talk to me|say something'],
+ ['conectar','soy tuyo|soy tuya|eres mia|eres mio|you are mine|youre mine|im yours|with you|with me|together we|just us|me and you|you and me'],
+ ['senal','mala senal|sin senal|no hay senal|llamadas perdidas|llamada perdida|missed call|missed calls|no signal'],
+ ['llamada','me llamas|te llamo|al telefono|mis llamadas|call me|call you|pick up the phone|on the phone'],
+ ['caramelo','sweet like|my sweet|como miel|de azucar|tan dulce'],
+ ['cuidado','ten cuidado|mal de amores|mala racha|me haces dano|no abuses|tener cuidado|look out|watch out|be careful|danger zone|in trouble|help me'],
+ ['signo','mi signo|tu signo|signo zodiacal|de cancer|soy leo|zodiac sign|the stars align'],
+ ['herida','me haces mal|no estoy bien|no puedo aguantar|not okay|not ok|youre killing me|it hurts|hurts so bad|in my bones|flesh and bones|i cant breathe|broke me'],
+ ['brazos','in my arms|in your arms|between my arms|hold me|hold you|held me|arms around|tus brazos|mis brazos|abrazame fuerte'],
+ ['oscuridad','in the dark|after dark|at night|en la oscuridad|a oscuras|sin luz|in the shadows'],
+ ['escuchar','heard it|heard you|i hear|can you hear|listening to|under my breath|my breath|your voice|me escuchas|tu voz|al oido'],
+ ['sumergir','dive in|dive right in|jump in|falling for you|fall for you|over my head'],
+ ['piano','favorite song|favourite song|our song|this song|my song|esta cancion|nuestra cancion|mi cancion'],
+ ['bailar','slow dance|dance with me|dancing with you|baila conmigo|a bailar|bailando juntos'],
+ ['futuro','someday soon|share my|share your|our future|our children|grow old|start a family|together forever|you and i|we will|well be|youll be|el futuro|para siempre'],
+ ['pasto','bare feet|on the grass|green grass|en el pasto|entre la hierba'],
+ ['angel','an angel|my angel|sent from heaven|heaven sent|mi angel|un angel'],
+ ['logica','sin logica|no entiendo|no se que|no se si|im a mess|a mess|what if|i wonder|dont know|who knows|no way'],
+ ['nerviosa','me pongo nerviosa|me pongo nervioso|got me feeling|drives me crazy|going crazy|im crazy'],
+ ['alegria','im happy|so glad|feel good|feel alright|im okay|all right|alright|so good'],
+ ['enamorado','found love|found a love|fell in love|fall in love|falling in love|love of my life|i love you|im in love|my darling|quiereme|amame'],
+ ['desamor','let me down|you broke me|love is gone|broken hearts|dont love me|dont love you|i lost you|walk away|let you go|goodbye my love|gave up on us'],
+ ['nostalgia','miss you so|wish you were here|thinking about us|cant forget|remember me'],
+ ['tiempo','this time|once again|one more time|all the time|time goes by|long ago|long time|how long|every time|una vez mas|todo el tiempo'],
+ ['libertad','take away|take it away|set you free|let me go|let go|spread your wings|fly away|cant hold|break free'],
+ ['luz','light up|in the light|never fades|shine bright|light of my life'],
+ ['adios','give you up|give up|gave up|gone away|go away|leave me|leaving me|letting go|let you down'],
+ ['sonrisa','make me smile|your smile|happy now|sonrisa tuya'],
+ ['tristeza','dont deserve|no lo merezco|so sad|so tired|make me cry|break down|feel sad'],
+ ['secreto','keep a secret|secrets to|tell me a secret|keep quiet|secretos de'],
+ ['pensando','in my head|on my mind|cant stop thinking|thinking about|all i need|everything i need|en mi mente'],
+ ['vista','look at me|look at you|in your eyes|close your eyes|look into|a los ojos|me vio|se vio|te vi|tus ojitos'],
+ ['atardecer','otro atardecer|al atardecer|cae el sol|el sol se esconde|se escondio el sol|se fue el sol|puesta de sol|se pone el sol|se hizo de noche|bajo el sol|sun goes down'],
+ ['caminos','se juntan|se cruzan|nuestros caminos|nuestro camino|nuestro camino se cruza|nuestro caminos|caminos se juntan|volver a vernos|nos encontramos|cross paths'],
+ ['conocer','por conocer|que encontrar|quiero conocerte|te busco|me perdi|te encontre|encontrarnos de nuevo'],
+ ['pensando','pienso en ti|te pienso|thinking of you|thinking about you|thinking bout you|been thinking'],
+ ['acariciarte','te quiero abrazar|un abrazo|quiero besarte|te quiero besar|quiero acariciarte'],
+ ['pregunto','que sucedio|que paso|por que te fuiste|que hiciste|me pregunto|que sera|quien sabe'],
+ ['promesa','no te fallare|nunca te dejare|no te dejare|te lo prometo|nunca te olvidare'],
+ ['suave','muy suave|poco a poco|muy despacio|con calma'],
+ ['fuiste','volverte a ver|vuelve otra vez|please stay|stay with me|te fuiste'],
+ ['ojala','pide un deseo|mi deseo|una estrella fugaz|tengo fe'],
+ ['desamor','me rompieron el corazon|has roto mi corazon|me partiste el corazon|me rompiste el corazon|me rompio el corazon|se me rompio el corazon|rompiste mi corazon|rompio mi corazon|corazon roto|corazon partido|corazon destrozado|se acabo lo nuestro|se acabo el amor|se termino lo nuestro|ya no me quieres|ya no te quiero|ya no me amas|ya no te amo|no me amas|no te amo|no te quiero|se acabo|me dejaste|me fallaste|me enganas|me fuiste infiel|te perdi|nos perdimos|amor imposible|amor perdido|broke my heart|broken heart|fell out of love|you left me|lost you'],
+ ['nostalgia','te echo de menos|te echo en falta|me haces falta|me hace falta|te extrano|te necesito|vuelve a mi|sin ti|no te olvido|no puedo olvidarte|i miss you|miss you|without you'],
+ ['enojo','me haces enojar|me da coraje|me molesta|estoy harto|estoy harta|me tienes harto|me tienes harta|no te soporto|te odio|hate you'],
+ ['rabia','estoy que exploto|me hierve la sangre|me da rabia|muero de rabia|lleno de ira|llena de ira|perdi el control|fuera de control|con furia|seeing red'],
+ ['tristeza','me duele el alma|me duele el corazon|me siento mal|no soy feliz|no estoy feliz|no puedo mas|tengo pena|sin ganas|estoy triste|feeling down|not happy'],
+ ['soledad','estoy solo|estoy sola|me siento solo|me siento sola|sin nadie|nadie me entiende|all alone'],
+ ['festejar','vamos a festejar|vamos a celebrar|vamos de fiesta|hoy se bebe|que viva la fiesta|de fiesta|vamos a brindar|a celebrar|a festejar|que comience la fiesta|sube la copa|manos arriba|salud por|lets party|raise a glass'],
+ ['alegria','me haces feliz|que alegria|soy feliz|nos hace feliz|estoy feliz|de felicidad|so happy'],
+ ['enamorado','te amo|te quiero|me gustas|me encantas|me enamore|estoy enamorado|estoy enamorada|amor de mi vida|in love|love you'],
+ ['paz','en paz|todo esta bien|todo va bien|sin miedo|no tengo miedo|no estes triste|no te enojes|no llores|no more tears'],
+ ['miedo','tengo miedo|me da miedo|me da terror|im scared'],
+ ['libertad','soy libre|volar alto|por fin libre|set me free'],
+ ['victoria','lo logre|lo conseguimos|lo logramos|somos campeones|we won']
+]
+const patterns=new Map()
+for(const [key,phrases] of cues)for(const phrase of phrases.split('|')){
+ const words=phrase.split(' '),first=words[0]
+ if(!patterns.has(first))patterns.set(first,[])
+ patterns.get(first).push({words,path:wordIcons.get(key)})
+}
+for(const list of patterns.values())list.sort((a,b)=>b.words.length-a.words.length)
+function annotate(words){
+ const keys=words.map(w=>wordKey(w.text))
+ for(let j=0;j<words.length;j++){
+  const match=patterns.get(keys[j])?.find(({words:pattern})=>pattern.every((key,k)=>keys[j+k]===key&&words[j+k].row===words[j].row))
+  if(!match)continue
+  const end=j+match.words.length-1
+  for(let k=j;k<=end;k++)words[k].context=match.path
+  words[end].emphasis=true
+  j=end
+ }
+ return words
+}
+const colorWords=new Map()
+for(const [hex,names] of [
+ ['#128aff','azul azules blue'],['#5fdbff','celeste skyblue'],['#ff203f','rojo roja rojos rojas red'],['#1cf779','verde verdes green'],['#ffec1c','amarilla amarillo amarillos amarillas yellow'],['#ff8717','naranja naranjas orange anaranjado anaranjada'],['#f36aca','rosa rosas rosado rosada pink'],['#af60ff','morado morada violeta lila purple violet'],['#08080d','negro negra negros negras black'],['#ffffff','blanco blanca blancos blancas white'],['#adb6c4','gris grises grey gray'],['#ffca37','oro dorada dorado gold golden'],['#d8e4f5','plateado plateada plata silver'],['#a7653f','cafe marron brown'],['#00efdf','turquesa turquoise cian cyan']
+])for(const name of names.split(' '))colorWords.set(name,hex)
+function colorWord(el,text){
+ const color=colorWords.get(text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/^[^a-z]+|[^a-z]+$/g,''))
+ if(!color)return
+ el.style.color=color
+ el.style.webkitTextStroke='.018em '+(color==='#08080d'?'#ffffffbe':'#0a001270')
+ el.style.textShadow='0 .02em .08em #0006'
+}
+function glyph(path){
+ return '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="'+path+'"/></svg>'
+}
+const signatureIcons=new Set(['atardecer','adiccion','futbol','junio','girasol','dardo','bonito','perdon','ventana','helado','pieza','contando','amour','paris','cafe'].map(key=>wordIcons.get(key)))
+const emotions=new Set(symbols.slice(40,64).map(([,path])=>path))
+function marks(tokens,seed,limit=2){
+ const matches=new Map(),used=new Set()
+ const choices=tokens.map((w,j)=>{
+  const path=w.context||posterIcon(w.text)
+  return {j,path,rank:w.emphasis?5:w.context?4:signatureIcons.has(path)?3:emotions.has(path)?1:0}
+ })
+ for(const {path,j,rank} of choices.sort((a,b)=>b.rank-a.rank)){
+  if(!path||used.has(path)||matches.size>=limit||(!rank&&choices[0].rank>=4))continue
+  matches.set(j,path);used.add(path)
+ }
+ if(!matches.size&&tokens.length){
+  const neutral=['luz','estrella','musica','oh','nerviosa','pulso','eheh','infinito'].map(key=>wordIcons.get(key))
+  const variant=tokens.reduce((n,t)=>Math.imul(n,31)+t.text.length,seed)>>>0
+  matches.set([0,Math.floor(tokens.length/2),tokens.length-1][variant%3],neutral[variant%neutral.length])
+ }
+ return matches
+}
+function putMark(el,path,before){
+ if(!path)return
+ el.insertAdjacentHTML(before?'afterbegin':'beforeend',glyph(path))
+}
+// Split only the presentation. Every word keeps its original timestamp.
+let posterSource=null,posterRow=-1,panels=[]
+function posterPage(i,s){
+ if(posterSource!==wordList||posterRow!==i){
+  posterSource=wordList;posterRow=i;panels=[]
+  const words=wordList.filter(w=>w.row===i)
+  let at=0
+  while(at<words.length){
+   const start=at,remaining=words.length-at
+   let size=Math.ceil(remaining/Math.ceil(remaining/6)),len=0
+   while(at<words.length){
+    const w=words[at]
+    if(at>start&&!w.glue&&(at-start>=size||len+w.text.length>31||at-start>=3&&/[,.!?;:]$/.test(words[at-1].text)))break
+    len+=w.text.length+1;at++
+   }
+   panels.push(words.slice(start,at))
+  }
+ }
+ return Math.max(0,panels.findLastIndex(panel=>panel[0].from<=s))
+}
+function buildPoster(i,page){
+ phrase.replaceChildren()
+ activeWords=panels[page]||[]
+ const icons=marks(activeWords,i+page,activeWords.length<=3?1:2)
+ activeWords.forEach(({text,glue},j)=>{
+ let el=document.createElement('span');el.textContent=text
+ if(j&&!glue)phrase.append(' ')
+ colorWord(el,text)
+ putMark(el,icons.get(j),j===0&&(i+page)%2===0)
+ phrase.append(el)
+ })
+ let f=Math.min(innerWidth*.122,innerHeight*.239)*(+$('size').value/100)
+ do{phrase.style.fontSize=f+'px';f*=.94}while(f>12&&(phrase.scrollHeight>innerHeight*.51||phrase.scrollWidth>phrase.clientWidth+4))
+}
+function poster(s){
+ Array.from(phrase.children).forEach((el,j)=>{
+ let w=activeWords[j],t=(s-w.from)/Math.max(.12,Math.min(.32,(w.to-w.from)*.74)),u=Math.min(1,Math.max(0,t))
+ el.classList.toggle('sung',s>=w.from)
+ let pop=Math.sin(Math.PI*u),anticipate=Math.max(0,Math.min(1,1+3*t))
+ const symbol=el.firstElementChild
+ if(symbol&&!reduce){
+  symbol.style.opacity=String(.64+.36*Math.min(1,u*3.5))
+  symbol.style.transform='rotate('+(-23*(1-u)+pop*9+Math.sin(motionTime*2.8+j)*3)+'deg) scale('+(.84+.16*u+.15*pop)+')'
+ }
+ el.style.opacity=reduce||t>=0?1:.67+.17*anticipate
+ if(!reduce)el.style.transform='translateY('+((1-u)*.055-pop*.026+.01*Math.sin(motionTime*2+j*.81))+'em) scale('+(1+.046*pop-(1-u)*.025)+')'
+ })
+}
+let tunnelSource, tunnelMarks=new Map(), tunnelTravel=0, tunnelStamp=0, tunnelSpeed=1
+function planTunnelIcons(words){
+ const chosen=new Map(),candidates=[]
+ words.forEach((word,i)=>{
+  if(word.context&&!word.emphasis)return
+  const path=word.context||posterIcon(word.text)
+  if(!path)return
+  const span=(words[i+1]?.from??word.to)-word.from
+  if(span<.16&&!signatureIcons.has(path))return
+  const score=(signatureIcons.has(path)?8:0)+(word.emphasis?6:0)+(emotions.has(path)?3:0)+Math.min(.6,span)
+  candidates.push({i,path,score})
+ })
+ // Reserve the clearest beats for the most descriptive symbols.
+ const busy=new Set(),lastUse=new Map()
+ for(const {i,path} of candidates.sort((a,b)=>b.score-a.score||a.i-b.i)){
+  if(busy.has(i)||lastUse.get(path)?.some(t=>Math.abs(t-words[i].from)<4.5))continue
+  chosen.set(i,path)
+  if(!lastUse.has(path))lastUse.set(path,[])
+  lastUse.get(path).push(words[i].from)
+  for(let dir of [-1,1])for(let j=i+dir;words[j]&&(Math.abs(j-i)<4||Math.abs(words[j].from-words[i].from)<1.25);j+=dir)busy.add(j)
+ }
+ return chosen
+}
+// A continuous blend of the current sleeve's colors. The center stays dimmer for reading.
+// The backdrop stays pinned to the viewport. Only the words inherit camera drift.
+const rays=$('streaks'), beam=rays.getContext('2d')
+const glints=Array.from({length:180},(_,i)=>[i*2.39996,(i*.41421356)%1])
+function tunnelBackdrop(now){
+ const w=trail.width,h=trail.height
+ const light=Math.min(1.4,+$('glow').value/100)
+ const turn=now*.25, x=.49*Math.cos(turn), y=.48*Math.sin(turn)
+ const base=blend(rgb(pal[1]),rgb(pal[2]),.5+.5*Math.sin(turn*.86))
+ pen.globalAlpha=1
+ pen.fillStyle=rgbhex(base.map(c=>c*(.38+.16*light)))
+ pen.fillRect(0,0,w,h)
+ function pool(x,y,r,col,opacity){
+  const g=pen.createRadialGradient(x*w,y*h,0,x*w,y*h,r*Math.max(w,h))
+  g.addColorStop(0,col);g.addColorStop(.22,col+'de');g.addColorStop(.56,col+'69')
+  g.addColorStop(.84,col+'0e');g.addColorStop(1,col+'00')
+  pen.fillStyle=g;pen.globalAlpha=Math.min(1,opacity);pen.fillRect(0,0,w,h)
+ }
+ pool(.5+x,.5+y,.94,pal[1],.48+.46*light)
+ pool(.5-x,.5-y,.91,pal[2],.54+.44*light)
+ pool(.5+.53*Math.sin(turn*.78),.5+.53*Math.cos(turn*.78),.72,pal[0],.29*light)
+ pool(.5,.47,.54,'#000000',.55)
+ pen.globalAlpha=1
+}
+function tunnelLines(now,pulse){
+ const w=rays.width,h=rays.height,unit=Math.min(w,h)
+ beam.clearRect(0,0,w,h)
+ const count=Math.min(glints.length,Math.round(+$('stars').value*3.6))
+ if(!count||reduce)return
+ const colors=pal.map(c=>rgbhex(blend(rgb(c),[255,255,255],.34)))
+ beam.save()
+ beam.translate(w*(.5+.023*Math.sin(now*.92)),h*(.47+.025*Math.sin(now*1.07)))
+ beam.lineCap='round'
+ const spin=.19*Math.sin(now*.47)
+ for(let j=0;j<count;j++){
+  const [angle,k]=glints[j],q=(k+now*(.17+.022*(j%5)))%1,r=.075+.74*q*q
+  const dx=Math.cos(angle+spin)*w,dy=Math.sin(angle+spin)*h
+  const tail=(.025+.08*pulse+.037*(j%4))*q*q
+  beam.strokeStyle=colors[j%3]
+  beam.globalAlpha=.95*q*q*smooth((1-q)/.09)
+  beam.lineWidth=Math.max(.7,unit*.004*q*q)
+  beam.beginPath();beam.moveTo(dx*r,dy*r);beam.lineTo(dx*(r+tail),dy*(r+tail));beam.stroke()
+ }
+ beam.restore()
+}
+function tunnel(s,empty=false){
+ const w=innerWidth,h=innerHeight
+ if(tunnelSource!==wordList){tunnelSource=wordList;tunnelMarks=planTunnelIcons(wordList)}
+ const n=Math.max(0,wordList.findLastIndex(x=>x.from<=s)),word=wordList[n]||{from:0,to:1}
+ const span=Math.max(.075,(wordList[n+1]?.from??word.to)-word.from)
+ const t=clamp01((s-word.from)/span),e=reduce?0:smooth(1-(1-t)/Math.min(.82,.24/span))
+ const dt=clamp01((motionTime-tunnelStamp)*10)*.1;tunnelStamp=motionTime
+ const accent=reduce?0:logoEnergy
+ const pulse=reduce?0:empty?.18+.45*accent:.34*Math.sin(Math.PI*t)+.56*accent
+ tunnelSpeed+=((empty?.83:Math.min(1.85,.65+.22/span))-tunnelSpeed)*(1-Math.exp(-dt*3))
+ tunnelTravel+=dt*(.64+.30*tunnelSpeed+.18*accent)
+ const now=reduce?0:tunnelTravel
+ tunnelBackdrop(reduce?0:motionTime)
+ tunnelLines(now,pulse)
+ const ink=[pal[1],pal[2],pal[0]]
+ if(empty)return
+ targets.forEach((_,j)=>{
+ const el=targets[(n+j)%targets.length]
+ const index=n+j-1,v=wordList[index],dist=j-1-e
+ if(!v||dist<=-1||dist>4.7||reduce&&j!==1){el.style.display='none';return}
+ el.style.display='block';el.style.zIndex=10-j
+ const mark=tunnelMarks.get(index)
+ if(el._word!==v||el.dataset.fit!==w+'-'+h){
+  el._word=v;el.textContent=v.text
+  if(mark)putMark(el,mark,index%2===0)
+  el.dataset.fit=w+'-'+h;el.style.fontSize=''
+  el.dataset.scale=Math.min(1,w*.74/Math.max(1,el.offsetWidth))
+ }
+ const z=dist<0?1-dist*1.65:1/(1+dist*1.28)
+ const drift=Math.sin(index*2.3)*Math.min(w*.15,h*.22)
+ const x=drift*(dist<0?-dist:Math.min(1,dist))*(dist<0?1:.92)
+ const y=dist<0?-dist*h*.36:-h*(.286*(1-z)+.026*dist)
+ const scale=z*Number(el.dataset.scale)*Math.min(1.13,+$('size').value/100)*(1+.038*pulse*Math.max(0,1-Math.abs(dist)))
+ el.style.transform='translate(-50%,-50%) translate3d('+x+'px,'+y+'px,0) scale('+scale+')'
+ el.style.opacity=dist<0?1-smooth(-dist):Math.max(0,1-dist*.215)
+ const col=ink[index%3]
+ el.style.color=rgbhex(blend([255,255,255],rgb(col),.46*smooth(dist)))
+ el.style.filter=dist<-.08?'blur('+Math.min(10,-dist*9)+'px)':'none'
+ el.style.textShadow=dist<.65?'0 0 .10em '+col+'a8,0 0 .43em '+col+'a0,0 .025em .07em #000a':'0 0 .21em '+col+'88'
+ if(mark)el.firstElementChild.style.opacity=reduce?1:1-smooth(Math.abs(dist)/.78)
+ })
+}
+const artDeck=$('decor'),brush=artDeck.getContext('2d')
+function featureLayout(i,mode){
+ let cue=$('cue');cue.replaceChildren()
+ activeWords=wordList.filter(w=>w.row===i)
+ activeWords.forEach(({text,glue},j)=>{
+ if(j&&!glue)cue.append(' ')
+ let token=document.createElement('span');token.textContent=text;cue.append(token)
+ })
+ $('hintLine').textContent=lines[i+1]?.[1]||''
+ cue.style.fontSize=''
+ let size=parseFloat(getComputedStyle(cue).fontSize)
+ while(size>13&&(cue.offsetHeight>$('scripted').offsetHeight*.79||cue.scrollWidth>cue.clientWidth+3)){size*=.93;cue.style.fontSize=size+'px'}
+ if(!reduce)cue.animate([{opacity:.05,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:verseDuration(i,390),easing:'ease-out'})
+ let width=Math.min(Math.round(innerWidth*devicePixelRatio),2304),height=Math.round(width*innerHeight/innerWidth);if(artDeck.width!==width||artDeck.height!==height){artDeck.width=width;artDeck.height=height}
+}
+
+// Derive luminous accents from the sleeve.
+function neon(hex){
+ let color=rgb(hex),hi=Math.max(...color),lo=Math.min(...color)
+ const range=hi-lo
+ return rgbhex(blend([236,242,255],color.map(v=>14+241*(v-lo)/Math.max(1,range)),smooth(Math.min(1,range/40))))
+}
+
+// Continuous travel is independent of the number of words in a second.
+const flight=$('flight'),layers=Array.from({length:4},()=>{
+ const el=document.createElement('div');flight.append(el);return el
+})
+let groupSource,groups=[],dust=[],nebula=null,cloudKey='',previousSpace=-10,spaceDpr=1
+
+function phrases(words){
+ const out=[]
+ for(let a=0;a<words.length;){
+  const first=words[a];let b=a+1,len=first.text.length
+  while(b<words.length){
+   let w=words[b],next=words[b+1],prev=words[b-1]
+   let close=w.from-prev.to<.27&&w.from-first.from<(first.text.length<=3?1.25:.82)
+   if(!close||(!w.glue&&(len+w.text.length>25||b-a>=6)))break
+   if(w.row!==first.row)break
+   let lastShort=(!next||next.row!==w.row)&&w.to-w.from<.28
+   if(!w.glue&&w.from-first.from>=.57&&!lastShort&&!(b===a+1&&first.text.length<=3))break
+   b++;len+=w.text.length+1
+  }
+  out.push({from:first.from,tokens:words.slice(a,b)})
+  a=b
+ }
+ return out
+}
+function randomField(seed){return ()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}}
+function initDust(){
+ let rand=randomField(2957)
+ dust=Array.from({length:1850},()=>{let angle=rand()*Math.PI*2,r=.025+Math.pow(rand(),.68)*.71
+ return [Math.cos(angle)*r,Math.sin(angle)*r,rand(),.13+.87*rand()**3,rand()*6]})
+}
+function clouds(){
+ const layers=Array.from({length:3},()=>{const cv=document.createElement('canvas');cv.width=600;cv.height=360;return cv})
+ const masks=layers.map(cv=>cv.getContext('2d').createImageData(600,360)),rand=randomField(5137)
+ const grid=Float32Array.from({length:65536},rand)
+ function noise(x,y){
+  let a=Math.floor(x),b=Math.floor(y),u=smooth(x-a),v=smooth(y-b)
+  let p=(a+b*256)&65535
+  return (grid[p]*(1-u)+grid[p+1&65535]*u)*(1-v)+(grid[p+256&65535]*(1-u)+grid[p+257&65535]*u)*v
+ }
+
+ for(let y=0;y<360;y++)for(let x=0;x<600;x++){
+  let a=x/600,b=y/360,p=(x+y*600)*4
+  let f=0,amp=.56,u=5*a+12,v=4*b+19
+  for(let j=0;j<6;j++){f+=amp*noise(u,v);amp*=.535;u=u*2.05+5;v=v*2.03+f}
+  let delta=b-.76+.58*a+.32*(f-.5)+.095*Math.sin(a*7)
+  let stream=Math.exp(-delta*delta*29),thin=Math.exp(-Math.abs(delta)*43)
+  let density=Math.max(0,f-.31)**1.56*(stream*1.12+thin*.95+.08)
+  let edge=Math.min(1,Math.hypot((a-.5)*2,(b-.5)*2))
+  const mix=smooth(Math.abs(delta)*5),alpha=255*density*(.12+edge*1.55)*smooth(Math.min(a,b,1-a,1-b)*10)
+  const hue=smooth((a-.23+.18*(f-.5))/.54)
+  masks[0].data[p+3]=alpha*(1-mix)*(1-hue)
+  masks[1].data[p+3]=alpha*(1-mix)*hue
+  masks[2].data[p+3]=alpha*mix
+ }
+ layers.forEach((cv,j)=>cv.getContext('2d').putImageData(masks[j],0,0))
+ nebula=layers.map(mask=>({mask,paint:mask.cloneNode()}))
+}
+function shadeClouds(ink){
+ if(cloudKey===pal.join(''))return
+ cloudKey=pal.join('')
+ nebula.forEach(({mask,paint},j)=>{
+  const ctx=paint.getContext('2d')
+  ctx.globalCompositeOperation='copy';ctx.drawImage(mask,0,0)
+  ctx.globalCompositeOperation='source-in';ctx.fillStyle=rgbhex(rgb(ink[j]).map(c=>c*1.15));ctx.fillRect(0,0,600,360)
+ })
+}
+function flightWords(s,t,centerX,centerY){
+ if(groupSource!==wordList){groups=phrases(wordList);groupSource=wordList;layers.forEach(el=>el._phrase=null)}
+ let n=Math.max(0,groups.findLastIndex(g=>g.from<=s)),current=groups[n]
+ if(!current)return
+ let end=groups[n+1]?.from??Math.max(current.tokens.at(-1).to,s+.7)
+ let length=Math.max(.07,end-current.from),left=Math.max(0,end-s)
+ let fly=reduce?0:smooth(1-left/Math.min(.78,length*.65))
+ let life=clamp01((s-current.from)/length)
+ for(let slot=0;slot<layers.length;slot++){
+  let k=n+slot-1,item=groups[k],el=layers[(k+4)%4]
+  let elapsed=s-current.from
+  if(!item||(slot===0&&elapsed>.24)||(reduce&&slot!==1)){el.hidden=true;continue}
+  el.hidden=false
+  let signature=innerWidth+':'+innerHeight+':'+$('size').value
+  if(el._phrase!==item||el._size!==signature){
+   el._phrase=item;el._size=signature;el.replaceChildren()
+   const icons=item.tokens.some(w=>w.context||posterIcon(w.text))||item.tokens[0].j===0?marks(item.tokens,k,1):new Map()
+   item.tokens.forEach(({text,glue},j)=>{
+    if(j&&!glue)el.append(' ')
+    let tok=document.createElement('span');tok.textContent=text;putMark(tok,icons.get(j),j===0&&k%3===0);el.append(tok)
+   })
+   el.style.fontSize=Math.min(innerWidth*.109,innerHeight*.187)*$('size').value/100+'px'
+   let maxW=innerWidth*.76
+   if(el.offsetWidth>maxW)el.style.fontSize=parseFloat(el.style.fontSize)*maxW/el.offsetWidth+'px'
+  }
+  let x=0,y=0,scale=1,alpha=1,blur=0,dir=k%2?1:-1
+  let slide=reduce?0:Math.sin(t*.8+k)*.022
+  if(slot===0){
+   let a=clamp01(elapsed/.24);x=dir*(.25+.2*a);y=.17+.2*a;scale=1.46+a*.64;alpha=.07*(1-a);blur=12
+  }else if(slot===1){
+   x=dir*fly*.25+slide*(1-fly);y=.17*fly+.014*Math.sin(t*.97)*(1-fly)
+   scale=(.94+.082*life)*(1-fly)+1.46*fly
+   alpha=1-.93*smooth(fly*1.32);blur=11*fly*fly
+  }else{
+   // Reuse exactly the same positions at the boundaries of the depth layers.
+   const far=slot===3
+   const q=far?smooth(life):fly
+   const nearX=dir*.105,nearY=-.19
+   const visibility=smooth((4.5-item.from+s)/1.85)
+   x=far?dir*.035*(1-q)+nearX*q:nearX*(1-q)+slide*q
+   y=far?-.31*(1-q)+nearY*q:nearY*(1-q)+.014*Math.sin(t*.97)*q
+   scale=far?.07+.20*q:.27+.67*q
+   alpha=(far?.40*q:.40+.60*q)*visibility
+   blur=far?3-1.6*q:1.4*(1-q)
+  }
+  if(reduce){x=0;y=0;scale=1;blur=0;alpha=1}
+  el.style.transform='translate(-50%,-50%) translate3d('+((centerX-.5+x)*innerWidth)+'px,'+((centerY-.5+y)*innerHeight)+'px,0) scale('+scale+')'
+  el.style.opacity=alpha;el.style.zIndex=String(5-slot)
+  el.style.filter=blur>.3?'blur('+blur+'px)':'none'
+  item.tokens.forEach((w,j)=>{
+    let token=el.children[j],progress=clamp01((s-w.from)/Math.max(.12,w.to-w.from))
+    let live=s>=w.from&&s<w.to
+    token.style.color='#fff'
+    token.style.opacity=reduce||live||s>=w.from||slot!==1?1:.83
+    if(token.firstElementChild)token.firstElementChild.style.opacity=reduce?1:.5+.5*smooth((s-w.from+.12)/.22)
+    token.style.textShadow=live?'0 0 .16em #ffffff66,0 0 .38em #ffffff32':'0 0 .12em #0008'
+    if(!reduce)token.style.transform='translateY('+(-.037*Math.sin(progress*Math.PI))+'em)'
+  })
+ }
+}
+let travelTime=0,travelSpeed=1,travelStamp=0
+function cosmos(s){
+ const v=brush,w=artDeck.width,h=artDeck.height
+ if(!dust.length)initDust()
+ if(!nebula)clouds()
+ const delta=Math.min(.09,Math.max(0,motionTime-travelStamp));travelStamp=motionTime
+ const n=wordList.findLastIndex(w=>w.from<=s)
+ const start=Math.max(0,n-3),end=Math.min(wordList.length-1,n+4)
+ const pace=!flightPhase&&end>start?(end-start)/Math.max(.4,wordList[end].from-wordList[start].from):1.8
+ travelSpeed+=(Math.min(1.62,.55+.18*pace)-travelSpeed)*(1-Math.exp(-delta*2))
+ travelTime+=delta*(travelSpeed+logoEnergy*.15)
+ const t=reduce?0:travelTime,light=+$('glow').value/100
+ const centerX=.5+.037*Math.sin(t*.36),centerY=.47+.019*Math.sin(t*.59)
+ const cx=centerX*w,cy=centerY*h
+ const ink=[neon(pal[1]),neon(pal[2]),neon(pal[0]),'#ffffff']
+ v.globalAlpha=1;v.fillStyle='#000003';v.fillRect(0,0,w,h)
+ v.save();v.translate(cx,cy);v.rotate(.086*Math.sin(t*.155))
+ v.globalCompositeOperation='lighter'
+ const scale=1.36+.094*Math.sin(t*.22)
+ shadeClouds(ink)
+ v.globalAlpha=Math.min(1,.83*light)
+ for(const {paint} of nebula)v.drawImage(paint,-w*scale*.5+w*.049*Math.sin(t*.26),-h*scale*.5+h*.054*Math.cos(t*.33),w*scale,h*scale)
+ v.globalAlpha=Math.min(.42,.21*light);v.rotate(-.48)
+ for(const {paint} of nebula)v.drawImage(paint,-w*.86,-h*.79,w*1.6,h*1.93)
+ v.restore()
+ let count=Math.min(dust.length,Math.round(+$('stars').value*18.5))
+ v.save();v.translate(cx,cy)
+ let spin=t*.022;v.rotate(spin)
+ let dpr=Math.max(.7,w/1450)
+ const grad=v.createRadialGradient(0,0,0,0,0,w*.31);grad.addColorStop(0,'#000008ae');grad.addColorStop(1,'#01010900');v.fillStyle=grad;v.fillRect(-w,-h,w*2,h*2)
+ for(let i=0;i<count;i++){
+  let [a,b,seed,m,phase]=dust[i]
+  let z=1-((seed+t*(.067+.046*m))%1),depth=1/(.085+z*2.2)
+  let x=a*w*depth,y=b*h*depth
+  if(Math.abs(x)>w*.84||Math.abs(y)>w*.93)continue
+  let r=dpr*(.48+.72*m)*Math.min(2.35,.36+depth),alpha=Math.min(1,(1-z)*3,z*14)*(.48+.44*m+.08*Math.sin(t*2+phase))
+  let color=ink[i%4===0?i%3:3];v.globalAlpha=alpha;v.fillStyle=color
+  v.beginPath();v.arc(x,y,r,0,Math.PI*2);v.fill()
+  if(depth>.85){
+    let trail=Math.min(.115,depth*.017*(.58+m))
+    v.strokeStyle=color;v.globalAlpha=alpha*.44;v.lineWidth=Math.min(2.2,r*.77)
+    v.beginPath();v.moveTo(x,y);v.lineTo(x*(1-trail),y*(1-trail));v.stroke()
+  }
+  if(i%31===0&&m>.29){
+    v.globalAlpha=alpha*.77
+    v.fillRect(x-5*r,y-.45,10*r,.9);v.fillRect(x-.45,y-5*r,.9,10*r)
+    let halo=v.createRadialGradient(x,y,0,x,y,r*11)
+    halo.addColorStop(0,ink[i%3]+'94');halo.addColorStop(1,ink[i%3]+'00');v.fillStyle=halo;v.fillRect(x-11*r,y-11*r,22*r,22*r)
+  }
+ }
+ v.restore()
+ if(!flightPhase)flightWords(s,t,centerX,centerY)
+}
+function feature(s,mode){
+ if(mode===6){cosmos(s);return}
+ let t=reduce?0:motionTime,pulse=0
+ Array.from($('cue').children).forEach((el,j)=>{
+ let word=activeWords[j],u=(s-word.from)/Math.max(.1,word.to-word.from)
+ let live=u>=0&&u<1
+ if(live)pulse=Math.sin(u*Math.PI)
+ el.style.opacity=u<0?.51:1;el.style.color=live?'var(--a)':'white'
+ if(!reduce)el.style.transform='translateY('+((live?-.045:0)+.014*Math.sin(motionTime*1.8+j*.84))+'em)'
+ })
+ if(reduce)pulse=0
+ if(mode===7){$('backArt').style.transform='scale('+(1.16+.07*Math.sin(t*.19))+') translateX('+(3*Math.cos(t*.21))+'%)';return}
+ if(mode===4){$('vinyl').style.rotate=(t*17)+'deg';return}
+}
+
+let restKey='',flightPhase=false
+const waves=[...document.querySelectorAll('.flowbars')].map(root=>Array.from({length:36},()=>{let bar=document.createElement('i');root.append(bar);return bar}))
+function restView(mode,s,i,d,changed){
+ const t=motionTime,wrap=mode?$('interlude'):$('prismRest')
+ let ref=[mode,$('song').textContent,$('artist').textContent,innerWidth,innerHeight,serial,document.body.classList.contains('focus')].join('|')
+ if(restKey!==ref||changed){
+  restKey=ref
+  let title=$('song').textContent,artist=$('artist').textContent
+  if(artist.includes('Abre un LRC')||artist.endsWith('.lrc'))artist='Audio local'
+  $('restTitle').textContent=title;$('restArtist').textContent=artist
+  $('prismText').textContent=title
+  let credit=document.createElement('small');credit.textContent=artist;$('prismText').append(credit)
+  const label=mode?$('restTitle'):$('prismText')
+  label.style.fontSize=''
+  let f=parseFloat(getComputedStyle(label).fontSize)
+  while(f>13&&(wrap.scrollHeight>wrap.clientHeight+3||label.offsetHeight>wrap.clientHeight*(mode===6||mode===2?.25:.61))){f*=.93;label.style.fontSize=f+'px'}
+  if(!trackTransition&&!reduce)wrap.animate([{opacity:0,transform:'translateY(16px) scale(.97)'},{opacity:1,transform:'none'}],{duration:520,easing:'cubic-bezier(.2,.73,.3,1)'})
+ }
+ if(!reduce){
+  wrap.style.translate=(.6*Math.sin(t*.75))+'vw '+(.84*Math.cos(t*1.12))+'vh'
+  $('floatArt').style.transform='perspective(760px) rotateY('+(Math.sin(t*.78)*6)+'deg) rotateX('+(Math.cos(t*.6)*3)+'deg) scale('+(1+.02*Math.sin(t*1.5))+')'
+  $('restTitle').style.scale=1+.012*Math.sin(t*1.65)
+ }
+ waves[mode?0:1].forEach((el,j)=>{
+  let form=.17+.82*Math.pow(Math.sin((j+1)*Math.PI/37),.64)
+  let wave=.52+.22*Math.sin(4.3*t-j*.4)+.13*Math.cos(j*.82+t*2.6)+.1*Math.cos(j*.55-t*6.2)
+  el.style.transform='scaleY('+(form*wave+.055)+')'
+ })
+ if(mode===6)cosmos(s)
+ if(mode===2)tunnel(s,true)
+ if(mode===4)$('vinyl').style.rotate=t*17+'deg'
+ if(mode===7)$('backArt').style.transform='scale('+(1.16+.07*Math.sin(t*.19))+') translateX('+(3*Math.cos(t*.21))+'%)'
+}
+function silentLine(i){
+ return !lines.length||i<0||/^[♪♫♬🎵🎶\s.·…]*$/u.test(lines[i][1])||/^\[?(instrumental|intro|music|interlude|outro)\]?$/i.test(lines[i][1].trim())
+}
+
+function renderScene(s,i,d){
+ let available=!remote||connected,rest=available&&(artOnly||silentLine(i))&&!isMini
+ const phaseChange=rest!==flightPhase
+ if(phaseChange&&!rest&&!reduce&&available&&!isMini&&!trackTransition){
+ const node=prevMode?$('interlude'):$('prismRest')
+ const old=node.cloneNode(true)
+ old.removeAttribute('id')
+ old.querySelectorAll('canvas').forEach((el,j)=>el.getContext('2d').drawImage(node.querySelectorAll('canvas')[j],0,0))
+ let box=node.getBoundingClientRect()
+ old.style.cssText='position:fixed;display:flex;pointer-events:none;flex-direction:column;align-items:'+getComputedStyle(node).alignItems+';justify-content:'+getComputedStyle(node).justifyContent+';text-align:'+getComputedStyle(node).textAlign+';gap:'+getComputedStyle(node).gap+';z-index:3;top:'+box.top+'px;left:'+box.left+'px;width:'+box.width+'px;height:'+box.height+'px'
+ document.body.append(old)
+ let exit=old.animate([{opacity:1},{opacity:0,transform:'translateY(-14px) scale(1.03)',filter:'blur(10px)'}],{duration:240,easing:'ease-in',fill:'forwards'})
+ exit.onfinish=()=>old.remove()
+ const next=prevMode===6?$('flight'):prevMode===1?$('burst'):prevMode===2?$('depth'):prevMode?$('scripted'):$('verses')
+ next.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:365,easing:'ease-out'})
+ }
+ if(phaseChange){flightPhase=rest;document.body.classList.toggle('interlude',rest);sceneKey='';restKey=''}
+ let block=lines.length&&!artOnly?mixIndex(i):Math.floor(Math.max(0,s)/16)
+ let mode=theme===3?mixOrder[(mixStart+block)%mixOrder.length]:theme
+ if(!available||isMini)mode=0
+ if(theme===3&&available&&!isMini)lastMix=mode
+ if(mode===4){
+  const progress=clamp01(time()/Math.max(1,d))
+  // Stylus tip (380,228) rotates around the fixed pivot (405,47).
+  const radius=190-110*progress,arm=Math.hypot(25,181),pivot=Math.hypot(205,153)
+  const angle=Math.atan2(153,-205)-Math.atan2(181,-25)-Math.acos(clamp01((arm*arm+pivot*pivot-radius*radius)/(2*arm*pivot)))
+  $('mechanism').style.setProperty('--arm',angle+'rad')
+ }
+ const switching=prevMode!==mode
+ if(switching){if(!trackTransition&&!phaseChange)sweep();prevMode=mode;sky(phase)}
+ if(!mode){
+ if(switching)idx=-9
+ if(rest)restView(0,s,i,d,phaseChange)
+ if(!trackTransition&&switching&&!reduce&&!isMini)document.querySelector('.stage').animate([{opacity:.16,transform:'scale(.97)'},{opacity:1,transform:'none'}],{duration:560})
+ if(document.body.dataset.fx)delete document.body.dataset.fx
+ sceneKey=''
+ return
+ }
+ if(previousRows!==lines){previousRows=lines;wordList=clockWords(lines,d);sceneKey=''}
+ const page=mode===1&&!rest?posterPage(i,s):0
+ const key=[mode,rest?-1:i,page,innerWidth,innerHeight,$('size').value].join('/')
+ scenePalette()
+ if(sceneKey!==key){
+ let entering=!sceneKey||sceneKey[0]!==String(mode)
+ sceneKey=key;document.body.dataset.fx=modeNames[mode]
+ $('fxLabel').textContent=$('song').textContent+'   ·   '+$('artist').textContent
+ if(mode===1){if(!rest)buildPoster(i,page)}
+ else if(mode===6){let width=Math.min(1560,Math.round(innerWidth*devicePixelRatio)),height=Math.round(width*innerHeight/innerWidth);if(artDeck.width!==width||artDeck.height!==height){artDeck.width=width;artDeck.height=height}}
+ else if(mode>=4){if(!rest)featureLayout(i,mode)}
+ else if(mode===2){
+  for(const canvas of [trail,rays]){
+   const width=canvas===trail?420:Math.min(1600,Math.round(innerWidth*devicePixelRatio))
+   const height=Math.max(1,Math.round(width*innerHeight/Math.max(1,innerWidth)))
+   if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}
+  }
+ }
+ if(!trackTransition&&!reduce&&!phaseChange){
+ if(entering&&mode!==1&&(mode!==2||switching))scene.animate([{opacity:.2},{opacity:1}],{duration:430,easing:'ease-out'})
+ else if(mode===1&&!rest)phrase.animate([{translate:'0 .06em'},{translate:'0 0'}],{duration:Math.min(180,Math.max(70,((activeWords.at(-1)?.to??s+.8)-s)*240)),easing:'ease-out'})
+ }
+ }
+ if(rest){restView(mode,s,i,d,phaseChange);return}
+ if(mode===1)poster(s);else if(mode===2)tunnel(s);else feature(s,mode)
+}
+$('tryTheme').onclick=()=>{$('gallery').close();$('demo').click();play()}
+if(init[10]===1)$('source').value='auto'
+updateMode()
+connect()
+function frame(ms){if(!document.hidden)tick(ms);requestAnimationFrame(frame)}requestAnimationFrame(frame);setInterval(()=>{if(document.hidden&&running&&!remote)tick(performance.now())},120)
+</script></html>
+
+
+
+
+
