@@ -1,6 +1,6 @@
 # TodAps Lyrics
 
-[![Instalar en Windows](docs/instalar-windows.svg)](https://github.com/luiyeth/TodAps-Lyrics/releases/download/v3.2.0/TodAps-Lyrics-3.2.0-Windows-x64.exe)
+[![Instalar en Windows](docs/instalar-windows.svg)](https://github.com/luiyeth/TodAps-Lyrics/releases/download/v3.3.0/TodAps-Lyrics-3.3.0-Windows-x64.exe)
 
 **Gratis · Windows 10 y 11 · x64 · 56 MB**<br/>Abre el archivo `.exe` descargado y sigue el asistente. El instalador aún no tiene firma digital, por lo que Windows puede mostrar «Editor desconocido».
 
@@ -16,17 +16,16 @@ Letras sincronizadas para Spotify y otros reproductores en Windows. La app lee l
 2. Reproduce una canción en Spotify en la misma PC. Para usar el navegador, selecciona **Windows · Auto**.
 3. Pulsa **T** para cambiar de tema y **F** para activar la pantalla completa. También puedes abrir audio y letras LRC desde tu equipo.
 
-Elige Cristal, Cosmo, Vinilo, Cartel, Túnel, Cine, Polvo, Neón, Aurora, Lluvia, Mercurio o Caleidoscopio. Mezcla alterna entre los doce estilos. Si no hay letra sincronizada, se muestran la carátula y los datos de la canción.
+Elige Cristal, Cosmo, Vinilo, Cartel, Túnel, Cine, Neón, Aurora, Lluvia, Mercurio o Caleidoscopio. Mezcla alterna entre los once estilos. Si no hay letra sincronizada, se muestran la carátula y los datos de la canción.
 
-## Novedades de la 3.2.0
+## Novedades de la 3.3.0
 
-- Seis temas nuevos dibujados por la tarjeta gráfica: Polvo, Neón, Aurora, Lluvia, Mercurio y Caleidoscopio. La letra ilumina, refleja o deforma cada escena.
-- Letras más precisas: se comprueban título, artista y duración, se prefieren los tiempos reales por palabra y se reintenta cuando falla el servicio.
-- Las letras se guardan en el equipo y aparecen al instante, también sin conexión.
-- Botón para elegir otra versión de la letra y ajuste de sincronización por canción (teclas **+** y **−**).
-- Traducción opcional de la letra, interfaz en español e inglés y modo de ahorro de energía.
-- Ventana flotante que recuerda posición, tamaño y opacidad. Bandeja y atajos globales opcionales.
-- Aviso de versiones nuevas, recuperación automática y registro local de errores.
+- Animación mucho más fluida, hasta la frecuencia de actualización de la pantalla, y fondos más nítidos en televisores 4K.
+- Cosmo, Túnel, Vinilo, Cartel, Cine y Cristal estrenan fondos que se mueven con la música.
+- Cambios entre canciones sin cortes.
+- Botón «Con letra / Sin letra» siempre a la vista en la barra superior, también con la tecla **V**.
+- Escena especial en azul cuando habla el DJ de Spotify.
+- Se quitó el tema Polvo.
 
 ## Compilar en Windows
 

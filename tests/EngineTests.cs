@@ -297,3 +297,28 @@ public class ServiceTests
         Assert.Equal(newer, found is not null);
     }
 }
+
+public class DjVoiceTests
+{
+    const string App = "Spotify.exe";
+
+    [Theory]
+    [InlineData("Up next", "DJ X"), InlineData("DJ Livi", ""), InlineData("Hablando", "dj  lívi"), InlineData("Livi", "Livi")]
+    [InlineData("DJ", "Spotify"), InlineData("DJ for you", "Spotify"), InlineData("Your DJ", ""), InlineData("AI DJ", "AI DJ")]
+    [InlineData("Tu DJ", "Spotify"), InlineData("Welcome", "Spotify DJ")]
+    public void Recognises_the_dj(string title, string artist) => Assert.True(DjVoice.Is(App, title, artist, 30));
+
+    [Theory]
+    [InlineData("Turn Down for What", "DJ Snake"), InlineData("Wild Thoughts", "DJ Khaled"), InlineData("Adagio", "DJ Tiësto")]
+    [InlineData("Home", "Livingston"), InlineData("Noche", "DJ Nelson"), InlineData("DJ", "David Bowie"), InlineData("DJ", "Alizée")]
+    [InlineData("Livi", "Real Artist"), InlineData("Yellow", "Coldplay"), InlineData("Djent", "Spotify"), InlineData("Advertisement", "")]
+    public void Leaves_music_alone(string title, string artist) => Assert.False(DjVoice.Is(App, title, artist, 30));
+
+    [Fact]
+    public void Needs_Spotify_and_a_short_segment()
+    {
+        Assert.False(DjVoice.Is("chrome.exe", "Up next", "DJ X", 30));
+        Assert.False(DjVoice.Is(App, "Up next", "DJ X", 151));
+        Assert.True(DjVoice.Is("SpotifyAB.SpotifyMusic_zpdnekdrzrea0!Spotify", "Up next", "DJ X", 0));
+    }
+}

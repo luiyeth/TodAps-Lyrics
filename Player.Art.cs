@@ -35,7 +35,7 @@ sealed partial class Player {
 
     async Task Upgrade(PlaybackSnapshot song, int v) {
         try {
-            if (!Spotify(song.SourceApp) || song.Artist.Length == 0 || song.Title.Length == 0 || song.Duration.TotalSeconds > 1200) return;
+            if (!Spotify(song.SourceApp) || DjVoice.Is(song.SourceApp, song.Title, song.Artist, song.Duration.TotalSeconds) || song.Artist.Length == 0 || song.Title.Length == 0 || song.Duration.TotalSeconds > 1200) return;
             await Task.Delay(600); if (v != generation || IsDisposed) return;
             string name = TrackMatch.LeadArtist(song.Artist);
             string query = Uri.EscapeDataString(name + " " + song.Title);

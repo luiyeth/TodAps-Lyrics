@@ -1,11 +1,11 @@
 <Project Sdk="Microsoft.NET.Sdk">
 <PropertyGroup>
 <TargetFramework>net10.0</TargetFramework><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><IsPackable>false</IsPackable>
-<Version>3.2.0</Version>
+<Version>3.3.0</Version>
 </PropertyGroup>
 <ItemGroup>
 <!-- The engine is compiled into the tests: it does not depend on Windows Forms or WebView2. -->
-<Compile Include="..\AppInfo.cs;..\Log.cs;..\Models.cs;..\TrackMatch.cs;..\LrclibProvider.cs;..\LrcDocument.cs;..\LrcFile.cs;..\LyricsFileParser.cs;..\WordTiming.cs;..\SongStore.cs;..\Translator.cs;..\Updater.cs" LinkBase="Engine" />
+<Compile Include="..\AppInfo.cs;..\Log.cs;..\Models.cs;..\TrackMatch.cs;..\LrclibProvider.cs;..\LrcDocument.cs;..\LrcFile.cs;..\LyricsFileParser.cs;..\WordTiming.cs;..\SongStore.cs;..\Translator.cs;..\Updater.cs;..\DjVoice.cs" LinkBase="Engine" />
 <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
 <PackageReference Include="xunit" Version="2.9.3" />
 <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />

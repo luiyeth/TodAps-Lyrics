@@ -14,7 +14,6 @@ using Session = Windows.Media.Control.GlobalSystemMediaTransportControlsSession;
 sealed partial class Player : Form {
     static readonly Color Night = Color.FromArgb(10, 7, 24);
     readonly System.Windows.Forms.Timer clock = new() { Interval = 560 };
-    readonly System.Windows.Forms.Timer meterClock = new() { Interval = 30 };
     readonly PlaybackMeter meter = new();
     readonly string folder;
     readonly bool test;
@@ -31,16 +30,14 @@ sealed partial class Player : Form {
         store = new SongStore(Path.Combine(folder, "songs"));
         Text = "TodAps Lyrics"; Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); BackColor = Night;
         LoadPrefs(); LoadState(); PlaceWindow();
-        clock.Tick += async (_, _) => { UpdatePower(); await Poll(); };
-        meterClock.Tick += (_, _) => {
-            if (!ready || !meterPlaying || compact || !Visible || WindowState == FormWindowState.Minimized || mode == "local") return;
-            Send(new { peak = Math.Round(meter.Peak(spotifyMeter), 4) });
-        };
+        clock.Tick += async (_, _) => { UpdatePower(); UpdateMeter(); await Poll(); };
+        Resize += (_, _) => UpdateMeter();
+        VisibleChanged += (_, _) => UpdateMeter();
         FormClosing += (_, e) => {
             if (!exiting && !test && Pref(P.Tray) == 1 && e.CloseReason == CloseReason.UserClosing) { e.Cancel = true; HideToTray(); return; }
             SavePrefs(); SaveState();
         };
-        FormClosed += (_, _) => { ready = false; Advance(); clock.Dispose(); meterClock.Dispose(); meter.Dispose(); tray?.Dispose(); };
+        FormClosed += (_, _) => { ready = false; Advance(); clock.Dispose(); meter.Dispose(); tray?.Dispose(); };
         Shown += async (_, _) => {
             await Boot();
             _ = Task.Run(store.Trim);
@@ -82,7 +79,7 @@ sealed partial class Player : Form {
                 if (view != web) return;
                 ready = true; key = ""; Advance(); powerSent = false;
                 Send(new { compact, full });
-                UpdatePower(); ShowUpdate(); meterClock.Start();
+                UpdatePower(); ShowUpdate(); meter.Start(this, SendPeak);
                 if (test && !verified) { verified = true; await Verify(); return; }
                 clock.Start(); await Poll();
             };
@@ -122,6 +119,10 @@ sealed partial class Player : Form {
         catch (Exception e) when (e is InvalidOperationException or System.Runtime.InteropServices.COMException) { Log.Error("message not delivered", e); }
     }
 
+    bool Metering => ready && meterPlaying && !compact && Visible && WindowState != FormWindowState.Minimized && mode != "local";
+    void UpdateMeter() { meter.SpotifyOnly = spotifyMeter; meter.Active = Metering; }
+    void SendPeak(float peak) { if (Metering) Send(new { peak = Math.Round(peak, 4) }); }
+
     /// <summary>Invalidates every pending request that belongs to the previous song.</summary>
     void Advance() { generation++; translating.Cancel(); translating = new(); }
 
@@ -155,21 +156,31 @@ sealed partial class Player : Form {
             var drift = DateTimeOffset.Now - tl.LastUpdatedTime;
             if (playing && drift.TotalSeconds >= 0 && drift.TotalSeconds < Math.Max(30, dur.TotalSeconds + 5)) pos += drift * (info?.PlaybackRate ?? 1);
             var snap = new PlaybackSnapshot(m.Title.Trim(), m.Artist.Trim(), m.AlbumTitle.Trim(), pos, dur, playing, s.SourceAppUserModelId);
-            var next = string.Join("\u241f", snap.SourceApp, snap.Artist, snap.Title, snap.Album, dur.TotalSeconds > 1);
+            bool dj = DjVoice.Is(snap.SourceApp, snap.Title, snap.Artist, dur.TotalSeconds);
+            // The timeline can lag behind the titles, so a late change of verdict counts as a new track.
+            var next = string.Join("\u241f", snap.SourceApp, snap.Artist, snap.Title, snap.Album, dur.TotalSeconds > 1, dj);
             bool changed = next != key;
             if (changed) { key = next; Advance(); }
             Send(new {
-                track = true, changed, title = snap.Title, artist = snap.Artist, playing,
+                track = true, changed, dj, title = snap.Title, artist = snap.Artist, playing,
                 position = Math.Max(0, pos.TotalSeconds), duration = Math.Max(0, dur.TotalSeconds),
                 source = Spotify(snap.SourceApp) ? "Spotify" : Path.GetFileNameWithoutExtension(snap.SourceApp), rate = info?.PlaybackRate ?? 1
             });
-            if (changed) { ResetArt(); _ = Lookup(snap, generation); }
+            if (changed) {
+                ResetArt();
+                if (!dj) _ = Lookup(snap, generation);
+                else {
+                    // Nothing of the previous song stays editable, and the DJ is never stored.
+                    song = null; songKey = null; entry = new(); shown = null;
+                    Log.Info($"dj segment: {snap.Title} · {snap.Artist}");
+                }
+            }
             RequestArt(m.Thumbnail, snap);
         } catch (Exception e) {
             Log.Error("media session", e);
             manager = null; active = null; key = ""; Advance();
             Send(new { waiting = true, error = "session" });
-        } finally { busy = false; }
+        } finally { busy = false; UpdateMeter(); }
     }
 
     async Task Command(string cmd) {
@@ -179,7 +190,7 @@ sealed partial class Player : Form {
             case "prefs": ApplyPrefs(JsonSerializer.Deserialize<int[]>(value) ?? []); return;
             case "extra" or "basic": extra = name == "extra"; if (song != null && entry.State == LyricsState.NotFound) await SearchAgain(); return;
             case "spotify" or "auto" or "local":
-                mode = name; Advance(); key = ""; active = null; song = null; shown = null; await Poll(); return;
+                mode = name; Advance(); key = ""; active = null; song = null; shown = null; UpdateMeter(); await Poll(); return;
             case "launch": OpenSpotify(); return;
             case "mini": ToggleMini(); return;
             case "full": ToggleFull(); return;

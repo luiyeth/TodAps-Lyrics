@@ -56,14 +56,21 @@ sealed partial class Player {
             await Translate(generation);
             Check("traducción", await Is("translation.some(Boolean)"), await Js("translation.filter(Boolean).length+' de '+lines.length"));
             await Js("selectTheme(0,false)"); await Task.Delay(1500); await Shot("cristal");
-            foreach (var (name, id) in new[] { ("cartel", 1), ("tunel", 2), ("vinilo", 4), ("cosmo", 6), ("cine", 7), ("polvo", 8), ("neon", 9), ("aurora", 10), ("lluvia", 11), ("mercurio", 12), ("caleidoscopio", 13) }) {
-                await Js($"selectTheme({id},false)"); await Task.Delay(id >= 8 ? 1500 : 1100); await Shot(name);
-                if (id == 6 || id >= 8) {
-                    if (id >= 8) Check("tema " + name, await Is("mainStage.works&&$('light').style.opacity==='1'", 5));
+            foreach (var (name, id) in new[] { ("cartel", 1), ("tunel", 2), ("vinilo", 4), ("cosmo", 6), ("cine", 7), ("neon", 9), ("aurora", 10), ("lluvia", 11), ("mercurio", 12), ("caleidoscopio", 13) }) {
+                await Js($"selectTheme({id},false)"); await Task.Delay(1500); await Shot(name);
+                {
+                    Check("tema " + name, await Is("mainStage.works&&document.body.classList.contains('lit')", 5));
                     await Js("window.fps=0;(async()=>{let n=0,t=performance.now(),end=t+1200;await new Promise(done=>{const step=now=>{n++;now<end?requestAnimationFrame(step):done()};requestAnimationFrame(step)});window.fps=Math.round(n/(performance.now()-t)*1000)})()");
                     await Is("window.fps>0", 6); report.Add($"     fotogramas por segundo en {name}: {await Js("window.fps")}");
                 }
             }
+            await Js("document.querySelector('#letters [data-text=\"0\"]').click()"); await Task.Delay(900);
+            Check("sin letra desde la barra", await Is("artOnly&&document.body.classList.contains('interlude')&&$('withoutText').getAttribute('aria-pressed')==='true'")); await Shot("sin-letra");
+            await Js("document.querySelector('#letters [data-text=\"1\"]').click()"); Check("con letra desde la barra", await Is("!artOnly"));
+            await Js("$('gallery').showModal()"); await Task.Delay(1200); await Shot("temas"); await Js("$('gallery').close()");
+            Send(new { track = true, changed = true, dj = true, title = "DJ", artist = "DJ Livi", playing = true, position = 1, duration = 20, source = "Spotify", rate = 1 }); await Task.Delay(1800);
+            Check("escena del DJ, en azul", await Is("prevMode===20&&$('restTitle').textContent==='DJ Livi'&&pal.every(isBlue)"), await Js("pal.join(' ')")); await Shot("dj");
+            await Play(yellow); await Task.Delay(700); Check("vuelve la canción después del DJ", await Is("!djOn&&prevMode===13&&lines.length>1"), await Js("[djOn,prevMode,lines.length,document.hidden,theme,connected,remote,Math.round(performance.now()-frameLast)].join(' ')"));
             Send(new { eco = true }); await Task.Delay(400);
             Check("modo ahorro", await Is("eco&&document.body.classList.contains('eco')")); await Shot("ahorro"); Send(new { eco = false });
 
@@ -75,7 +82,9 @@ sealed partial class Player {
                 var (cpu, at) = (Used(), Environment.TickCount64); await Task.Delay(4000);
                 return (Used() - cpu) / (Environment.TickCount64 - at) * 100;
             }
-            var normal = await Load(); Send(new { eco = true }); var saver = await Load(); Send(new { eco = false });
+            double normal = 0, saver = 0;
+            // Alternate, so that other programs weigh the same on both.
+            for (int round = 0; round < 2; round++) { normal += await Load() / 2; Send(new { eco = true }); saver += await Load() / 2; Send(new { eco = false }); }
             Check("consumo de Cosmo, % de un núcleo", saver < normal, $"normal {normal:0}, ahorro {saver:0}");
 
             prefs[P.MiniOpacity] = 60; await Command("mini"); await Task.Delay(500);

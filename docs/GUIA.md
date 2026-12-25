@@ -1,14 +1,14 @@
-# TodAps Lyrics 3.2.0 para Windows
+# TodAps Lyrics 3.3.0 para Windows
 
 Las siete barras del logo dentro de la app siguen los picos de volumen. En Windows, [NAudio](https://github.com/naudio/NAudio) lee el nivel de la sesión de Spotify. Para otros reproductores del modo automático se usa la salida multimedia predeterminada, que puede incluir sonidos de otras apps. Los archivos locales y la demo se analizan dentro de WebView2. No se usa el micrófono ni se guarda o envía audio. El logo vuelve a su forma original al pausar. El icono de Windows es estático.
 
-Abre **TodAps-Lyrics-3.2.0-Windows-x64.exe** en Windows 10 (compilación 19041 o superior) o Windows 11 de 64 bits. El asistente instala la aplicación en tu perfil y agrega un acceso en Inicio. El acceso del escritorio es opcional. Si falta WebView2 se necesita internet. Para actualizar, cierra la aplicación y vuelve a ejecutar el asistente. Para quitarla, usa Aplicaciones instaladas en Windows. La desinstalación conserva la caché y los ajustes en tu perfil. La aplicación incluye .NET y utiliza el motor WebView2 de Windows. No modifica Spotify, no agrega servicios y conserva las preferencias de TodAps Music. Sus ajustes se guardan en %LOCALAPPDATA%\TodapsMusicLyrics.
+Abre **TodAps-Lyrics-3.3.0-Windows-x64.exe** en Windows 10 (compilación 19041 o superior) o Windows 11 de 64 bits. El asistente instala la aplicación en tu perfil y agrega un acceso en Inicio. El acceso del escritorio es opcional. Si falta WebView2 se necesita internet. Para actualizar, cierra la aplicación y vuelve a ejecutar el asistente. Para quitarla, usa Aplicaciones instaladas en Windows. La desinstalación conserva la caché y los ajustes en tu perfil. La aplicación incluye .NET y utiliza el motor WebView2 de Windows. No modifica Spotify, no agrega servicios y conserva las preferencias de TodAps Music. Sus ajustes se guardan en %LOCALAPPDATA%\TodapsMusicLyrics.
 
 ## Temas de letras
 
 La primera vez se abre **Cosmo**. Si ya usabas la aplicación, se conserva tu tema guardado.
 
-En **Temas**, elige **Con letra** (inicial) o **Sin letra**. Esta preferencia se guarda para todos los temas. Sin letra muestra la portada, el título y el artista, incluso si hay una letra disponible. En la ventana flotante se ve el título.
+En la barra superior, elige **Con letra** (inicial) o **Sin letra**. También puedes cambiarlo en **Temas** o con la tecla **V**. Esta preferencia se guarda para todos los temas. Sin letra muestra la portada, el título y el artista, incluso si hay una letra disponible. En la ventana flotante se ve el título.
 
 Pulsa **Temas** en la parte superior o usa **T** para cambiar sin interrumpir la música. El tema elegido se guarda al cerrar la app. Para ver una prueba sin Spotify, abre **Temas** y elige **Probar con la demo**. La demo reproduce su propio audio y no detiene los demás reproductores.
 
@@ -18,14 +18,13 @@ Pulsa **Temas** en la parte superior o usa **T** para cambiar sin interrumpir la
 - **Vinilo** muestra la portada en el 88 % del diámetro del disco y deja un borde de surcos. El brazo avanza desde el borde hacia el centro según la posición de reproducción y se levanta al cambiar de disco. Al pausar, la aguja se aparta del disco.
 - **Cosmo** simula un viaje por un campo de estrellas y nebulosas con los colores de la carátula. Las letras y los iconos permanecen blancos incluso en el fondo. Las frases con iconos se acercan, pasan a los lados y se desvanecen. La velocidad se ajusta a la cadencia de la letra y a los picos del audio. Cuando muchas palabras llegan seguidas se agrupan y cada una se ilumina en su momento.
 - **Cine** amplía la portada, la desplaza suavemente y sitúa la letra en la zona inferior.
-- **Mezcla** recorre los doce estilos cada cuatro líneas o más. Si la letra va muy rápido, espera a que el bloque dure al menos 4.2 segundos. Sin letra cambia de escena cada 16 segundos. Empieza en un punto distinto al cambiar de canción y evita repetir el último estilo.
-- **Polvo** forma cada verso con unas 16 000 partículas. Si el verso menciona algo con icono, también lo dibujan. Sin letra se convierten en una galaxia alrededor de la portada.
+- **Mezcla** recorre los once estilos cada cuatro líneas o más. Si la letra va muy rápido, espera a que el bloque dure al menos 4.2 segundos. Sin letra cambia de escena cada 16 segundos. Empieza en un punto distinto al cambiar de canción y evita repetir el último estilo.
 - **Neón** enciende cada palabra como un rótulo al cantarla. Su luz tiñe los ladrillos y se refleja en el suelo mojado.
 - **Aurora** mueve luces del norte con los colores de la portada y refleja los versos en un lago.
 - **Lluvia** muestra la portada tras un cristal con gotas que la refractan. Las palabras se enfocan al cantarse.
 - **Mercurio** es metal líquido que se eleva bajo las palabras y ondula con los picos del audio.
 - **Caleidoscopio** multiplica la portada en espejos que giran con la música.
-- Estos seis temas necesitan WebGL 2. Si el equipo no lo ofrece, se muestra la letra sobre un fondo con los colores de la portada.
+- Estos cinco temas necesitan WebGL 2. Si el equipo no lo ofrece, se muestra la letra sobre un fondo con los colores de la portada.
 
 Durante la introducción se mantiene el tema seleccionado y aparece el título con el artista. Al cambiar de pista, la portada anterior se mantiene hasta recibir la nueva o hasta que vence la espera. Los colores se mezclan durante 1,38 segundos y la portada de alta resolución aparece sin reiniciar el color. Cosmo mantiene la forma de la nebulosa mientras cambia su iluminación. Si el equipo tiene activo el modo de movimiento reducido se omite la transición animada.
 
@@ -50,7 +49,7 @@ El icono adapta la [marca oficial TodAps](https://todaps.com/assets/home/todaps-
 - **Ventana flotante.** Arrástrala desde el centro y cambia su tamaño desde los bordes. Recuerda posición, tamaño y opacidad.
 - **Bandeja y atajos.** Son opcionales. Ctrl+Alt+O muestra u oculta la app, Ctrl+Alt+L abre las letras flotantes y Ctrl+Alt+T cambia de tema.
 - **Ahorro de energía.** Con batería reduce los fotogramas, las partículas y los efectos de cristal. Puedes activarlo siempre o nunca.
-- **Si algo falla.** La vista se recupera sola si se cierra su proceso. En Personalizar puedes abrir el registro de errores, que no contiene títulos ni letras y no se envía.
+- **Si algo falla.** La vista se recupera sola si se cierra su proceso. En Personalizar puedes abrir el registro de errores, que no contiene letras y no se envía. El único título y artista que anota es el de los segmentos hablados del DJ de Spotify.
 
 ## Datos y cobertura
 

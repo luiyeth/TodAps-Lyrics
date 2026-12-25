@@ -1,7 +1,7 @@
 <!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TodAps Lyrics · Letras en movimiento</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:"><style>*{box-sizing:border-box}body{margin:0;overflow:hidden;color:white;background:#110e20;font:500 15px "Segoe UI Variable Display","Segoe UI",sans-serif;--a:#dcc2ff;--b:#ef739d;--c:#6864ff;--size:1;--cover:min(32vw,49vh);--type:min(3.65vw,6vh);user-select:none;-webkit-font-smoothing:antialiased}
 [hidden]{display:none!important}button,select{border:0;outline:none;background:none;font:inherit;color:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;border-radius:99px;padding:11px;transition:background .24s,transform .36s cubic-bezier(.2,1.8,.4,1),color .22s}button:focus-visible,select:focus-visible{outline:2px solid white;outline-offset:2px}button:hover,.on{background:#ffffff1f}button:active{transform:scale(.9)}svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
-#sky,.haze,#grain{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}.haze{background:radial-gradient(ellipse at 38% 16%,transparent 8%,#0904132e 50%,#040316a0 105%),linear-gradient(100deg,#140c2414,transparent 30%,#0d091c55 69%)}#grain{opacity:.032;mix-blend-mode:screen}
+#sky,.haze,#grain{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}.haze{background:radial-gradient(ellipse at 38% 16%,transparent 8%,#0904132e 50%,#040316a0 105%),linear-gradient(100deg,#140c2414,transparent 30%,#0d091c55 69%)}#grain{opacity:.032}
 header,footer,.group,.row,.brand,.record,.stage{display:flex;align-items:center}.group{gap:9px}.row,header{justify-content:space-between}header,footer{position:fixed;z-index:4;transition:opacity .55s,translate .6s cubic-bezier(.16,.84,.26,1)}
 header{left:4vw;right:4vw;top:4.3vh}.brand{gap:11px;letter-spacing:-1.1px;font-weight:700;font-size:23px}.brand span{font-weight:400;color:#ffffffbf;margin-left:-5px}
 .logo{background:linear-gradient(140deg,#fff9,#fff1 40%),linear-gradient(130deg,#ff8b9d,#cd488d 44%,#7345cb);border-radius:29%;width:39px;height:39px;display:flex;align-items:center;justify-content:center;gap:2.5px;box-shadow:inset 0 1px 1px #fff9,0 6px 18px #23083933}.logo i,.meter i{width:3px;height:11px;border-radius:10px;background:white;transform:skew(-9deg)}.logo i:nth-child(2){height:19px}.logo i:nth-child(3){height:25px}.logo i:nth-child(4){height:17px}
@@ -173,21 +173,6 @@ body.interlude :is(#burst,#depth span,#flight,#scripted,#fxLabel){display:none!i
 @media(max-aspect-ratio:1/1){#mechanism{top:30%;left:50%;width:min(42vw,31vh)}}
 
 .brand svg{width:39px;height:39px;stroke:none}
-:root{view-transition-name:none}
-body:not([data-fx]) main,body.interlude[data-fx] #interlude,
-body:not(.interlude)[data-fx=orbit] #flight,body:not(.interlude)[data-fx=pop] #burst,
-body:not(.interlude)[data-fx=tunnel] #depth,body:not(.interlude):is([data-fx=movie],[data-fx=disc]) #scripted{view-transition-name:words}
-::view-transition-group(words){z-index:1;animation-duration:.68s}
-::view-transition-old(words){animation:wordsOut .32s ease-in both}
-::view-transition-new(words){animation:wordsIn .5s .24s ease-out both}
-@keyframes wordsOut{to{transform:translateY(-12px);opacity:0;filter:blur(6px)}}
-@keyframes wordsIn{from{transform:translateY(12px);opacity:0;filter:blur(6px)}}
-body[data-fx] #scene,body:not([data-fx]) .stage{view-transition-name:music}
-::view-transition-group(music){animation-duration:.84s;animation-timing-function:cubic-bezier(.36,0,.2,1)}
-::view-transition-old(music){animation:leaveSong .84s cubic-bezier(.36,0,.2,1) both;mix-blend-mode:plus-lighter}
-::view-transition-new(music){animation:enterSong .84s cubic-bezier(.36,0,.2,1) both;mix-blend-mode:plus-lighter}
-@keyframes enterSong{from{opacity:0}}
-@keyframes leaveSong{to{opacity:0}}
 #displayMode{display:flex;background:#08091070;border:1px solid #ffffff21;padding:4px;border-radius:24px;gap:4px;margin:10px 0}
 #displayMode button{flex:1;padding:9px;font-size:14px;font-weight:650}
 #displayMode [aria-pressed=true]{background:#fff;color:#12131a;box-shadow:0 2px 6px #0002}
@@ -257,14 +242,34 @@ body[data-fx]:not(.interlude):not(.compact) #translation:not(:empty){display:blo
 @media(max-height:560px){#translation{bottom:calc(5vh + 66px)}}
 
 /* Scenes drawn on the graphics card */
-#light{display:none;position:absolute;inset:0;width:100%;height:100%}
-:is([data-fx=dust],[data-fx=neon],[data-fx=aurora],[data-fx=rain],[data-fx=liquid],[data-fx=prism]) :is(#feature,#light){display:block}
-:is([data-fx=dust],[data-fx=neon],[data-fx=aurora],[data-fx=rain],[data-fx=liquid],[data-fx=prism]) #scene:before{background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--b) 34%,#07060d),color-mix(in srgb,var(--c) 22%,#040308))}
-:is([data-fx=dust],[data-fx=neon],[data-fx=aurora],[data-fx=rain],[data-fx=liquid],[data-fx=prism]) :is(#hintLine,#fxLabel){display:none}
-:is([data-fx=dust],[data-fx=neon],[data-fx=aurora],[data-fx=rain],[data-fx=liquid],[data-fx=prism]) #cue{transform-origin:center}
-body:not(.interlude):is([data-fx=dust],[data-fx=neon],[data-fx=aurora],[data-fx=rain],[data-fx=liquid],[data-fx=prism]) #scripted{view-transition-name:words}
-[data-fx=dust] #cue{font-weight:800;letter-spacing:-.035em;font-size:calc(min(7.6vw,13.5vh)*var(--size));text-shadow:none}
-[data-fx=dust] #cue span{transition:none}[data-fx=dust] .symbol #scripted{top:33%}
+#light{display:none;position:fixed;left:0;bottom:0;transform-origin:0 100%;pointer-events:none}.lit #light{display:block}
+.lit :is(#sky,.haze,#grain,#decor,#tunnelSky,#backArt){display:none!important}.lit #scene:before,.lit #scene:after{display:none}
+/* Each word is a layer of its own: it moves without being drawn again. */
+#cue span,#line span,#flight span,#phrase span{will-change:transform,opacity}
+#cue,#phrase,#line,#depth,#scripted,#verses,#restTitle,#interlude,#prismRest,#floatArt{will-change:transform,translate,scale}#vinyl{will-change:transform,rotate}
+#cue span,#flight span{transition:opacity .2s}#line span{transition:none}
+#floatArt:before{filter:none;inset:-34%;background:radial-gradient(closest-side,color-mix(in srgb,var(--b) 62%,transparent),color-mix(in srgb,var(--c) 26%,transparent) 62%,transparent);opacity:.8}
+.idle header,.idle footer{visibility:hidden;transition:opacity .55s,translate .6s cubic-bezier(.16,.84,.26,1),visibility 0s .6s}
+[data-fx=dj] #floatArt{display:none}[data-fx=dj] #interlude{inset:64% 8% 17%;justify-content:start;gap:1vh}[data-fx=dj] #interlude .flowbars{display:none}
+[data-fx=dj] #restTitle{font-size:min(8vw,10.5vh);font-weight:760;letter-spacing:-.05em;text-shadow:0 0 .5em color-mix(in srgb,var(--a) 60%,transparent),0 .02em .12em #0008}
+[data-fx=dj] #restArtist{font-size:min(2.6vw,3.4vh);color:#ffffffd8}
+.sample.light span{position:relative}.sample.ink span{font-weight:900}.sample.far span{font-weight:650;letter-spacing:.1em;font-size:17px}.sample.film{align-items:end!important;justify-content:start!important;padding:10px 12px}
+.sample.spin:after{content:"";position:relative;height:74%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#09070c 3%,var(--a) 4%,var(--b) 26%,var(--c) 42%,#111016 43%,#2b2932 56%,#0c0b10 68%,#2a2830 82%,#0b0a0f);box-shadow:0 6px 18px #000a}
+#letters{padding:4px;gap:2px;display:flex;border-radius:99px}#letters button{padding:0 14px;height:100%;font-size:14px;font-weight:650;gap:7px;color:#ffffffc9;white-space:nowrap}#letters svg{width:17px;height:17px}#letters button:active{transform:none}
+#letters [aria-pressed=true]{background:#fff;color:#1a1330}#letters [aria-pressed=true]:hover{background:#fff}
+#gallery h3{font-size:14px;font-weight:700;margin:14px 2px 8px;color:#fffffff0}#gallery h3+p{margin-top:-2px}
+#displayMode{background:none;border:0;padding:0;gap:12px;margin:0 0 6px}#displayMode button{justify-content:flex-start;text-align:left;gap:14px;padding:10px 16px 10px 10px;border-radius:18px;background:#ffffff0c;border:1px solid #ffffff20;color:#fff}#displayMode button:hover{background:#fff2}
+#displayMode b{font-size:17px}#displayMode small{font-size:12.5px;letter-spacing:0;white-space:normal;color:#ffffffc4;margin-top:2px}
+#displayMode [aria-pressed=true]{background:#fff2;color:#fff;border-color:#fff;box-shadow:inset 0 0 0 1px #fff}#displayMode [aria-pressed=true]:after{content:"✓";margin-left:auto;flex:none;background:#fff;color:#1e1437;border-radius:50%;width:24px;line-height:24px;text-align:center;font-weight:750}
+.view{flex:none;width:84px;height:50px;border-radius:11px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;background:linear-gradient(135deg,var(--b),var(--c))}.view u{display:block;height:5px;border-radius:5px;background:#ffffff80;width:42%}.view u:nth-child(2){background:#fff;width:66%;height:7px}
+.view.cover u{width:27px;height:27px;border-radius:6px;background:radial-gradient(circle at 60% 38%,#fff 0 18%,transparent 21%),linear-gradient(var(--c),var(--a) 62%,var(--c) 64%);box-shadow:0 3px 10px #0008}
+@media(max-width:1020px){#letters button{padding:0 11px;font-size:13px}}@media(max-width:920px){#letters svg{display:none}header .group{gap:6px}#themes,#open{font-size:0;gap:0;padding:0 12px}}@media(max-width:700px){#letters svg{display:block}#letters span{display:none}}@media(max-width:620px){#open{display:none}#displayMode{flex-direction:column}}
+#restTitle{overflow:visible}
+
+:is([data-fx=neon],[data-fx=aurora],[data-fx=rain],[data-fx=liquid],[data-fx=prism]) #feature{display:block}
+:is([data-fx=neon],[data-fx=aurora],[data-fx=rain],[data-fx=liquid],[data-fx=prism]) #scene:before{background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--b) 34%,#07060d),color-mix(in srgb,var(--c) 22%,#040308))}
+:is([data-fx=neon],[data-fx=aurora],[data-fx=rain],[data-fx=liquid],[data-fx=prism]) :is(#hintLine,#fxLabel){display:none}
+:is([data-fx=neon],[data-fx=aurora],[data-fx=rain],[data-fx=liquid],[data-fx=prism]) #cue{transform-origin:center}
 [data-fx=neon] #scripted{inset:18% 11% 35%}
 [data-fx=neon] #cue{font-weight:480;letter-spacing:.004em;font-size:calc(min(6.6vw,11.5vh)*var(--size))}
 [data-fx=neon] #cue span{color:transparent;-webkit-text-stroke:.018em color-mix(in srgb,var(--tube) 42%,#8a8494);text-shadow:.02em .03em .03em #000a;transition:none}
@@ -285,19 +290,17 @@ body:not(.interlude):is([data-fx=dust],[data-fx=neon],[data-fx=aurora],[data-fx=
 [data-fx=prism] #cue .now{color:color-mix(in srgb,var(--a) 55%,white)}
 [data-fx=neon] #interlude{inset:17% 11% 34%;gap:1.6vh}[data-fx=neon] #floatArt{height:min(23vh,27vw)}[data-fx=neon] #restTitle{font-size:min(4.8vw,6vh);text-shadow:0 0 .1em var(--b),0 0 .5em var(--b)}
 [data-fx=aurora] #interlude{inset:14% 9% 34%}[data-fx=aurora] #floatArt{height:min(26vh,29vw)}
-[data-fx=dust] #floatArt:before{opacity:.2}
 #gallery{width:min(1010px,95vw)}#cards{grid-template-columns:repeat(5,1fr)}
-#cards button:nth-child(4){grid-column:span 3}#cards .sample{position:relative;overflow:hidden;height:clamp(64px,10.5vh,112px)}#cards button{padding-bottom:9px}
-.sample.dust span{opacity:0}
+#cards button:nth-child(4){grid-column:span 4}#cards .sample{position:relative;overflow:hidden;height:clamp(64px,10.5vh,112px)}#cards button{padding-bottom:9px}
 .sample.light{color:#fff;background:linear-gradient(140deg,var(--b),var(--c));font-weight:760;letter-spacing:-.03em;text-shadow:0 1px 9px #000b,0 0 3px #0009}
 .sample.light canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.sample.light span{position:relative}
 .sample.neon span{font-weight:500;letter-spacing:.02em;text-shadow:0 0 3px #fff,0 0 9px var(--b),0 0 20px var(--b)}
 @media(max-width:900px){#cards{grid-template-columns:repeat(4,1fr)}#cards button:nth-child(4){grid-column:span 4}}
 @media(max-width:690px){#cards{grid-template-columns:1fr 1fr}#cards button:nth-child(4){grid-column:span 2}}
-@media(max-aspect-ratio:1/1){:is([data-fx=dust],[data-fx=liquid],[data-fx=prism],[data-fx=rain]) #cue{font-size:calc(9vw*var(--size))}}
+@media(max-aspect-ratio:1/1){:is([data-fx=liquid],[data-fx=prism],[data-fx=rain]) #cue{font-size:calc(9vw*var(--size))}}
 </style>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs id="filters"></defs></svg>
-<canvas id="sky"></canvas><div class="haze"></div><div id="grain"></div>
+<canvas id="sky"></canvas><canvas id="light"></canvas><div class="haze"></div><div id="grain"></div>
 <section id="home">
 <div id="signal" aria-hidden="true"><i style="--h:17px"></i><i style="--h:33px"></i><i style="--h:54px"></i><i style="--h:36px"></i><i style="--h:61px"></i><i style="--h:43px"></i><i style="--h:24px"></i><i style="--h:36px"></i><i style="--h:16px"></i></div>
 <h1>Tu música, en palabras</h1>
@@ -315,8 +318,8 @@ body:not(.interlude):is([data-fx=dust],[data-fx=neon],[data-fx=aurora],[data-fx=
 <rect x="95" y="65" width="8" height="29" rx="4"/>
 <rect x="106.19999999999999" y="81" width="8" height="13" rx="4"/>
 </g></svg>TodAps<span>Lyrics</span><button id="newVersion" hidden></button></div>
-<div class="group"><div class="glass source"><span id="sourceName">Spotify</span><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg><select id="source" aria-label="Fuente"><option value="spotify">Spotify</option><option value="auto">Windows · Auto</option><option value="local">Archivos y demo</option></select></div><button id="themes" class="glass" data-i="themes">Temas</button><button id="open" class="glass" title="Abrir música y letras" data-i="folder">Abrir</button><button class="glass" id="settings" title="Personalizar" data-i="sliders"></button></div></header>
-<div id="scene" aria-hidden="true"><div id="feature"><canvas id="light"></canvas><canvas id="decor"></canvas><div id="flight"></div><div id="backArt"></div><div id="vinyl"></div><div id="mechanism" aria-hidden="true">
+<div class="group"><div class="glass source"><span id="sourceName">Spotify</span><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg><select id="source" aria-label="Fuente"><option value="spotify">Spotify</option><option value="auto">Windows · Auto</option><option value="local">Archivos y demo</option></select></div><div id="letters" class="glass" role="group" aria-label="Letra en pantalla"><button data-text="1" title="Mostrar los versos (V)"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 11h11M4 16h14M4 21h7"/></svg><span>Con letra</span></button><button data-text="0" title="Solo portada y efectos (V)"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m4 17 5-5 4 4 3-3 4 4M15.5 8.5h.01"/></svg><span>Sin letra</span></button></div><button id="themes" class="glass" data-i="themes">Temas</button><button id="open" class="glass" title="Abrir música y letras" data-i="folder">Abrir</button><button class="glass" id="settings" title="Personalizar" data-i="sliders"></button></div></header>
+<div id="scene" aria-hidden="true"><div id="feature"><canvas id="decor"></canvas><div id="flight"></div><div id="backArt"></div><div id="vinyl"></div><div id="mechanism" aria-hidden="true">
 <svg viewBox="0 0 400 400">
 <defs>
  <linearGradient id="alloy" x1="0" y1="0" x2=".95" y2=".25"><stop stop-color="#11121a"/><stop offset=".14" stop-color="#808590"/><stop offset=".32" stop-color="#f7f6ed"/><stop offset=".52" stop-color="#b3b9bd"/><stop offset=".68" stop-color="#48474f"/><stop offset=".92" stop-color="#c4c5c9"/><stop offset="1" stop-color="#373840"/></linearGradient>
@@ -361,16 +364,15 @@ body:not(.interlude):is([data-fx=dust],[data-fx=neon],[data-fx=aurora],[data-fx=
  </g>
 </g>
 </svg></div><div id="scripted"><div id="cue"></div><div id="hintLine"></div></div></div><div id="burst"><div id="phrase"></div></div><div id="tunnelSky"><canvas id="trail"></canvas><canvas id="streaks"></canvas></div><div id="depth"></div><div id="interlude"><div id="floatArt"></div><b id="restTitle"></b><small id="restArtist"></small><div class="flowbars"></div></div><div id="fxLabel"></div></div>
-<dialog id="gallery"><div class="row"><h2>Temas</h2><button title="Cerrar" data-i="close"></button></div><div id="displayMode" role="group" aria-label="Mostrar en todos los temas"><button id="withText">Con letra</button><button id="withoutText">Sin letra</button></div><p>Aplica a todos los temas. Pulsa T para cambiar de tema.</p>
+<dialog id="gallery"><div class="row"><h2>Temas</h2><button title="Cerrar" data-i="close"></button></div><h3>¿Qué quieres ver?</h3><div id="displayMode" role="group" aria-label="Mostrar en todos los temas"><button id="withText"><i class="view"><u></u><u></u><u></u></i><span><b>Con letra</b><small>Los versos se mueven sobre el efecto</small></span></button><button id="withoutText"><i class="view cover"><u></u></i><span><b>Sin letra</b><small>Solo la portada, el título y el efecto</small></span></button></div><h3>Elige el efecto</h3><p>Tu elección de letra vale para todos los temas. Pulsa T para cambiar de tema y V para mostrar u ocultar la letra.</p>
 <div id="cards">
-<button><div class="sample classic"><i></i>Medianoche</div><b>Cristal</b><small>Portada y versos en movimiento</small></button>
-<button><div class="sample pop">Latidos ♡</div><b>Cartel</b><small>Color intenso y dibujos al cantar</small></button>
-<button><div class="sample tunnel"><span>en</span><span>el</span><span>aire</span></div><b>Túnel</b><small>Palabras en profundidad y color envolvente</small></button>
+<button><div class="sample light glassy"><canvas width="300" height="170" data-scene="glass"></canvas><span>Medianoche</span></div><b>Cristal</b><small>Portada y versos en movimiento</small></button>
+<button><div class="sample light ink"><canvas width="300" height="170" data-scene="poster"></canvas><span>Latidos ♡</span></div><b>Cartel</b><small>Color intenso y dibujos al cantar</small></button>
+<button><div class="sample light deep"><canvas width="300" height="170" data-scene="tunnel"></canvas><span>el aire</span></div><b>Túnel</b><small>Palabras en profundidad y color envolvente</small></button>
 <button><div class="sample mix">A tu ritmo</div><b>Mezcla</b><small>Todos los estilos, con cambios por frase</small></button>
-<button><div class="sample disc"></div><b>Vinilo</b><small>Disco giratorio con brazo y aguja</small></button>
-<button><div class="sample orbit">COSMO</div><b>Cosmo</b><small>Viaje entre estrellas y frases flotantes</small></button>
-<button><div class="sample movie">Cine</div><b>Cine</b><small>La carátula ocupa toda la pantalla</small></button>
-<button><div class="sample light dust"><canvas width="300" height="170" data-scene="dust"></canvas><span>polvo</span></div><b>Polvo</b><small>Miles de partículas dibujan cada verso</small></button>
+<button><div class="sample light spin"><canvas width="300" height="170" data-scene="vinyl"></canvas><span></span></div><b>Vinilo</b><small>Disco giratorio con brazo y aguja</small></button>
+<button><div class="sample light far"><canvas width="300" height="170" data-scene="cosmos"></canvas><span>COSMO</span></div><b>Cosmo</b><small>Viaje entre estrellas y frases flotantes</small></button>
+<button><div class="sample light film"><canvas width="300" height="170" data-scene="cinema"></canvas><span>Cine</span></div><b>Cine</b><small>La carátula ocupa toda la pantalla</small></button>
 <button><div class="sample light neon"><canvas width="300" height="170" data-scene="neon"></canvas><span>neón</span></div><b>Neón</b><small>Rótulos que se encienden al cantar</small></button>
 <button><div class="sample light aurora"><canvas width="300" height="170" data-scene="aurora"></canvas><span>aurora</span></div><b>Aurora</b><small>Luces del norte y versos en el agua</small></button>
 <button><div class="sample light rain"><canvas width="300" height="170" data-scene="rain"></canvas><span>lluvia</span></div><b>Lluvia</b><small>Gotas en el cristal sobre la carátula</small></button>
@@ -441,7 +443,7 @@ const EN={
 "A tu ritmo":"Your rhythm",
 "Mezcla":"Mix",
 "Todos los estilos, con cambios por frase":"Every style, changing by phrase",
-"Polvo":"Stardust","polvo":"stardust","Miles de partículas dibujan cada verso":"Thousands of particles draw every verse",
+"Tu DJ está al micrófono":"Your DJ is on the mic","Letra en pantalla":"Lyrics on screen","Mostrar los versos (V)":"Show the verses (V)","Solo portada y efectos (V)":"Cover and effects only (V)","¿Qué quieres ver?":"What do you want to see?","Elige el efecto":"Choose the effect","Los versos se mueven sobre el efecto":"Verses move over the effect","Solo la portada, el título y el efecto":"Only the cover, the title and the effect","Sin letra · Portada y efectos":"No lyrics · Cover and effects","Tu elección de letra vale para todos los temas. Pulsa T para cambiar de tema y V para mostrar u ocultar la letra.":"Your lyrics choice applies to every theme. Press T to change theme and V to show or hide the lyrics.","el aire":"the air",
 "Neón":"Neon","neón":"neon","Rótulos que se encienden al cantar":"Signs that light up as you sing",
 "Aurora":"Aurora","Luces del norte y versos en el agua":"Northern lights and verses on the water",
 "Lluvia":"Rain","lluvia":"rain","Gotas en el cristal sobre la carátula":"Drops on glass over the cover",
@@ -610,7 +612,10 @@ function sky(t){
  for(let i=0;i<+$('stars').value;i++){let [x,y,r,k]=dots[i];g.globalAlpha=(.19+.18*Math.sin(k+t))*r;g.beginPath();g.arc(w*x,h*((y+1-(t*.009*r)%1)%1),.72*r,0,7);g.fill()}
  g.globalAlpha=1
 }
-function resize(){c.width=440;c.height=Math.round(c.width*innerHeight/Math.max(innerWidth,1));idx=-9;sky(phase);clearTimeout(resize.debounce);resize.debounce=setTimeout(lenses,150)}
+// Asking the window for its size makes the page lay itself out, so it is asked only when it changes.
+let stageW=innerWidth,stageH=innerHeight
+addEventListener('resize',()=>{stageW=innerWidth;stageH=innerHeight},true)
+function resize(){c.width=440;c.height=Math.round(c.width*stageH/Math.max(stageW,1));idx=-9;sky(phase);clearTimeout(resize.debounce);resize.debounce=setTimeout(lenses,150)}
 onresize=resize;resize();c.dataset.ready=1
 function lenses(){
  if(document.body.classList.contains('eco'))return
@@ -654,7 +659,7 @@ const cover=artwork()
 $('art').append(cover)
 const grain=document.createElement('canvas');grain.width=grain.height=172
 const noise=grain.getContext('2d'),pixels=noise.createImageData(172,172)
-for(let i=0;i<pixels.data.length;i+=4){pixels.data[i]=pixels.data[i+1]=pixels.data[i+2]=Math.random()*255;pixels.data[i+3]=255}
+for(let i=0;i<pixels.data.length;i+=4){pixels.data[i]=pixels.data[i+1]=pixels.data[i+2]=255;pixels.data[i+3]=Math.random()*255}
 noise.putImageData(pixels,0,0);$('grain').style.backgroundImage='url('+grain.toDataURL()+')'
 const demoLines=['Nos queda la noche','Y un cielo de papel','Tu risa entre las luces','Me vuelve a encender','La ciudad se aleja','El tiempo deja de correr','Dos sombras en el agua','Bailando sin saber','Si mañana cambia el viento','Si nos toca amanecer','Guárdame un instante','Donde pueda volver','Mientras giran los planetas','Solo quiero recordar','Que nos queda la noche','Y otra vuelta al sol'].map((s,i)=>[i*4,s])
 let lines=demoLines,demo=true,ctx,master,origin=0,pos=0,running=false,url,timer
@@ -672,7 +677,10 @@ ch.forEach((n,j)=>tone(t+j*.055,n,Math.min(5,64-t-j*.055),.104))
 for(let j=0;j<8;j++){let k=t+j*.5;if(j%2==0)tone(k,45,.32,.14,36);tone(k,ch[[1,3,2,4,3,1,4,2][j]]+(j%3?12:0),Math.min(1.45,64-k),.057)}
 tone(t,ch[0]-12,3.8,.16);tone(t+2,ch[0]-12,2,.12)
 }}
-function time(){if(remote)return Math.min(lengthSec||Infinity,anchor+(running?(performance.now()-at)*rate/1000:0));return demo?(running?ctx.currentTime-origin:pos):a.currentTime}
+// Everything in one frame shares the time of that frame. Reading the clock again would make motion tremble.
+let frameTime=0,slack=0
+const clock=()=>frameTime||performance.now()
+function time(){if(remote)return Math.min(lengthSec||Infinity,anchor+(running?(clock()-at)*rate/1000+slack*clamp01((clock()-at)/520):0));return demo?(running?ctx.currentTime-origin:pos):a.currentTime}
 function duration(){if(remote)return lengthSec;return demo?64:a.duration||0}
 function pause(){if(demo&&running){pos=time();master.disconnect()}a.pause();running=false;icon($('play'),'play')}
 async function play(){if(time()>=duration()&&duration())seek(0);if(demo)music(pos);else try{const output=localMeter();if(!mediaNode){mediaNode=ctx.createMediaElementSource(a);mediaNode.connect(output)}await a.play()}catch{return msg(tr('No se pudo reproducir el audio. Prueba con MP3.'))};running=true;icon($('play'),'pause')}
@@ -730,6 +738,8 @@ $('file').onchange=e=>{loadFiles(e.target.files);e.target.value=''};ondragover=e
 onkeydown=e=>{if(document.querySelector('dialog[open]')||(e.target.tagName=='INPUT'&&e.code!='Space'))return;if(e.target.tagName==='SELECT')return;if(e.code=='Space'&&e.target.closest('button,input'))return;if(e.code=='Space'){e.preventDefault();$('play').click()}if(e.key=='ArrowRight')jump(1);if(e.key=='ArrowLeft')jump(-1)}
 function fmt(x){return Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0')}
 let motionTime=0,motionStamp=0,speedScale=1
+// Loudness, beat and travel for the scenes. `surge` opens each new song.
+let energy=0,beat=0,struck=0,struckAt=0,travel=0,surge=0
 const logoBars=[...document.querySelectorAll('.brand g rect')]
 const barHeight=logoBars.map(el=>+el.getAttribute('height'))
 let livePeak=0,peakTime=-Infinity,fast=0,average=.08,crest=.16,logoEnergy=0
@@ -747,6 +757,7 @@ function localMeter(){
  return analyzer
 }
 function animateLogo(ms,dt){
+ surge=Math.max(0,surge-dt/1.2)
  if(reduce||isMini)return
  let peak=0
  if(running){
@@ -763,6 +774,9 @@ function animateLogo(ms,dt){
  const hit=Math.max(0,(fast-average)/crest)
  const target=running?Math.min(1,fast/crest*.48+hit*2.7):0
  logoEnergy=ease(logoEnergy,target,target>logoEnergy?48:13)
+ energy=ease(energy,logoEnergy,logoEnergy>energy?24:6.5)
+ if(running&&hit>.17&&ms-struckAt>210){struckAt=ms;struck=Math.max(struck,Math.min(1,.35+hit*1.5))}
+ struck*=Math.exp(-dt*5.2);beat=ease(beat,struck,struck>beat?34:60)
  if(document.body.classList.contains('idle'))return
  // The crest leads, then each mirrored pair follows. Constrain every slope.
  for(let k=0;k<4;k++)ripple[k]=k?ease(ripple[k],ripple[k-1],29):logoEnergy
@@ -783,9 +797,10 @@ function drift(ms){
  if(reduce||!running)return
  speedScale+=(Math.max(.18,+$('speed').value/70)-speedScale)*(1-Math.exp(-dt*3))
  motionTime+=dt*speedScale
+ travel+=dt*speedScale*(.6+1.05*energy+.55*beat)
  const t=motionTime,kind=document.body.dataset.fx
  if(!kind){
- const dy=isMini?1.4:Math.min(innerHeight*.008,9)
+ const dy=isMini?1.4:Math.min(stageH*.008,9)
  $('verses').style.translate=(Math.sin(t*.63)*dy*.61)+'px '+(Math.cos(t*1.12)*dy)+'px'
  ln.style.scale=1+.009*Math.sin(t*1.52)
  $('art').style.translate='0 '+(Math.sin(t*.83+.4)*dy*.72)+'px'
@@ -802,6 +817,15 @@ function drift(ms){
  $('hintLine').style.translate='0 '+(.34*Math.sin(t*.96))+'vh'
  }
 }
+// Finds the largest size that fits in two or three layouts instead of a dozen.
+function fit(el,size,least,room){
+ const limit=room()
+ for(let n=0;n<9&&size>least;n++){
+  const tall=el.offsetHeight/limit,wide=el.scrollWidth/(el.clientWidth+3)
+  if(tall<=1&&wide<=1)return
+  size*=Math.min(.97,Math.max(.45,Math.min(tall>1?Math.sqrt(1/tall)*1.01:1,wide>1?1/wide:1)));el.style.fontSize=size+'px'
+ }
+}
 let mixRows,plan=[]
 function mixIndex(i){
  if(mixRows!==lines){
@@ -816,13 +840,18 @@ function mixIndex(i){
 function verseDuration(i,limit){
  return Math.min(limit,Math.max(96,((lines[i+1]?.[0]??(lines[i]?.[0]||0)+1)-(lines[i]?.[0]||0))*450))
 }
+let barTime=-9,barEnd=-1
 function tick(ms){
  drift(ms)
 let dt=ms-last
-if(!reduce&&running&&!document.hidden&&!document.body.dataset.fx&&!colorJob&&dt>29){last=ms;phase=motionTime*.7;sky(phase)}
+if(!reduce&&running&&!lit&&!document.hidden&&!document.body.dataset.fx&&!colorJob&&dt>29){last=ms;phase=motionTime*.7;sky(phase)}
 if(document.body.classList.contains('playing')!==running)document.body.classList.toggle('playing',running);if(demo&&time()>=64){pause();pos=0}
 if(!running&&idx!==-9&&tick.prev===time()&&tick.d===duration())return;tick.prev=time();tick.d=duration();let t=time(),d=duration(),s=t-lag(),i=lines.findLastIndex(l=>l[0]<=s)
-$('now').textContent=fmt(t);$('end').textContent=fmt(d);$('seek').max=d;if(!drag)$('seek').value=t;$('seek').style.setProperty('--t',(100*(drag?+$('seek').value:t)/(d||1))+'%')
+if(Math.abs(t-barTime)>=.2||barEnd!==d||drag||!running){
+ barTime=t;const now=fmt(t);if($('now').textContent!==now)$('now').textContent=now
+ if(barEnd!==d){barEnd=d;$('end').textContent=fmt(d);$('seek').max=d}
+ if(!drag)$('seek').value=t;$('seek').style.setProperty('--t',(100*(drag?+$('seek').value:t)/(d||1)).toFixed(2)+'%')
+}
 renderScene(s,i,d)
 const sub=document.body.dataset.fx&&translation[i]||'';if($('translation').textContent!==sub)$('translation').textContent=sub
 if(document.body.dataset.fx){idx=i;return}
@@ -834,10 +863,10 @@ const previous=readLines(delta)
 idx=i;let str=lines[i]?.[1]||((!remote||connected)?$('song').textContent:tr(caption));$('lineTr').textContent=i<0?'':translation[i]||''
 $('before').textContent=lines[i-1]?.[1]||(demo&&lines===demoLines?lines.at(-1)[1]:'');$('after').textContent=lines[i+1]?.[1]||(demo&&lines===demoLines?lines[0][1]:'')
 ln.replaceChildren();let tokens=lines[i]?.[2];if(!tokens?.length)tokens=str.split(/\s+/).map(x=>[x]);tokens.forEach(([word,start,end,glue],j)=>{let sp=document.createElement('span');sp.textContent=word;if(j&&!glue)ln.append(' ');ln.append(sp)})
-ln.style.fontSize='';let f=parseFloat(getComputedStyle(ln).fontSize);while((ln.offsetHeight>$('verses').clientHeight*((isMini?.88:.63)-($('lineTr').textContent?.24:0))||ln.scrollWidth>ln.clientWidth+3)&&f>14){f*=.94;ln.style.fontSize=f+'px'}
+ln.style.fontSize='';let f=parseFloat(getComputedStyle(ln).fontSize);fit(ln,f,14,()=>$('verses').clientHeight*((isMini?.88:.63)-($('lineTr').textContent?.24:0)))
 positionLines(i,delta,previous)}
 let p=i<0?1:(s-lines[i][0])/Math.max(.1,(lines[i+1]?.[0]??d)-lines[i][0])
-Array.from(ln.children).forEach((el,j)=>{let timing=lines[i]?.[2]?.[j];let q=timing?(s-timing[1])/Math.max(.01,timing[2]-timing[1]):p*ln.children.length-j;el.style.setProperty('--p',Math.max(-35,Math.min(100,q*130))+'%');el.classList.toggle('lit',q>=0&&q<1);el.style.transform=reduce?'none':'translateY('+((q>=0&&q<1?-.045:0)+.016*Math.sin(motionTime*1.93+j*.9))+'em)'})
+Array.from(ln.children).forEach((el,j)=>{let timing=lines[i]?.[2]?.[j];let q=timing?(s-timing[1])/Math.max(.01,timing[2]-timing[1]):p*ln.children.length-j;const part=Math.max(-35,Math.min(100,q*130)).toFixed(1)+'%';if(el._part!==part)el.style.setProperty('--p',el._part=part);if(el._lit!==(q>=0&&q<1))el.classList.toggle('lit',el._lit=q>=0&&q<1);el.style.transform=reduce?'none':'translateY('+((q>=0&&q<1?-.045:0)+.016*Math.sin(motionTime*1.93+j*.9))+'em)'})
 }
 $('defaults').onclick=()=>{for(const id of ['size','glow','speed','stars','delay']){const r=$(id);r.value=r.defaultValue;r.oninput()}}
 $('sample').onclick=()=>{$('demo').click();play()}
@@ -864,13 +893,13 @@ $('extra').checked=init[9]===1
 $('extra').onchange=()=>{storage.setItem('extra',+$('extra').checked);post($('extra').checked?'extra':'basic')}
 $('source').addEventListener('change',()=>{if($('source').value!=='local')storage.setItem('autoSource',+($('source').value==='auto'))})
 let colorJob=0,serial=0,missingTimer,waitUntil=0,lastTitle='',mixStart=0,lastMix=-1,prevMode=0
-const mixOrder=[8,6,9,4,11,1,10,7,12,2,13,0],modeNames=['','pop','tunnel','','disc','','orbit','movie','dust','neon','aurora','rain','liquid','prism']
+const mixOrder=[9,6,10,4,11,1,12,7,13,2,0],modeNames=['','pop','tunnel','','disc','','orbit','movie','','neon','aurora','rain','liquid','prism',...Array(6).fill(''),'dj']
 const rgb=v=>v.slice(1).match(/../g).map(x=>parseInt(x,16))
 const rgbhex=arr=>'#'+arr.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('')
 const blend=(a,b,t)=>a.map((v,j)=>v+(b[j]-v)*t)
 function extractPalette(img){
  const cv=document.createElement('canvas');cv.width=cv.height=48
- const cx=cv.getContext('2d');cx.drawImage(img,0,0,48,48)
+ const cx=cv.getContext('2d',{willReadFrequently:true});cx.drawImage(img,0,0,48,48)
  let data=cx.getImageData(0,0,48,48).data,bins=new Map()
  for(let j=0;j<data.length;j+=4){
  if(data[j+3]<100)continue
@@ -897,17 +926,16 @@ function extractPalette(img){
 }
 function paintColors(next){
  cancelAnimationFrame(colorJob)
- const origin=pal.map(rgb),end=next.map(rgb),start=performance.now()
+ const origin=pal.map(rgb),end=next.map(rgb),start=performance.now();let colorTurn=-1
  function step(now){
  const x=reduce?1:Math.max(0,Math.min(1,(now-start)/1380))
  const t=x*x*(3-2*x)
  // Interpolate light energy to keep complementary palettes luminous midway.
  pal=origin.map((v,j)=>rgbhex(v.map((channel,k)=>Math.sqrt(channel**2*(1-t)+end[j][k]**2*t))))
- pal.forEach((v,j)=>document.body.style.setProperty('--'+'abc'[j],v))
- if(!document.body.dataset.fx||document.body.dataset.fx==='disc'||x===1)sky(phase)
- scenePalette()
- if(document.body.dataset.fx==='tunnel'&&!running)tunnel(time()-lag(),flightPhase)
- if(prevMode>=8&&!running&&document.body.dataset.fx)lightScene(prevMode,time()-lag(),flightPhase)
+ const turn=Math.floor(x*8)
+ if(turn!==colorTurn){colorTurn=turn;pal.forEach((v,j)=>document.body.style.setProperty('--'+'abc'[j],v));scenePalette()}
+ if(!lit&&(!document.body.dataset.fx||document.body.dataset.fx==='disc'||x===1))sky(phase)
+ if(!running){if(lit)lightScene(prevMode,time()-lag(),flightPhase||!connected&&remote);else if(document.body.dataset.fx==='tunnel')tunnel(time()-lag(),flightPhase)}
  colorJob=x<1?requestAnimationFrame(step):0
  } 
  step(start)
@@ -920,7 +948,7 @@ let candidate=null,initialWidth=0
 function upgradeIfReady(){
  let thumb=initialWidth?$('art').lastElementChild:null
  if(!candidate||!thumb||candidate.naturalWidth<=thumb.naturalWidth)return
- const sample=el=>{let v=document.createElement('canvas');v.width=v.height=24;let ctx=v.getContext('2d');ctx.imageSmoothingQuality='high';ctx.drawImage(el,0,0,24,24);return ctx.getImageData(0,0,24,24).data}
+ const sample=el=>{let v=document.createElement('canvas');v.width=v.height=24;let ctx=v.getContext('2d',{willReadFrequently:true});ctx.imageSmoothingQuality='high';ctx.drawImage(el,0,0,24,24);return ctx.getImageData(0,0,24,24).data}
  let sm=sample(thumb),lg=sample(candidate),err=0
  for(let j=0;j<sm.length;j+=4)for(let k=0;k<3;k++)err+=Math.abs(sm[j+k]-lg[j+k])
  if(err/(24*24*3)<16)showArt(candidate,true)
@@ -965,31 +993,45 @@ function showArt(img,hd=false){
  setSleeve(img,hd)
  if(!hd)paintColors(extractPalette(img))
 }
-function sweep(){
- if(reduce||isMini||!document.body.dataset.fx)return
- document.getElementById('fading')?.remove()
- let root=document.createElement('div');root.id='fading';root.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden'
- let shadow=root.attachShadow({mode:'open'}),old=scene.cloneNode(true),wrap=document.createElement('div')
- wrap.dataset.fx=document.body.dataset.fx;if(flightPhase){wrap.classList.add('interlude');old.querySelector('#interlude').style.display='flex'}wrap.append(old);old.style.display='block'
- let style=document.createElement('style');style.textContent=document.querySelector('style').textContent+' #scene{display:block} #fxLabel{display:none}'
- shadow.append(style,wrap)
- let originals=scene.querySelectorAll('canvas')
- old.querySelectorAll('canvas').forEach((canvas,i)=>{if(originals[i].offsetWidth)canvas.getContext('2d').drawImage(originals[i],0,0)})
- document.body.append(root)
- const anim=root.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(1.09)',filter:'blur(12px)'}],{duration:540,easing:'cubic-bezier(.35,0,.18,1)',fill:'forwards'})
- anim.onfinish=()=>root.remove()
+// The words on screen leave as a copy, so the new ones can come in at once.
+const kept='position,top,left,right,bottom,width,height,maxWidth,margin,padding,display,flexDirection,alignItems,justifyContent,gap,flex,font,letterSpacing,lineHeight,textAlign,whiteSpace,textWrap,color,textShadow,webkitTextStroke,backgroundImage,webkitBackgroundClip,borderRadius,boxShadow,opacity,transform,translate,scale,rotate,filter,fill,stroke,verticalAlign,objectFit,overflow,overflowWrap,zIndex,visibility'.split(',')
+const keptInside='position,top,left,width,height,margin,padding,display,flex,fontSize,fontWeight,letterSpacing,color,textShadow,webkitTextStroke,backgroundImage,webkitBackgroundClip,borderRadius,boxShadow,opacity,transform,filter,objectFit,overflow,zIndex'.split(',')
+let leftAt=-Infinity
+function farewell(nodes){
+ if(reduce||isMini||document.hidden||performance.now()-leftAt<240)return
+ leftAt=performance.now()
+ document.querySelectorAll('.leaving').forEach(el=>el.remove())
+ for(const node of nodes){
+  const box=node.getBoundingClientRect();if(!box.width||!box.height)continue
+  const copy=node.cloneNode(true),every=':not(svg *,.flowbars,.flowbars *)',from=[node,...node.querySelectorAll(every)],to=[copy,...copy.querySelectorAll(every)]
+  copy.querySelectorAll('.flowbars').forEach(el=>el.remove())
+  from.forEach((el,k)=>{const look=getComputedStyle(el),out=to[k];if(look.display==='none'){out.remove();return}for(const p of k?keptInside:kept)out.style[p]=look[p];out.removeAttribute('id');if(el.tagName==='CANVAS')out.getContext('2d').drawImage(el,0,0)})
+  Object.assign(copy.style,{position:'fixed',margin:0,top:box.top+'px',left:box.left+'px',right:'auto',bottom:'auto',width:box.width+'px',height:box.height+'px',translate:'none',scale:'none',transform:'none',pointerEvents:'none',zIndex:3,willChange:'transform,opacity'})
+  copy.classList.add('leaving');document.body.append(copy)
+  copy.animate([{opacity:getComputedStyle(node).opacity},{opacity:0,transform:'translateY(-1.6vh) scale(1.045)'}],{duration:380,easing:'cubic-bezier(.4,0,.7,.4)',fill:'forwards'}).onfinish=()=>copy.remove()
+ }
 }
-function newSong(title,artist,playing){candidate=null;initialWidth=0;
+const wordsNode=()=>flightPhase?prevMode?$('interlude'):$('prismRest'):prevMode===6?$('flight'):prevMode===1?$('burst'):prevMode===2?$('depth'):prevMode?$('scripted'):$('verses')
+function arrive(node){if(!reduce&&!isMini)node.animate([{opacity:0,transform:'translateY(1.8vh) scale(.985)'},{opacity:1,transform:'none'}],{duration:560,delay:90,easing:'cubic-bezier(.16,.8,.3,1)',fill:'backwards'})}
+// Between songs Spotify's DJ speaks: its own scene, in the colors that were already there.
+let djOn=false
+const djName=()=>[lastArtist,$('song').textContent].find(x=>/^(dj\b.{0,12}|livi)$/i.test(x))||'DJ'
+let lastArtist=''
+// The DJ is always blue. When Windows hands over its cover, the scene takes the exact blues from it.
+const djBlue=['#a6dcff','#1f6dff','#12a8f0']
+const isBlue=c=>{const [r,g,b]=rgb(c);return b>90&&b>r*1.35&&b>=g*.95}
+function djCover(data){const v=serial,img=new Image();img.onload=()=>{if(v!==serial||!djOn)return;const own=extractPalette(img);if(isBlue(own[1]))paintColors([own[0],own[1],isBlue(own[2])?own[2]:djBlue[2]])};img.src='data:image/jpeg;base64,'+data}
+function newSong(title,artist,playing){lastArtist=artist;candidate=null;initialWidth=0;
  serial++;let v=serial
  clearTimeout(missingTimer)
  let id=title+' / '+artist,changed=id!==lastTitle
  if(changed&&lastTitle){mixStart=(mixStart+2)%mixOrder.length;if(mixOrder[mixStart]===lastMix)mixStart=(mixStart+1)%mixOrder.length}
  lastTitle=id
- missingTimer=setTimeout(()=>{if(v===serial&&!initialWidth)showArt(cover)},1250)
+ missingTimer=setTimeout(()=>{if(v===serial&&!initialWidth&&!djOn)showArt(cover)},1250)
  if(changed){sceneKey='';restKey='';idx=-9}
 }
 function finishSong(){
- serial++;lastTitle='';clearTimeout(missingTimer)
+ djOn=false; serial++;lastTitle='';clearTimeout(missingTimer)
 }
 // Boost chroma along the sleeve's hue, limiting brightness behind the lettering.
 function printColor(hex,light){
@@ -1018,29 +1060,13 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dia
 $('prev').onclick=()=>remote?post('prev'):jump(-1);$('next').onclick=()=>remote?post('next'):jump(1)
 $('seek').onpointerdown=()=>drag=true;window.addEventListener('pointerup',()=>drag=false)
 $('seek').oninput=()=>{$('seek').style.setProperty('--t',100*$('seek').value/(duration()||1)+'%');if(!remote)seek(+$('seek').value)};$('seek').onchange=()=>{if(remote)seek(+$('seek').value)}
-// Buffer artwork and lyric messages only while Chromium captures the outgoing frame.
-let pendingFrame=null,trackTransition=null
-function dissolve(update){
- if(reduce||isMini||document.hidden||!document.startViewTransition){update();return}
- trackTransition?.skipTransition()
- $('fading')?.remove()
- const transition=document.startViewTransition(()=>{
-  update()
-  tick(performance.now())
- })
- trackTransition=transition
- transition.ready.catch(()=>{})
- transition.finished.finally(()=>{if(trackTransition===transition)trackTransition=null})
-}
+// A song change: the words cross, the card dissolves cover and colors, and the scene opens with a wave of light.
 chrome.webview.addEventListener('message',({data:d})=>{
- if(pendingFrame){pendingFrame.push(d);return}
  if(remote&&connected&&d.changed&&d.track&&lastTitle!==d.title+' / '+d.artist){
-  pendingFrame=[d]
-  dissolve(()=>{
-   const messages=pendingFrame
-   pendingFrame=null
-   for(const event of messages)receive(event)
-  })
+  const card=document.querySelector('.meta')
+  farewell(document.body.dataset.fx?[wordsNode()]:[wordsNode(),card])
+  receive(d);surge=1
+  if(!document.body.dataset.fx)arrive(card)
  }else receive(d)
 })
 function receive(d){
@@ -1058,15 +1084,17 @@ function receive(d){
  if(!remote)return
  if(d.waiting){if(!connected)return waiting();if(!waitUntil)waitUntil=performance.now()+1400;if(performance.now()>waitUntil){finishSong();waiting()}return}
  if(d.track){if(!connected)wake();document.body.classList.remove('awaiting');waitUntil=0;
- if(d.changed||!connected){newSong(d.title,d.artist,d.playing);lines=[];idx=-9;caption=d.title;sourceName=d.source;$('song').textContent=d.title;$('artist').textContent=d.artist||sourceName;$('launch').hidden=true;setTranslation([]);setSongLag(0);setCredit('searching')}
+ if(d.changed||!connected){djOn=!!d.dj;newSong(d.title,d.artist,d.playing);lines=[];idx=-9;caption=d.title;sourceName=d.source;$('song').textContent=d.title;$('artist').textContent=d.artist||sourceName;$('launch').hidden=true;setTranslation([]);setSongLag(0);setCredit(djOn?null:'searching');if(djOn)paintColors(djBlue)}
  const predicted=time(),err=d.position-predicted
  const steady=connected&&!d.changed&&running&&d.playing&&Math.abs(err)<.35
- anchor=steady?predicted+Math.max(-.012,err*.14):d.position;at=performance.now()
+ // Small corrections are spread over the next half second instead of jumping.
+ anchor=steady?predicted:d.position;slack=steady?Math.max(-.012,err*.14):0;at=performance.now()
  if(!connected||running!==d.playing)icon($('play'),d.playing?'pause':'play')
  connected=true;running=d.playing;rate=d.rate;lengthSec=d.duration
  }
- if(d.cover){let v=serial,img=new Image();img.onload=()=>{if(v!==serial||!remote)return;clearTimeout(missingTimer);initialWidth=img.naturalWidth;showArt(img);upgradeIfReady()};img.onerror=()=>{if(v===serial)post('missingArt')};img.src='data:image/jpeg;base64,'+d.cover}
- if(d.upgrade){let ticket=serial,hd=new Image();hd.onload=()=>{if(ticket===serial&&remote){candidate=hd;upgradeIfReady()}};hd.src='data:image/jpeg;base64,'+d.upgrade}
+ if(d.cover&&djOn)djCover(d.cover)
+ if(d.cover&&!djOn){let v=serial,img=new Image();img.onload=async()=>{try{await img.decode()}catch{}if(v!==serial||!remote)return;clearTimeout(missingTimer);initialWidth=img.naturalWidth;showArt(img);upgradeIfReady()};img.onerror=()=>{if(v===serial)post('missingArt')};img.src='data:image/jpeg;base64,'+d.cover}
+ if(d.upgrade){let ticket=serial,hd=new Image();hd.onload=async()=>{try{await hd.decode()}catch{}if(ticket===serial&&remote){candidate=hd;upgradeIfReady()}};hd.src='data:image/jpeg;base64,'+d.upgrade}
  if(d.status){if(d.rows){lines=d.rows;setTranslation([]);idx=-9}setCredit(d.status,d.words,d.picked)}
 }
 const errors={action:'El reproductor no admite esa acción',control:'Este reproductor no admite ese control',session:'No se pudo leer la sesión de Windows',spotify:'Abre Spotify o elige Windows · Auto para usar el navegador.',lrc:'El LRC necesita tiempos como [00:12.50]',hotkeys:'Otra aplicación ya usa este atajo:',update:'No se pudo consultar GitHub. Inténtalo más tarde.',translation:'No se pudo traducir la letra. Inténtalo más tarde.',translationLimit:'Se alcanzó el límite diario de traducciones gratuitas.'}
@@ -1074,7 +1102,7 @@ const statuses={searching:'Buscando letra…',lrclib:'LRCLIB',kugou:'KuGou',file
 let creditState=null
 function setCredit(status,words,picked){
  creditState=status?[status,words,picked]:null
- $('credit').textContent=!status?(remote?tr('Letras sincronizadas')+' · LRCLIB':''):[remote?sourceName:'',tr(statuses[status]||status),words?tr('por palabra'):'',picked?tr('elegida por ti'):'',['missing','offline','hidden','noArtist'].includes(status)?tr('Elegir letra'):''].filter(Boolean).join('  ·  ')
+ $('credit').textContent=!status?(djOn?'Spotify':remote?tr('Letras sincronizadas')+' · LRCLIB':''):[remote?sourceName:'',tr(statuses[status]||status),words?tr('por palabra'):'',picked?tr('elegida por ti'):'',['missing','offline','hidden','noArtist'].includes(status)?tr('Elegir letra'):''].filter(Boolean).join('  ·  ')
 }
 let translation=[]
 function setTranslation(list){if(!list.length&&!translation.length)return;translation=list;idx=-9}
@@ -1148,7 +1176,7 @@ function positionLines(i,advance,previous){
  btn.textContent=lines[j]?.[1]||''
  btn.onclick=()=>{if(lines[j])seek(lines[j][0]+lag()+.005)}
  }
- const gap=Math.min(innerHeight*.039,innerWidth*.03)
+ const gap=Math.min(stageH*.039,stageW*.03)
  $('above').style.bottom=($('verses').clientHeight-ln.offsetTop+gap)+'px'
  const foot=$('lineTr').textContent?$('lineTr'):ln
  $('below').style.top=(foot.offsetTop+foot.offsetHeight+gap)+'px'
@@ -1199,17 +1227,18 @@ $('source').addEventListener('change',updateMode)
 new MutationObserver(updateMode).observe(document.body,{attributes:true,attributeFilter:['class']})
 
 // Animations use the track clock so pausing, seeking and changing songs work identically.
-// Themes drawn on the graphics card. The lyrics are also an image that lights, reflects or bends each scene.
-const lightModes={8:'dust',9:'neon',10:'aurora',11:'rain',12:'liquid',13:'prism'}
+// Scenes drawn on the graphics card. In five of them the lyrics are also an image that lights, reflects or bends the scene.
+const sceneNames={0:'glass',1:'poster',2:'tunnel',4:'vinyl',6:'cosmos',7:'cinema',9:'neon',10:'aurora',11:'rain',12:'liquid',13:'prism',20:'dj'}
 const quadSource=`#version 300 es
-in vec2 q;out vec2 v;void main(){v=q*.5+.5;gl_Position=vec4(q,0.,1.);}`
+uniform vec4 Q;out vec2 v;void main(){vec2 p=vec2(gl_VertexID&1,gl_VertexID>>1);v=mix(Q.xy,Q.zw,p);gl_Position=vec4(v*2.-1.,0.,1.);}`
 const shaderHead=`#version 300 es
-precision highp float;precision highp int;
+precision highp float;precision highp int;precision highp sampler2D;
 in vec2 v;out vec4 o;
-uniform vec2 R,L;uniform float T,E,G,D,K,W;uniform vec3 A,B,C;
-uniform sampler2D art,soft,words,halo,swell;
-float hash(vec2 p){uint n=uint(int(p.x))*1664525u^uint(int(p.y))*2246822519u;n^=n>>15;n*=2654435761u;n^=n>>13;n*=3266489917u;n^=n>>16;return float(n&0xffffffu)/16777215.;}
-float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
+uniform vec2 R,L;uniform float T,M,E,H,S,G,D,K,W;uniform vec3 A,B,C;
+uniform sampler2D art,soft,words,halo,swell,grit;
+// Every texel of the grain table keeps its own value and those of its three neighbours: one read per octave.
+float hash(vec2 p){return texelFetch(grit,ivec2(floor(p))&255,0).r;}
+float noise(vec2 p){vec2 i=floor(p),f=p-i;f=f*f*(3.-2.*f);vec4 n=texelFetch(grit,ivec2(i)&255,0);return mix(mix(n.r,n.g,f.x),mix(n.b,n.a,f.x),f.y);}
 float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*noise(p);p=mat2(1.6,1.2,-1.2,1.6)*p+7.3;a*=.5;}return s;}
 mat2 turn(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
 vec2 coverUv(vec2 u){float a=R.x/R.y;return a>1.?vec2(u.x,(u.y-.5)/a+.5):vec2((u.x-.5)*a+.5,u.y);}
@@ -1221,15 +1250,330 @@ vec3 calm(vec3 c,float top){
  l=dot(c,w);float limit=mix(top,.30,edge);
  return c*mix(1.,limit/max(limit,l),.80);
 }
-void done(vec3 c){c=c/(1.+max(c-.72,0.)*.55);o=vec4(c+(hash(floor(v*R)+floor(T*20.))-.5)*.012,1.);}
+void done(vec3 c){
+ // A new song opens with a soft ring of its own colors.
+ if(S>.001){vec2 q=(v-.5)*vec2(R.x/R.y,1.);float r=length(q),x=1.-S;c+=mix(A,B,.5+.5*sin(r*5.))*exp(-pow((r-x*1.35)*6.,2.))*S*.42*G;}
+ c=c/(1.+max(c-.72,0.)*.55);o=vec4(c+(hash(v*R+floor(T*20.)*37.)-.5)*.012,1.);
+}
 `
 const shaders={
-dust:`void main(){
- vec2 p=(v-.5)*vec2(R.x/R.y,1.);
- float f=fbm(p*1.7+vec2(T*.03,-T*.02)),g=fbm(p*2.3+f*1.6-T*.025);
- vec3 c=mix(C,B,smoothstep(.25,.7,g))*pow(f,2.1)*.72*G;
- c+=A*.10*G*exp(-6.*dot(p,p))*(.5+E);
- done(c*(1.-.45*dot(p,p))+.006);
+glass:`// Album colours, a touch richer. Grey sleeves borrow a hint of moonlight.
+vec3 rich(vec3 c,vec3 alt){vec3 w=vec3(.3,.55,.15);float l=dot(c,w),m=max(c.r,max(c.g,c.b)),s=(m-min(c.r,min(c.g,c.b)))/max(m,.01);return mix(max(vec3(0.),mix(vec3(l),c,1.22)),alt*l/dot(alt,w),.62*(1.-smoothstep(.06,.34,s)));}
+// Holds bright areas below a ceiling, lower still where the page has its controls.
+vec3 tame(vec3 c,float top){float l=dot(c,vec3(.3,.55,.15)),e=max(smoothstep(.80,.97,v.y),smoothstep(.30,.12,v.y));top=mix(top,min(top,.34),e);return c*mix(1.,top/max(top,l),.85);}
+// Silk: every warp step also carries its own derivative, so the folds are lit exactly at any resolution.
+vec4 sheet(vec2 q,float n,float amp,out vec2 slope){
+ vec2 gx=vec2(1.,0.),gy=vec2(0.,1.);float k=1.05,a=.66*amp;
+ for(int i=0;i<4;i++){
+  float j=float(i);vec2 w=q.yx*k+mod(vec2(T*(.15+.05*j)+M*.10+n*2.1+j*1.7,n*3.3-T*(.12+.04*j)+j*2.9),6.2831853);
+  vec2 d=cos(w)*k*a;q+=a*sin(w);vec2 x=gx+d.x*gy;gy+=d.y*gx;gx=x;k*=1.45;a*=.58;
+ }
+ // Pleats: one broad wave and a narrower one riding on it.
+ float u=q.x*4.3+n,t=q.x*10.7+q.y*1.9-n*2.;
+ slope=cos(u)*gx*.80+cos(t)*(gx*10.7+gy*1.9)*.034;
+ return vec4(sin(u)*.5+sin(t)*.13,q,length(gx));
+}
+vec3 cloth(vec4 h,vec2 s,vec3 lo,vec3 mid,vec3 hi){
+ vec3 N=normalize(vec3(-s*.95,1.));
+ float d=max(0.,dot(N,normalize(vec3(-.62,.66,.52)))),b=max(0.,dot(N,normalize(vec3(.85,-.40,.42)))),cave=smoothstep(-.62,.45,h.x);
+ // The ramp runs from deep dye to lit silk without ever turning grey.
+ vec3 c=lo*mix(.05,.38,cave);c=mix(c,mid*1.0,smoothstep(.30,.92,d)*cave);c=mix(c,hi,smoothstep(.76,1.,d)*.72);
+ c+=lo*b*b*b*.55+mix(lo,mid,.6)*pow(1.-N.z,2.)*.22;
+ c+=mix(hi,vec3(1.),.55)*(pow(d,90.)*(.50+.20*H)+pow(b,60.)*.16)*G;
+ // Woven thread, fading out before it could shimmer.
+ float f=h.w*1500./R.y;c*=1.+.07*sin(h.y*1500.)*smoothstep(1.5,.5,f);
+ return c;
+}
+void main(){
+ vec3 A_=rich(A,vec3(1.,.90,.80)),B_=rich(B,vec3(.46,.62,1.)),C_=rich(C,vec3(.50,.36,.95));
+ float asp=R.x/R.y;vec2 s,p=(v-.5)*vec2(asp,1.);p*=mix(1.3,1.,smoothstep(.5,1.4,asp));
+ vec4 h=sheet(turn(.62)*p*1.30+vec2(.2,.3),0.,1.+.10*E,s);
+ vec3 c=cloth(h,s,C_,mix(C_,B_,.72),mix(A_,B_,.45))*.80;
+ // A_ second, translucent veil slides over the first one and casts its shadow on it.
+ h=sheet(turn(-.52)*p*1.15+vec2(.5,-.35),2.6,.90+.12*E,s);
+ float y=h.z+.10,wide=.60+.08*sin(T*.21),t=abs(y)-wide,px=1.6*(h.w+.6)/R.y;
+ c*=1.-.62*smoothstep(.42,0.,t)*smoothstep(-.03,.02,t);
+ float in_=smoothstep(px,-px,t);vec3 g=cloth(h,s,mix(C_,B_,.35),B_,A_);
+ // The beat travels along the veil as a soft band of light.
+ float run=pow(.5+.5*cos(h.y*1.25-mod(M*.9,6.2831853)),9.);g*=1.+run*(.22+.42*H);g+=mix(B_,A_,.5)*run*(.03+.09*H)*G;
+ c=mix(c,c*.38+g*.86,in_*mix(.95,.78,smoothstep(0.,-wide,t)));
+ c+=mix(A_,B_,.25)*(exp(-abs(t)*46.)*.20+smoothstep(px+.010,0.,abs(t+.008))*.55)*(.55+.45*smoothstep(-.4,.6,h.x))*G*(.75+.45*E);
+ float quiet=exp(-3.6*dot((p-vec2(.16*asp,0.))*vec2(.60,1.25),(p-vec2(.16*asp,0.))*vec2(.60,1.25)));
+ done(tame(c*(1.-.50*quiet)*(1.-.20*dot(p*.8,p*.8))*1.12,mix(.52,.30,(asp<1.?1.:smoothstep(.40,.56,v.x))*smoothstep(.10,.30,v.y)*smoothstep(.94,.74,v.y))));
+}`,
+poster:`// Holds bright areas below a ceiling, lower still where the page has its controls.
+vec3 tame(vec3 c,float top){float l=dot(c,vec3(.3,.55,.15)),e=max(smoothstep(.80,.97,v.y),smoothstep(.30,.12,v.y));top=mix(top,min(top,.34),e);return c*mix(1.,top/max(top,l),.85);}
+// Printing ink: full chroma, held at one darkness so the lettering always wins.
+vec3 ink(vec3 c,float l){float m=min(c.r,min(c.g,c.b)),r=max(c.r,max(c.g,c.b))-m;vec3 h=mix(vec3(.94,.90,.84),(c-m)/max(r,.001),smoothstep(.03,.22,r));h=mix(h,h*h,.35);return h*min(l/dot(h,vec3(.22,.70,.08)),1.15);}
+void main(){
+ float asp=R.x/R.y,px=1.5/R.y;vec2 p=(v-.5)*vec2(asp,1.);
+ float side=max(asp*.5,.5),tall=step(asp,1.);
+ vec2 sun=mix(vec2(asp*.27,-.20),vec2(.08,-.36),tall),q=p-sun;float r=length(q);
+ vec3 base=ink(B,.115),dark=ink(C,.050),hot=ink(mix(A,B,.30),.46),mid=ink(mix(B,A,.35),.20);
+ // Rays turn slowly around the big disc; their edges stay one pixel wide at any size.
+ float n=18.,a=atan(q.y,q.x)/6.2831853+.5,w=abs(fract(a*n+T*.10+.12*sin(M*.5))-.5)-.25,ray=smoothstep(-1.,1.,w*6.2831853*r/n/px);
+ vec3 c=mix(base,mix(dark,base,.35),ray);
+ c=mix(c,dark,smoothstep(.35,1.25,r)*.55);
+ // Shock rings leave the disc and thin out as they travel.
+ float R0=.34*(1.+.075*H+.02*E);
+ for(int k=0;k<3;k++){float x=fract(M*.16+float(k)/3.),d=abs(r-R0-x*1.25)-.030*(1.-x)*(1.+.7*H);c=mix(c,mid,smoothstep(px,-px,d)*(1.-x)*.75);}
+ // The disc, with a second plate printed slightly out of register.
+ vec2 off=vec2(.012,-.009)*(1.+1.2*H);float d1=r-R0,d2=length(q-off)-R0;
+ vec3 disc=mix(hot,mid,smoothstep(.25,-.30,q.y/R0*.5+.1));
+ c=mix(c,dark,smoothstep(px,-px,d2)*.9);c=mix(c,disc*.78,smoothstep(px,-px,d1));
+ // Halftone: a 45 degree screen whose dots swell with each beat, wave after wave.
+ float cell=30.;vec2 g=turn(.7853982)*p*cell,i=floor(g)+.5,f=g-i,at=(i/cell)*turn(.7853982);
+ float ra=length(at-sun),corner=smoothstep(.45,1.05,length(at*vec2(1./side*.62,1.05))+.16*noise(at*2.6+vec2(T*.11,-T*.07)));
+ float wave=.5+.5*sin(ra*11.-M*2.4),size=corner*(.44+.16*wave+.16*H*wave),dot_=smoothstep(px*cell,-px*cell,length(f)-size);
+ c=mix(c,mix(hot,mid,smoothstep(.2,1.1,ra))*.86,dot_*step(.03,size)*step(R0+.006,ra));
+ // Counter screen inside the disc.
+ float in_=smoothstep(-.10,.42,-(at.y-sun.y))*step(ra,R0-.02);
+ c=mix(c,dark,smoothstep(px*cell,-px*cell,length(f)-in_*(.62+.12*H))*step(.03,in_));
+ // Paper: soft mottling and fibre.
+ float fibre=noise(p*vec2(210.,60.))*.5+noise(p*vec2(70.,240.)+9.)*.5;c*=.90+.12*fbm(p*3.1)+.10*(fibre-.5);
+ float quiet=exp(-2.6*dot(p*vec2(1./side*.55,1.7),p*vec2(1./side*.55,1.7)));
+ c*=1.-.34*quiet;
+ done(tame(c*G*.35+c*.65,.50));
+}`,
+tunnel:`// Album colours, a touch richer. Grey sleeves borrow a hint of moonlight.
+vec3 rich(vec3 c,vec3 alt){vec3 w=vec3(.3,.55,.15);float l=dot(c,w),m=max(c.r,max(c.g,c.b)),s=(m-min(c.r,min(c.g,c.b)))/max(m,.01);return mix(max(vec3(0.),mix(vec3(l),c,1.22)),alt*l/dot(alt,w),.62*(1.-smoothstep(.06,.34,s)));}
+// Holds bright areas below a ceiling, lower still where the page has its controls.
+vec3 tame(vec3 c,float top){float l=dot(c,vec3(.3,.55,.15)),e=max(smoothstep(.80,.97,v.y),smoothstep(.30,.12,v.y));top=mix(top,min(top,.34),e);return c*mix(1.,top/max(top,l),.85);}
+// Noise that closes on itself around the bore.
+float wrap(float a,float n,float z){return mix(noise(vec2((a+1.)*n,z)),noise(vec2(a*n,z)),smoothstep(0.,.25,a));}
+void main(){
+ vec3 A_=rich(A,vec3(1.,.90,.80)),B_=rich(B,vec3(.46,.62,1.)),C_=rich(C,vec3(.50,.36,.95));
+ float asp=R.x/R.y,px=1./R.y;vec2 p=(v-vec2(.5,.52))*vec2(asp,1.);
+ // The bore bends: the far end drifts while the mouth stays put.
+ float r=length(p);p+=vec2(sin(T*.23),.7*cos(T*.19))*.085*exp(-r*3.4);
+ vec2 e=p*mix(vec2(1.12,.9),vec2(.86,1.06),smoothstep(.8,1.5,asp));e*=e;
+ r=sqrt(sqrt(dot(e,e)))+1e-4;float l=length(p)+1e-4;
+ float z=.5/r,a=fract(atan(p.y,p.x)/6.2831853+.5+.045*sin(T*.13)*min(z,6.));
+ float deep=smoothstep(.05,.62,r);
+ vec3 c=vec3(0.),side=mix(C_,B_,.5+.5*sin(a*6.2831853+T*.21)),hue=mix(side,A_,.22*smoothstep(.2,1.,sin(a*12.5663706-T*.17)));
+ hue=max(vec3(0.),mix(vec3(dot(hue,vec3(.3,.55,.15))),hue,1.25));
+ // Luminous smoke dragged along the walls.
+ float fog=wrap(a,17.,z*1.35+mod(M*.85,256.))*wrap(a,41.,z*2.6+mod(M*1.5,256.)+9.),shaft=wrap(a,23.,T*.13)*wrap(a,67.,mod(T*.21,256.)+40.);
+ c+=hue*(fog*fog*1.75+fog*.22+shaft*shaft*.75)*deep*(.72+.50*E)*G+side*.035*deep;
+ // Gates of light, split into panels.
+ float w=z*1.35+mod(M*.70,256.),id=floor(w),f=fract(w)-.5,near=abs(f)*r*r/.675;
+ float seg=a*24.,sf=abs(fract(seg)-.5),lit=hash(vec2(floor(seg),id)),room=hash(vec2(id,91.));
+ float gap=smoothstep(.5,.5-max(.05,40.*px/(6.2831853*r)),sf);
+ float tw=(.0026+.0085*r*r)*(1.+.7*H),line=smoothstep(tw+px*1.2,tw-px*1.2,near),bloom=exp(-near*(14.-3.*H)/(.30+r));
+ vec3 gate=mix(mix(C_,B_,smoothstep(.0,.5,room)),A_,smoothstep(.45,1.,room)*.75);
+ float on=(.25+.75*smoothstep(.30,.85,lit))*(.55+.45*room);
+ c+=gate*bloom*(.30+.38*E+.28*H)*on*deep*G;
+ c+=mix(gate,vec3(1.),.28)*line*gap*on*(.95+.30*H)*smoothstep(.07,.5,r)*G;
+ // Some panels between two gates are switched on.
+ float body=smoothstep(.5,.40,abs(f))*smoothstep(.10,.16,abs(f))*gap;
+ c+=mix(gate,hue,.35)*body*smoothstep(.70,1.,lit)*.30*deep*(.6+.6*E)*G;
+ // Streaks along the wall.
+ for(int k=0;k<3;k++){
+  float n=float(k),N=46.+n*38.,u=a*N,j=mod(floor(u),N);vec4 h=texelFetch(grit,ivec2(int(j)+k*61,k*37+11),0);
+  float x=fract(z*(.20+.16*h.g)+mod(M*(.40+.32*floor(h.b*4.)/4.),1.)+h.a+h.r*3.);
+  float d=abs(fract(u)-.5+(h.g-.5)*.5)*6.2831853*r/N,wide=.0009+.0046*r*r*(.4+h.r);
+  float s=smoothstep(wide+px,wide*.2,d)+.25*exp(-d*60./(.2+r))*r;
+  c+=mix(mix(B_,A_,h.b),vec3(1.),.22)*s*smoothstep(0.,.02,x)*exp(-x*(9.-3.5*E))*step(.34,h.r)*smoothstep(.07,.55,r)*(.50+.60*D)*(.85+.5*E)*G;
+ }
+ // Light at the far end, kept low behind the words.
+ c+=mix(B_,A_,.4)*exp(-l*l*34.)*(.12+.10*E+.05*H)*G;
+ c*=mix(.46,1.,smoothstep(.10,.60,l));
+ done(tame(c+C_*.012,mix(.32,.64,smoothstep(.2,.75,l)*smoothstep(.06,.36,abs(p.y)))));
+}`,
+vinyl:`// Album colours, a touch richer. Grey sleeves borrow a hint of moonlight.
+vec3 rich(vec3 c,vec3 alt){vec3 w=vec3(.3,.55,.15);float l=dot(c,w),m=max(c.r,max(c.g,c.b)),s=(m-min(c.r,min(c.g,c.b)))/max(m,.01);return mix(max(vec3(0.),mix(vec3(l),c,1.22)),alt*l/dot(alt,w),.62*(1.-smoothstep(.06,.34,s)));}
+// Holds bright areas below a ceiling, lower still where the page has its controls.
+vec3 tame(vec3 c,float top){float l=dot(c,vec3(.3,.55,.15)),e=max(smoothstep(.80,.97,v.y),smoothstep(.30,.12,v.y));top=mix(top,min(top,.34),e);return c*mix(1.,top/max(top,l),.85);}
+void main(){
+ vec3 A_=rich(A,vec3(1.,.90,.80)),B_=rich(B,vec3(.46,.62,1.)),C_=rich(C,vec3(.50,.36,.95));
+ float asp=R.x/R.y,px=1./R.y;vec2 s=vec2(asp,1.);
+ // The record drawn by the page: same centre and radius, on wide and tall screens.
+ vec2 at=asp>1.?vec2(.24,.53):vec2(.5,.70);float rec=asp>1.?min(.17*asp,.29):min(.21*asp,.155);
+ vec2 p=(v-at)*s,w=(v-.5)*s;float d=length(p),out_=max(d-rec,0.);vec2 dir=p/max(d,1e-4);
+ // The wall is a giant groove field: ripples leave the record and light rakes across them.
+ float unit=rec/.29,x=out_/unit,k=26.,ph=x*k-mod(M*3.2,6.2831853),fall=exp(-x*2.1)*smoothstep(0.,.05,x);
+ float slope=cos(ph)*fall*(.55+.75*E+.7*H),big=sin(x*5.-mod(M*1.3,6.2831853));
+ float groove=sin(x*1050.),gw=1050./unit*px;groove*=smoothstep(1.9,.6,gw)*exp(-x*1.3);
+ vec3 N=normalize(vec3(dir*(slope*.95+groove*.16+.12*big*fall),1.));
+ vec2 lamp=asp>1.?vec2(-.10,.62):vec2(-.18,.36);
+ vec3 L=normalize(vec3(lamp-p,.50));
+ float diff=max(0.,dot(N,L)),hot=pow(max(0.,dot(N,normalize(L+vec3(0.,0.,1.)))),46.);
+ // Spotlight cone from above, pooling around the record.
+ float pool=exp(-dot(p*vec2(.80,1.),p*vec2(.80,1.))*(2.0/(unit*unit*.5+.5)));
+ float stage=.5+.5*noise(w*1.3+vec2(T*.05,-T*.03));
+ vec3 wall=mix(C_,B_,.30+.45*pool)*(.060+.62*pool)*(.12+1.05*diff*diff)*(.72+.42*stage);
+ vec3 c=wall*(.62+.14*E+.07*H);
+ // Anisotropic sheen: two pairs of soft wedges, as on real vinyl.
+ float ang=dot(dir,vec2(cos(.9+.12*sin(T*.21)),sin(.9+.12*sin(T*.21)))),wedge=pow(abs(ang),14.)+.6*pow(abs(dot(dir,vec2(.94,-.34))),30.);
+ c+=mix(B_,A_,.38)*wedge*exp(-x*2.6)*(.34+.20*groove+.20*max(0.,sin(ph))*(.4+H))*G;
+ c+=mix(A_,vec3(1.),.3)*hot*fall*(.10+.30*E+.25*H)*pool*G;
+ // Clear rings: one sound wave after another.
+ {float s0=fract(M*.51),t=min((floor(x*1.9355-s0+.5)+s0)/3.,1.),q=abs(x-t*1.55),th=.0022+.004*(1.-t);c+=mix(A_,B_,t)*(smoothstep(th+px*1.5,th*.3,q*unit)*.42+exp(-q*26.)*.16)*(1.-t)*(1.-t)*smoothstep(0.,.05,t)*(.45+.50*E+.40*H)*G;}
+ // Halo behind the record.
+ c+=mix(B_,A_,.40)*exp(-out_/unit*(8.5-2.*H))*(.17+.15*E+.09*H)*G;
+ // The beam itself, seen through the air of the room.
+ vec2 b=p-lamp*vec2(1.7,1.45);vec2 bd=normalize(-lamp*vec2(1.7,1.45));float len=dot(b,bd),off=abs(dot(b,vec2(-bd.y,bd.x)));
+ float beam=smoothstep(.10+len*.42,0.,off)*smoothstep(0.,.35,len)*exp(-len*1.1);
+ float haze=noise(w*3.1+vec2(T*.09,T*.04))*.6+noise(w*6.7-vec2(T*.06,-T*.10))*.4;
+ c+=mix(A_,B_,.35)*beam*(.13+.62*haze*haze)*(.85+.35*E)*G;
+ // Dust floats through the beam.
+ for(int i=0;i<2;i++){
+  float n=float(i),z=4.2+n*3.2;vec2 q=w*z+vec2(sin(T*.13+n*2.)*.8+n*7.,-mod(T*(.10+.05*n),256.)),id=floor(q),f=fract(q);vec4 h=texelFetch(grit,ivec2(id)&255,0);
+  vec2 o_=f-(vec2(h.g,h.b)*.6+.2+.12*vec2(sin(T*.7+h.a*40.),cos(T*.5+h.r*40.)));float sz=(.010+.050*h.a*h.a)*(1.+.25*E),m=length(o_);
+  float glow=smoothstep(sz+z*px,sz*.25,m)*.8+exp(-m*20.)*.12*smoothstep(.5,.2,max(abs(f.x-.5),abs(f.y-.5)));
+  c+=mix(A_,vec3(1.),.4)*glow*step(1.-.55*D,h.r)*(.08+1.5*beam+.55*pool)*(.65+.35*sin(T*.9+h.b*50.))*G*.75;
+ }
+ c*=1.-.35*smoothstep(.5,1.15,length(w*vec2(1./max(asp,1.)*1.2,1.)));
+ done(tame(c,mix(.60,.36,smoothstep(0.,.35,x))));
+}`,
+cosmos:`// Album colours, a touch richer. Grey sleeves borrow a hint of moonlight.
+vec3 rich(vec3 c,vec3 alt){vec3 w=vec3(.3,.55,.15);float l=dot(c,w),m=max(c.r,max(c.g,c.b)),s=(m-min(c.r,min(c.g,c.b)))/max(m,.01);return mix(max(vec3(0.),mix(vec3(l),c,1.22)),alt*l/dot(alt,w),.62*(1.-smoothstep(.06,.34,s)));}
+// Holds bright areas below a ceiling, lower still where the page has its controls.
+vec3 tame(vec3 c,float top){float l=dot(c,vec3(.3,.55,.15)),e=max(smoothstep(.80,.97,v.y),smoothstep(.30,.12,v.y));top=mix(top,min(top,.34),e);return c*mix(1.,top/max(top,l),.85);}
+// One gas cloud: x = glowing filaments, y = broad mass, z = dark dust.
+vec3 gas(vec2 p,float s){
+ vec2 w=vec2(noise(p*1.25+s),noise(p*1.25+s+37.))-.5,q=p*2.05+w*1.25+s*1.7;float a=.5,f=0.,m=0.,g=1.;
+ for(int i=0;i<5;i++){float n=noise(q),r=1.-abs(n*2.-1.);r*=r;f+=a*r*g;m+=a*n;g=min(1.,r*1.6);q=mat2(1.58,1.22,-1.22,1.58)*q+w*.30+3.1;a*=.55;}
+ return vec3(f,m,w.x+w.y);
+}
+void main(){
+ vec3 A_=rich(A,vec3(1.,.90,.80)),B_=rich(B,vec3(.46,.62,1.)),C_=rich(C,vec3(.50,.36,.95));
+ float asp=R.x/R.y,px=1./R.y;vec2 p=(v-.5)*vec2(asp,1.);p-=vec2(.037*sin(T*.21),.02*sin(T*.17));
+ float r=length(p);vec2 e=turn(.05*sin(T*.07)+T*.006)*p,heart=vec2(.34,.15)*vec2(min(asp,1.5),1.);
+ float core=exp(-dot(p-heart,p-heart)*4.6),twin=exp(-dot(p+heart*1.2,p+heart*1.2)*5.8);
+ vec3 c=C_*.020+vec3(.002,.003,.010),white=mix(A_,vec3(1.),.5);
+ // Two clouds fly towards the viewer in turn, so the voyage never ends.
+ for(int i=0;i<2;i++){
+  float way=M*.0125+float(i)*.5,x=fract(way),show=sin(3.14159*x);show*=show;
+  vec3 g=gas(e/(.42+1.25*(1.-x))*1.0+vec2(4.3,1.7)*float(i),mod(floor(way)*11.+float(i)*23.,97.));
+  float mass=smoothstep(.36,.70,g.y+.10*core+.05*twin),fil=g.x*g.x,heat=fil*mass;
+  vec3 tint=mix(C_,B_,smoothstep(.36,.62,g.y+g.z*.45));
+  vec3 q=tint*(mass*mass*.34+fil*.16+heat*1.75)+mix(tint,A_,.85)*smoothstep(.20,.75,heat)*.70+white*heat*heat*heat*1.1;
+  c+=q*mix(1.,.16,smoothstep(.10,.34,g.z-fil*.3))*show*G;
+ }
+ c*=.50+1.25*core*(1.+.26*H+.30*E)+.62*twin*(1.+.25*E+.12*H);
+ c+=mix(B_,A_,.35)*core*core*(.055+.07*E+.07*H)*G;
+ // Five depths of stars. One read gives each cell its star.
+ for(int k=0;k<5;k++){
+  float way=float(k)*.2+M*.030,x=fract(way),zoom=(3.6)/(1.25-1.05*x);vec2 q=e*zoom+float(k)*19.7+.5,id=floor(q),f=q-id;
+  vec4 h=texelFetch(grit,ivec2(id+floor(way)*13.)&255,0);
+  if(h.r>.62-.45*D){
+   vec2 o_=(f-(vec2(h.g,h.b)*.56+.22))/zoom,rad=normalize(e+1e-4);
+   float along=dot(o_,rad)/(1.+x*x*(.6+2.4*E)),dist=length(vec2(along,dot(o_,vec2(-rad.y,rad.x)))),big=h.a*h.a,size=max(px*.85,.0006+.0021*x*x*(.3+big));
+   float lum=smoothstep(0.,.22,x)*smoothstep(1.,.88,x)*(.30+.9*big),box=smoothstep(.5,.22,max(abs(f.x-.5),abs(f.y-.5)));
+   c+=mix(vec3(1.),mix(B_,A_,h.g)*1.3,.35)*lum*(exp(-dist*dist/(size*size))*1.05+box*exp(-dist*(95.-40.*x))*.13*big*(.4+x))*(.8+.35*G);
+  }
+ }
+ // A_ few near suns with a diffraction cross.
+ for(int k=0;k<2;k++){
+  float way=M*.014+float(k)*.5,x=fract(way),zoom=1.35/(1.30-x);vec2 q=e*zoom+float(k)*31.3+7.5,id=floor(q),f=q-id;vec4 h=texelFetch(grit,ivec2(id+floor(way)*29.)&255,0);
+  if(h.r>.62){vec2 o_=(f-(vec2(h.g,h.b)*.3+.35))/zoom,t=abs(turn(-.05*sin(T*.07)-T*.006)*o_);float d=length(t),box=smoothstep(.5,.28,max(abs(f.x-.5),abs(f.y-.5)));
+   float len=(.026+.050*h.a)*(.6+.8*x)*(1.+.35*H),th=px*1.5,ray=exp(-t.x/len)*th/(t.y+th)*smoothstep(.02,0.,t.y)+exp(-t.y/len)*th/(t.x+th)*smoothstep(.02,0.,t.x);
+   c+=mix(vec3(1.),mix(A_,B_,h.a),.35)*box*sin(3.14159*x)*(ray*.95+exp(-d*d/2.2e-5)*1.2+mix(A_,B_,.6)*exp(-d*22.)*.26*(1.+.5*H))*G;}
+ }
+ c*=mix(.32,1.,smoothstep(.14,.76,length(p*vec2(.62,1.35))))*(1.-.16*r*r);
+ done(tame(c,mix(.27,.62,smoothstep(.16,.62,length(p*(asp<1.?vec2(.9,.8):vec2(.55,1.2)))))));
+}`,
+cinema:`// Smooth (cubic) magnification: a 512 pixel sleeve stays clean on a 4K screen.
+vec3 pic(vec2 u,float lod){
+ vec2 n=vec2(textureSize(art,int(lod))),x=u*n-.5,i=floor(x),f=x-i,w0=(1.-f)*(1.-f)*(1.-f)/6.,w1=(4.-6.*f*f+3.*f*f*f)/6.,w3=f*f*f/6.,g0=w0+w1,g1=1.-g0;
+ vec2 a=(i+w1/g0-.5)/n,b=(i+w3/g1+1.5)/n;
+ return g0.y*(g0.x*textureLod(art,a,lod).rgb+g1.x*textureLod(art,vec2(b.x,a.y),lod).rgb)+g1.y*(g0.x*textureLod(art,vec2(a.x,b.y),lod).rgb+g1.x*textureLod(art,b,lod).rgb);
+}
+void main(){
+ float asp=R.x/R.y,px=1./R.y;vec2 s=vec2(asp,1.),p=(v-.5)*s;
+ // A slow dolly over the sleeve. Bright parts sit nearer than dark ones.
+ vec2 u=coverUv(v),pan=vec2(sin(T*.071),cos(T*.053));float zoom=.86-.035*sin(T*.047)-.012*E;
+ vec2 m=(u-vec2(.53,.55))*zoom+vec2(.53,.55)+pan*vec2(.026,.018);
+ float near=dot(texture(soft,m).rgb,vec3(.3,.55,.15));m-=pan*(near-.4)*.030;
+ // Lens: sharp in the subject, melting towards the frame.
+ float blur=smoothstep(.14,.80,length((v-vec2(.60,.58))*vec2(1.,.92)));
+ vec3 c=pic(m,2.);if(blur<.45)c=mix(pic(m,0.),c,smoothstep(0.,.45,blur));c=mix(c,texture(soft,m).rgb,smoothstep(.35,1.,blur));
+ // Print film: contrast curve, cool shadows, warm highlights, in the colours of the sleeve.
+ float l=dot(c,vec3(.3,.55,.15));c=mix(vec3(l),c,1.12);c=c*c*(3.-2.*c)*.72+c*.10;
+ c=mix(c,c*mix(C*1.6,vec3(1.),.35)+C*.030,1.-smoothstep(.0,.45,l));c*=mix(vec3(1.),A/max(dot(A,vec3(.3,.55,.15)),.1),.22*smoothstep(.3,.9,l));
+ // Dark sleeves get a longer exposure.
+ c*=mix(1.75,.74,smoothstep(.04,.28,dot(textureLod(art,vec2(.5),9.).rgb,vec3(.3,.55,.15))));
+ // Anamorphic flare: highlights smear sideways.
+ vec3 fl=vec3(0.);for(int i=0;i<6;i++){float o_=(float(i)-2.5)*.095;vec3 q=texture(soft,vec2(m.x+o_,m.y)).rgb;fl+=q*q*q*exp(-abs(o_)*5.);}
+ c+=fl*mix(B,A,.4)*.095*(.7+.5*E+.5*H)*G;
+ for(int i=0;i<2;i++){float n=float(i),y=.70+.15*n+.05*sin(T*(.09+.04*n)+n*2.),x=.5+.42*sin(T*(.06+.03*n)+n*2.6),dy=abs(v.y-y),dx=abs(v.x-x)*asp;
+  float line=.0016/(dy+.0016)*exp(-dx*(1.9-.6*H))*smoothstep(.16,.0,dy);c+=mix(mix(B,A,.35),vec3(1.),.25*line)*(line*.55+exp(-dx*dx*26.-dy*dy*90.)*.24)*(.35+.45*E+.45*H)*G;}
+ // Oval bokeh lifted from the picture.
+ for(int k=0;k<2;k++){
+  float n=float(k),z=2.6+2.2*n;vec2 q=p*z*vec2(1.25,1.)+vec2(mod(T*(.030-.055*n),256.)+n*5.3,mod(-T*.018,256.)+n*2.1);q.y+=hash(vec2(floor(q.x),n+7.))*5.;vec2 id=floor(q),f=q-id-.5;vec4 h=texelFetch(grit,ivec2(id+n*40.)&255,0);
+  float a=(.19+.10*h.a)*(1.+.10*H),d=length(f-(vec2(h.g,h.b)-.5)*.36),soft_=.010+.05*h.b,disc=smoothstep(a+soft_,a-soft_,d)*(.50+.50*smoothstep(a*.3,a,d))*(.12+.88*blur);
+  c+=mix(texture(soft,clamp(vec2(.5)+(v-.5)*.8,0.,1.)).rgb,mix(A,B,h.g),.55)*disc*step(.74-.30*D,h.r)*(.14+.07*sin(T*.4+h.b*40.)+.13*E+.09*H)*G;
+ }
+ // Light leaks breathing in from the gate.
+ float leak=noise(vec2(v.y*1.7+T*.10,T*.13)),L1=exp(-(1.-v.x)*asp*(3.4-1.0*E))*smoothstep(.22,.85,leak),L2=exp(-v.x*asp*4.6)*smoothstep(.45,.9,noise(vec2(v.y*1.3-T*.07,T*.11+30.)))*smoothstep(.3,.9,v.y);
+ vec3 fire=mix(B,A,.35)*vec3(1.25,.85,.70)+vec3(.10,.03,0.);
+ c+=(fire*L1*L1*.85+fire*L1*.12+mix(C,B,.4)*L2*.55)*(.60+.35*E+.35*H)*G;
+ // Shade where the lines are read.
+ float shade=smoothstep(1.05,.05,length(vec2(max(v.x-.08,0.)*.92,max(v.y-.16,0.)*1.12)));
+ if(asp<1.)shade=max(shade,smoothstep(.75,.3,v.y));
+ c*=1.-.80*shade;c*=1.-.45*smoothstep(.40,.95,length((v-.5)*vec2(1.05,1.12)));
+ c=mix(c,C*.05,smoothstep(.20,.0,v.y)*.55);
+ // Fine grain, strongest in the middle tones.
+ c*=1.+.07*(hash(gl_FragCoord.xy+floor(T*18.)*vec2(17.,41.))-.5);
+ done(calm(c,.60));
+}`,
+dj:`// The voice of the DJ: a glass sphere with living plasma inside.
+vec3 tone(vec3 c,vec3 alt){float m=max(c.r,max(c.g,c.b)),n=min(c.r,min(c.g,c.b)),s=(m-n)/max(m,.01);return mix(alt,mix(vec3(m),c,1.18),smoothstep(.10,.42,s)*.85);}
+void main(){
+ float asp=R.x/R.y,px=1./R.y;vec2 p=(v-vec2(.5,.60))*vec2(asp,1.);
+ // On tall screens the sphere shrinks to leave air around it.
+ float fit=min(1.,asp*1.35);p/=fit;px/=fit;
+ vec3 a=tone(A,vec3(.34,.92,1.)),b=tone(B,vec3(.50,.30,1.)),d=tone(C,vec3(1.,.26,.72));a=a/max(a.r,max(a.g,a.b));b=b/max(b.r,max(b.g,b.b))*.95;d=d/max(d.r,max(d.g,d.b))*.85;
+ float r=length(p);vec2 dir=p/max(r,1e-4);
+ // The skin of the sphere follows the voice.
+ float talk=.12+.88*E;vec2 k1=dir*2.1,k2=dir.yx*3.4;
+ float skin=.0058*(sin(k1.x+k1.y*.6+T*1.3)+sin(k2.x-k2.y*.5-T*1.7))+.0036*(sin(dir.x*5.2+T*2.3)+sin(dir.y*5.8-T*2.6));
+ float rad=.186*(1.+.035*H)+skin*talk,e=r-rad,low=smoothstep(.02,-.42,p.y);
+ vec3 c=mix(d,b,v.x)*.030*(.4+v.y)+vec3(.004,.005,.013);
+ float veil=noise(p*1.7+vec2(T*.05,-T*.03))*noise(p*3.1-vec2(T*.04,T*.06)+8.);c+=mix(b,d,.5+.5*sin(p.x*2.+T*.2))*veil*.22*(1.-low)*G;
+ c+=mix(b,a,.35)*(.052/(max(e,0.)+.10)-.05)*(.50+.45*E+.20*H)*(1.-.55*low)*G*step(0.,e+px*2.);
+ // Voice ribbons: seven threads of one wave, wide as the screen, quiet at the ends.
+ if(abs(p.y)<.36){float env=exp(-p.x*p.x*(1.5/max(asp*.6,.5))),thin=max(px*1.1,.0011);
+ for(int i=0;i<7;i++){
+  float n=float(i),k=n/6.,ph=n*.55,x=p.x*(5.2+n*.45);
+  float s1=x+T*(1.3+.13*n)+ph,s2=x*2.3-T*(1.9-.10*n)+ph*1.7,s3=x*5.1+T*2.7-ph,am=(.030+.105*E)*env*(1.-.09*n);
+  float y=am*(sin(s1)+.55*sin(s2)+.22*E*sin(s3)),dy=am*(5.2+n*.45)*(cos(s1)+1.265*cos(s2)+1.12*E*cos(s3));
+  float g=abs(p.y-y)/sqrt(1.+dy*dy);vec3 q=mix(mix(d,b,smoothstep(-.8,0.,p.x+.3*k)),a,smoothstep(0.,.9,p.x-.2*k));
+  c+=q*(smoothstep(thin*2.2,0.,g)*.62+.0030/(g+.007)*.30)*(1.-.62*k)*(.40+.60*env)*(.75+.35*E)*G;
+ }}
+ // Sound rings leave the sphere.
+ {float s0=fract(M*.8),t=min((floor((r-.19)*6.4516-s0+.5)+s0)*.25,1.),g=abs(r-.19-t*.62),w=.0012+.0022*(1.-t);c+=mix(a,b,t)*(smoothstep(w+px*1.4,w*.2,g)*.34+exp(-g*55.)*.10)*(1.-t)*(1.-t)*smoothstep(0.,.05,t)*(.25+.35*E+.75*H)*(1.-.7*low)*G;}
+ // Orbiting sparks.
+ for(int k=0;k<2;k++){
+  float n=float(k),z=9.+7.*n;vec2 q=turn(T*(.035-.022*n)+n)*p*(1.-.03*H)*z+n*23.5,id=floor(q),f=q-id;vec4 h=texelFetch(grit,ivec2(id)&255,0);
+  float g=length(f-(vec2(h.g,h.b)*.6+.2)),sz=max(.020+.030*h.a*h.a,z*px*.9);
+  c+=mix(a,mix(b,d,h.g),h.b)*(smoothstep(sz,sz*.2,g)+exp(-g*18.)*.12*smoothstep(.5,.3,max(abs(f.x-.5),abs(f.y-.5))))*step(1.-.45*D,h.r)*exp(-max(e,0.)*4.2)*(.55+.45*sin(T*1.6+h.a*50.))*(1.-.75*low)*G*.8;
+ }
+ if(e<px*2.){
+  float t=clamp(r/rad,0.,1.),z=sqrt(max(0.,1.-t*t));vec3 N=normalize(vec3(p/rad,z+.02));
+  // Three shells of plasma, each bent by the glass in front of it.
+  vec3 glow=vec3(0.);
+  for(int i=0;i<3;i++){
+   float n=float(i),dep=.15+.38*n;vec3 q=vec3(p/rad*(1.-.30*z*dep)*1.55,z*(1.-dep)*1.4-n*.7);q.xy=turn(T*(.16-.13*n)+n*2.)*q.xy;float s=1.;
+   for(int j=0;j<5;j++){q+=vec3(sin(q.y*1.7+T*.8+n),sin(q.z*1.9-T*.63),sin(q.x*1.6+T*.51+n*2.))*.58/s*(1.+.35*E);s*=1.28;q=q.yzx*1.12;}
+   float f1=abs(sin(q.x*1.15+n)),f2=abs(sin(q.y*1.3+q.z*.6)),str=.075/(f1+.060)+.050/(f2+.055);
+   vec3 k=mix(mix(d,b,.5+.5*sin(q.z*1.4+n)),a,smoothstep(.1,1.,sin(q.x*.9+T*.4)));glow+=k*(str*(.62-.12*n)+.10)*(.55+.45*z);
+  }
+  float core=exp(-t*t*5.5);
+  vec3 s=mix(b*.10,mix(d,b,.5+.5*N.y)*.24,z)+glow*(.50+.36*E+.12*H)*smoothstep(1.03,.60,t)+mix(mix(a,b,.45),vec3(1.),.35)*core*(.10+.36*E+.12*H);
+  // Glass: bright rim, thin film colours, window light above, caustic below.
+  float fr=pow(1.-z,2.6);vec3 film=mix(mix(a,b,.5+.5*sin(dir.x*2.4+T*.5)),d,.5+.5*sin(dir.y*2.8-T*.4));
+  s+=film*fr*(.95+.35*E)+mix(film,vec3(1.),.5)*smoothstep(.90,.985,t)*.35;
+  float arc=length(p/rad-vec2(.05,-.06))-.80,win=smoothstep(.075,-.02,abs(arc))*smoothstep(.80,.99,dot(dir,vec2(-.62,.785)));
+  s+=vec3(1.)*win*.55+vec3(1.)*exp(-dot(p/rad-vec2(-.33,.40),p/rad-vec2(-.33,.40))*40.)*.14;
+  s+=mix(a,vec3(1.),.3)*pow(max(0.,dot(N,normalize(vec3(.42,-.72,.42)))),18.)*.50;
+  c=mix(c,s*G*.5+s*.5,smoothstep(px*1.3,-px*1.3,e));
+ }
+ // Its glow on the polished floor.
+ float fy=(v.y-.20)/.05;c+=mix(b,a,.3)*exp(-fy*fy-p.x*p.x*9.)*.035*(1.+E+.6*H)*G;
+ c*=1.-.35*low;
+ done(c*(1.-.30*dot(p*vec2(.55,.8),p*vec2(.55,.8))));
 }`,
 neon:`void main(){
  float asp=R.x/R.y,F=.275;vec2 u=v;float wet=0.,fade=1.;
@@ -1404,82 +1748,73 @@ prism:`void main(){
  float quiet=smoothstep(.10,.62,length(p*vec2(.66,1.55)));
  done(calm(c*mix(.20,1.,quiet)*(1.-.32*r*r),.60));
 }`}
-const units=['art','soft','words','halo','swell']
-const dustVertex=`#version 300 es
-precision highp float;
-in vec2 a,b;in vec4 m;in vec2 z;
-uniform vec2 R;uniform float T,E,G,K,S,Q,N,P;uniform vec3 A,B,C;out vec4 tint;
-float ease(float x){x=clamp(x,0.,1.);return x*x*(3.-2.*x);}
-void main(){
- float s=m.x,k=m.y,asp=R.x/R.y,kind=m.w,hot=0.,lit=1.;
- vec2 p,j=vec2(cos(s*517.),sin(s*517.));
- if(kind<1.5){
-  float x=ease(Q/N*1.42-s*.42),arc=sin(3.14159*x);
-  p=mix(a,b,x);
-  float w=s*41.+x*5.+k*6.28;
-  p+=arc*vec2(cos(w)/asp,sin(w)*.8)*(.035+.21*k*k);
-  if(kind<.5){
-   lit=smoothstep(z.x-.05,z.x+.09,S);
-   hot=lit*(1.-smoothstep(z.y,z.y+.34,S));
-   float age=clamp((S-z.x)/.75,0.,1.);
-   if(k>.90)p+=vec2(j.x*.045/asp,.02+.10*k*s+.03*j.y)*sin(3.14159*age)*step(z.x,S);
-  }else{
-   float beat=1.+.07*E+.025*sin(T*3.1);p=(p-m.zz*vec2(0.,1.)-vec2(.5,0.))*beat+m.zz*vec2(0.,1.)+vec2(.5,0.);hot=.45+.55*E;
-  }
-  p+=vec2(sin(T*2.1+s*80.)/asp,cos(T*1.8+s*63.))*.0011+j*vec2(1./asp,1.)*hot*.0032*k;
- }else{
-  float d=fract(s*7.31+T*(.018+.03*k));vec2 c=(b-.5)*mix(.35,2.1,d);p=c+.5;lit=sin(3.14159*d)*.75;
- }
- // Without lyrics the same particles become a slow galaxy around the cover.
- if(kind<1.5){
-  float r=.21+.50*pow(k,.72),g=s*6.28318*7.+T*.34/(r+.25)+r*4.5;
-  vec2 y=vec2(cos(g)*r*1.25,sin(g)*r*.40);float c=cos(-.23),h=sin(-.23);y=vec2(c*y.x-h*y.y,h*y.x+c*y.y);
-  y.y+=j.y*.028*(1.-r);y.x+=j.x*.018;
-  p=mix(p,vec2(.5+y.x/asp,.58+y.y),ease(K*1.5-s*.5));lit=mix(lit,.55+.35*k,K);hot=mix(hot,.35*E,K);
- }
- vec3 c=s<.34?A:s<.68?B:C;c=mix(c,vec3(1.),kind<1.5?.42+.38*hot:.35);
- float size=(kind<1.5?1.15+1.35*k*k:.7+2.1*k*k)*P*(1.+.85*hot);
- tint=vec4(c,(kind<1.5?.30+.58*lit:lit)*min(1.25,.35+.65*G));
- gl_Position=vec4(p*2.-1.,0.,1.);gl_PointSize=size*2.3;
-}`
-const dustPixel=`#version 300 es
-precision mediump float;in vec4 tint;out vec4 o;
-void main(){float d=length(gl_PointCoord-.5)*2.;float a=smoothstep(1.,.25,d);o=vec4(tint.rgb*tint.a*a,1.);}`
+const passHead=`#version 300 es
+precision highp float;in vec2 v;out vec4 o;uniform sampler2D s,old;uniform vec4 Z;uniform vec2 X;uniform float F;
+`
+const passes={
+stamp:`void main(){o=texture(s,v)*Z;}`,
+shrink:`void main(){o=.25*(texture(s,v+X)+texture(s,v-X)+texture(s,v+vec2(X.x,-X.y))+texture(s,v+vec2(-X.x,X.y)));}`,
+blur:`void main(){vec4 c=vec4(0.);float n=0.;for(int i=-7;i<=7;i++){float d=float(i),w=exp(-d*d/(2.*F*F));c+=w*texture(s,v+X*d);n+=w;}o=c/n;}`,
+rise:`void main(){o=vec4(mix(texture(old,v).r,1.15*(1.-exp(-texture(s,v).a*3.2)),F),0.,0.,1.);}`,
+sleeve:`void main(){o=mix(texture(old,v),texture(s,v),F);}`,
+rich:`void main(){vec4 c=texture(s,v);o=vec4(mix(vec3(dot(c.rgb,vec3(.3,.59,.11))),c.rgb,1.25),1.);}`,
+leave:`void main(){
+ vec2 q=v-.5;float e=F*F*(3.-2.*F),n=.5+.5*sin(q.x*5.+sin(q.y*4.+2.)*1.7)*cos(q.y*6.-q.x*3.);
+ float a=1.-smoothstep(-.25,.25,e*1.5-.25-(length(q)*.8+n*.35)*.75);
+ o=vec4(texture(s,q*(1.-.10*e)+.5).rgb*a,a);
+}`}
+const units=['art','soft','words','halo','swell','grit','s','old']
+const grit=(()=>{
+ const rand=randomField(2957),one=Uint8Array.from({length:65536},()=>rand()*256),four=new Uint8Array(262144)
+ for(let y=0;y<256;y++)for(let x=0;x<256;x++){const r=(y+1&255)*256,n=x+1&255;four.set([one[y*256+x],one[y*256+n],one[r+x],one[r+n]],(y*256+x)*4)}
+ return four
+})()
 
 // One renderer per canvas: the player keeps one and the gallery opens another for its previews.
 function lightStage(canvas){
- let gl,programs,textures,quad,points,buffers,count=0,artSeen=-1,wordsSeen=-1
+ let gl,programs,flat,timer,query,queryAge=0,half,held,last=null,leaving=0,warm=[]
+ let sleeveSeen=-1,dissolved=false,inkSeen=-1,lit='',fresh=true
  function start(){
-  gl=canvas.getContext('webgl2',{alpha:false,antialias:false,depth:false,preserveDrawingBuffer:true,powerPreference:'low-power'})
+  gl=canvas.getContext('webgl2',{alpha:false,antialias:false,depth:false,stencil:false,powerPreference:'high-performance'})
   if(!gl)return
-  programs={};textures={};artSeen=wordsSeen=-1;count=0
-  quad=gl.createVertexArray();gl.bindVertexArray(quad)
-  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW)
-  gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0)
-  points=gl.createVertexArray();buffers=gl.createBuffer()
-  gl.bindVertexArray(points);gl.bindBuffer(gl.ARRAY_BUFFER,buffers)
-  for(const [at,size,offset] of [[0,2,0],[1,2,8],[2,4,16],[3,2,32]]){gl.enableVertexAttribArray(at);gl.vertexAttribPointer(at,size,gl.FLOAT,false,40,offset)}
-  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true)
-  ;units.forEach((name,unit)=>{
-   const tex=gl.createTexture();textures[name]=tex;gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,tex)
-   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([0,0,0,0]))
-   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,name==='art'?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR)
-   for(const side of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,side,gl.CLAMP_TO_EDGE)
-  })
-  gl.texImage2D(gl.TEXTURE_2D,0,gl.R16F,1,1,0,gl.RED,gl.FLOAT,new Float32Array(1))
+  programs={};sleeveSeen=inkSeen=-1;lit='';last=null;query=null;fresh=true;leaving=0
+  half=gl.getExtension('EXT_color_buffer_float')||gl.getExtension('EXT_color_buffer_half_float')
+  timer=gl.getExtension('EXT_disjoint_timer_query_webgl2')
+  flat=gl.createVertexArray();gl.bindVertexArray(flat)
+   held={art:target(512,512,{mips:true}),from:target(512,512),to:image(),softA:target(128,128),softB:target(128,128),
+   ink:image(),inkOld:image(),words:target(1536,864),a:[target(256,144),target(256,144)],b:[target(128,72),target(128,72)],c:[target(64,36),target(64,36)],
+   halo:target(256,144),swell:[target(128,72,{half:true}),target(128,72,{half:true})],grit:image()}
+  gl.bindTexture(gl.TEXTURE_2D,held.grit.tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,256,256,0,gl.RGBA,gl.UNSIGNED_BYTE,grit)
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST)
   // Compile everything up front. Drivers do it in parallel and nothing here waits for them.
-  for(const name in shaders)build(name,quadSource,shaderHead+shaders[name],['q'])
-  build('points',dustVertex,dustPixel,['a','b','m','z'])
+  for(const name in passes)build(name,passHead+passes[name])
+  for(const name in shaders)build(name,shaderHead+shaders[name])
+  warm=Object.keys(shaders)
  }
- function build(name,vertex,pixel,names){
+ function image(){
+  const tex=gl.createTexture();gl.activeTexture(gl.TEXTURE0+6);gl.bindTexture(gl.TEXTURE_2D,tex)
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4))
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR)
+  for(const side of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,side,gl.CLAMP_TO_EDGE)
+  return {tex}
+ }
+ function target(w,h,{mips=false,half:deep=false}={}){
+  const it=image();it.w=w;it.h=h
+  if(deep&&half)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA16F,w,h,0,gl.RGBA,gl.HALF_FLOAT,null)
+  else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null)
+  if(mips){gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.generateMipmap(gl.TEXTURE_2D)}
+  it.fb=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,it.fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,it.tex,0)
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null)
+  return it
+ }
+ function build(name,pixel){
   const program=gl.createProgram()
-  for(const [kind,source] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,pixel]]){const s=gl.createShader(kind);gl.shaderSource(s,source);gl.compileShader(s);gl.attachShader(program,s)}
-  names.forEach((n,i)=>gl.bindAttribLocation(program,i,n));gl.linkProgram(program)
-  programs[name]={program,uniforms:null}
+  for(const [kind,source] of [[gl.VERTEX_SHADER,quadSource],[gl.FRAGMENT_SHADER,pixel]]){const s=gl.createShader(kind);gl.shaderSource(s,source);gl.compileShader(s);gl.attachShader(program,s)}
+  gl.linkProgram(program);programs[name]={program,uniforms:null}
  }
  function use(name){
   const entry=programs[name]
-  if(entry.failed)return null
+  if(!entry||entry.failed)return null
   if(!entry.uniforms){
    const wait=gl.getExtension('KHR_parallel_shader_compile')
    if(wait&&!gl.getProgramParameter(entry.program,wait.COMPLETION_STATUS_KHR))return null
@@ -1494,38 +1829,118 @@ function lightStage(canvas){
   }
   gl.useProgram(entry.program);return entry.uniforms
  }
- function upload(name,source){
-  gl.activeTexture(gl.TEXTURE0+units.indexOf(name));gl.bindTexture(gl.TEXTURE_2D,textures[name])
-  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,source)
-  if(name==='art')gl.generateMipmap(gl.TEXTURE_2D)
- }
  function set(at,values){
-  for(const key in values){const place=at.get(key),v=values[key];if(!place)continue
-   if(typeof v==='number')gl.uniform1f(place,v);else if(v.length===2)gl.uniform2fv(place,v);else gl.uniform3fv(place,v)}
+  for(const key in values){const place=at.get(key),v=values[key];if(!place||v===undefined)continue
+   if(typeof v==='number')gl.uniform1f(place,v);else if(v.length===2)gl.uniform2fv(place,v);else if(v.length===3)gl.uniform3fv(place,v);else gl.uniform4fv(place,v)}
+ }
+ function bind(unit,it){gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,it.tex)}
+ function pass(name,to,from,values={}){
+  const at=use(name);if(!at)return false
+  gl.bindFramebuffer(gl.FRAMEBUFFER,to.fb);gl.viewport(0,0,to.w,to.h)
+  if(from)bind(6,from);if(values.old)bind(7,values.old)
+  set(at,{Q:[0,0,1,1],Z:[1,1,1,1],...values,old:undefined});gl.drawArrays(gl.TRIANGLE_STRIP,0,4)
+  return true
+ }
+ const add=on=>{if(on){gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE)}else gl.disable(gl.BLEND)}
+ function soften(pair,from,sigma){
+  const [a,b]=pair;pass('shrink',a,from,{X:[.5/a.w,.5/a.h]})
+  pass('blur',b,a,{X:[1/a.w,0],F:sigma});pass('blur',a,b,{X:[0,1/a.h],F:sigma})
+ }
+ function upload(it,source,upright=false){
+  bind(6,it);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,!upright);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true)
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,source)
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false)
+ }
+ // The sleeve dissolves here from one song to the next, including rapid skips.
+ function sleeves(){
+  if(!sleeve.image)return
+  if(sleeveSeen!==sleeve.version){
+   if(!use('sleeve')||!use('stamp')||!use('blur')||!use('rich')||!use('shrink'))return
+   if(sleeveSeen>=0)pass('stamp',held.from,held.art)
+   upload(held.to,sleeve.image,sleeve.upright);dissolved=false
+   if(sleeveSeen<0)pass('stamp',held.from,held.to)
+   sleeveSeen=sleeve.version
+  }
+  if(dissolved)return
+  const x=reduce?1:smooth((performance.now()-sleeve.start)/sleeve.length)
+  pass('sleeve',held.art,held.to,{old:held.from,F:x})
+  bind(6,held.art);gl.generateMipmap(gl.TEXTURE_2D)
+  pass('rich',held.softB,held.art);pass('blur',held.softA,held.softB,{X:[1/128,0],F:4.6});pass('blur',held.softB,held.softA,{X:[0,1/128],F:4.6})
+  dissolved=x===1
+ }
+ // Every word already lies in one image. Only its brightness changes while it is sung.
+ function lyrics(s,rise){
+  if(inkSeen!==verse.version){
+   if(!use('stamp')||!use('blur')||!use('shrink')||!use('rise'))return
+   ;[held.ink,held.inkOld]=[held.inkOld,held.ink];upload(held.ink,verse.ink);inkSeen=verse.version;lit=''
+   const h=Math.max(8,Math.round(1536*verse.ink.height/verse.ink.width))
+   if(held.words.h!==h){
+    for(const k of ['words','halo'])drop(held[k])
+    for(const k of ['a','b','c','swell'])held[k].forEach(drop)
+    const size=n=>[n,Math.max(4,Math.round(n*verse.ink.height/verse.ink.width))]
+    held.words=target(...size(1536));held.halo=target(...size(256))
+    for(const [k,n] of [['a',256],['b',128],['c',64]])held[k]=[target(...size(n)),target(...size(n))]
+    held.swell=[target(...size(128),{half:true}),target(...size(128),{half:true})]
+   }
+  }
+  const now=verse.boxes.map(b=>reduce?+(s>=b.from):smooth((s-b.from)/.13)),before=verse.old.length?1-smooth((performance.now()-verse.changed)/260):0
+  const state=now.map(x=>x.toFixed(2)).join()+'/'+before.toFixed(2)
+  if(state!==lit){
+   lit=state
+   const at=use('stamp');gl.bindFramebuffer(gl.FRAMEBUFFER,held.words.fb);gl.viewport(0,0,held.words.w,held.words.h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT)
+   gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA)
+   const stamp=(boxes,it,power)=>{bind(6,it);boxes.forEach((b,j)=>{const x=power(j);if(x<=0)return;set(at,{Q:b.at,Z:[b.ink[0]*x,b.ink[1]*x,b.ink[2]*x,x]});gl.drawArrays(gl.TRIANGLE_STRIP,0,4)})}
+   if(before>0)stamp(verse.old,held.inkOld,j=>before*verse.oldPower[j])
+   stamp(verse.boxes,held.ink,j=>now[j])
+   add(false)
+   soften(held.a,held.words,3);soften(held.b,held.a[0],3.2);soften(held.c,held.b[0],3.9)
+   gl.bindFramebuffer(gl.FRAMEBUFFER,held.halo.fb);gl.clear(gl.COLOR_BUFFER_BIT);add(true)
+   pass('stamp',held.halo,held.a[0],{Z:[.55,.55,.55,.55]});pass('stamp',held.halo,held.b[0]);pass('stamp',held.halo,held.c[0]);add(false)
+  }
+  verse.power=now
+  if(rise>0){pass('rise',held.swell[1],held.b[0],{old:held.swell[0],F:rise});held.swell.reverse()}
+ }
+ function drop(it){gl.deleteFramebuffer(it.fb);gl.deleteTexture(it.tex)}
+ function paint(name,values,w,h,fb){
+  const at=use(name);if(!at)return false
+  gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.viewport(0,0,w,h)
+  ;[held.art,held.softB,held.words,held.halo,held.swell[0],held.grit].forEach((it,unit)=>bind(unit,it))
+  set(at,{...values,Q:[0,0,1,1],R:[w,h]});gl.drawArrays(gl.TRIANGLE_STRIP,0,4)
+  return true
  }
  canvas.addEventListener('webglcontextlost',e=>e.preventDefault())
- canvas.addEventListener('webglcontextrestored',()=>{start();dustRow=null})
+ canvas.addEventListener('webglcontextrestored',start)
  start()
  return {
+  cost:0,samples:0,w:canvas.width,h:canvas.height,
   get works(){return !!gl&&!gl.isContextLost()},
-  swell(data,w,h){
-   if(!gl)return
-   gl.activeTexture(gl.TEXTURE0+units.indexOf('swell'));gl.bindTexture(gl.TEXTURE_2D,textures.swell);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false)
-   gl.texImage2D(gl.TEXTURE_2D,0,gl.R16F,w,h,0,gl.RED,gl.FLOAT,data);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true)
+  get leaving(){return leaving>0},
+  // Keeps the last picture of the outgoing scene, which then opens up over the new one.
+  hold(name,values){
+   if(!gl||gl.isContextLost()||reduce)return
+   const w=Math.min(1920,this.w),h=Math.max(1,Math.round(w*this.h/this.w))
+   if(!last||last.w!==w||last.h!==h){if(last)drop(last);last=target(w,h)}
+   if(paint(name,values,w,h,last.fb))leaving=performance.now()
   },
-  points(data){if(!gl)return;gl.bindBuffer(gl.ARRAY_BUFFER,buffers);gl.bufferData(gl.ARRAY_BUFFER,data,gl.DYNAMIC_DRAW);count=data.length/10},
-  draw(name,values,lyrics=true){
+  draw(name,values,sung){
    if(!gl||gl.isContextLost())return false
-   const at=use(name)
-   if(!at)return false
-   if(artSeen!==sleeve.version){artSeen=sleeve.version;upload('art',sleeve.sharp);upload('soft',sleeve.soft)}
-   if(lyrics&&wordsSeen!==verse.version){wordsSeen=verse.version;upload('words',verse.words);upload('halo',verse.halo)}
-   gl.viewport(0,0,canvas.width,canvas.height)
-   values.R=[canvas.width,canvas.height]
-   gl.disable(gl.BLEND);gl.bindVertexArray(quad);set(at,values);gl.drawArrays(gl.TRIANGLES,0,3)
-   if(name==='dust'&&lyrics&&count){
-    const dots=use('points');if(!dots)return true
-    gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.bindVertexArray(points);set(dots,values);gl.drawArrays(gl.POINTS,0,count)
+   if(query&&gl.getQueryParameter(query,gl.QUERY_RESULT_AVAILABLE)){
+    if(!gl.getParameter(timer.GPU_DISJOINT_EXT)){this.cost=gl.getQueryParameter(query,gl.QUERY_RESULT)/1e6;this.samples++}
+    gl.deleteQuery(query);query=null
+   }
+   sleeves();if(sung)lyrics(sung.s,sung.rise)
+   const measure=timer&&!query&&++queryAge%4===0;let q
+   if(measure){q=gl.createQuery();gl.beginQuery(timer.TIME_ELAPSED_EXT,q)}
+   const drawn=paint(name,values,this.w,this.h,null)
+   if(measure){gl.endQuery(timer.TIME_ELAPSED_EXT);query=q}
+   if(!drawn)return false
+   if(leaving){
+    const x=(performance.now()-leaving)/780
+    if(x>=1)leaving=0
+    else{gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);pass('leave',{fb:null,w:this.w,h:this.h},last,{F:x});add(false)}
+   }else if(warm.length&&fresh){
+    // The first use of a program costs a pause on some drivers. Spend it here, one small picture at a time.
+    const next=warm[0];if(paint(next,values,16,9,held.c[1].fb)||programs[next].failed)warm.shift()
    }
    return true
   },
@@ -1533,161 +1948,105 @@ function lightStage(canvas){
  }
 }
 const paper=(w,h)=>{const cv=document.createElement('canvas');cv.width=w;cv.height=h;return cv}
-// The sleeve as a texture, dissolved from one song to the next.
-const sleeve={version:0,sharp:paper(512,512),soft:paper(128,128),from:null,to:null,start:0,done:true}
+const sleeve={version:0,ticket:0,image:null,upright:false,start:0,length:1}
 function setSleeve(img,hd){
- if(sleeve.to){sleeve.from=paper(512,512);sleeve.from.getContext('2d').drawImage(sleeve.sharp,0,0)}
- const wide=img.naturalWidth||img.width||1,tall=img.naturalHeight||img.height||1,side=Math.min(wide,tall),next=paper(512,512)
- next.getContext('2d').drawImage(img,(wide-side)/2,(tall-side)/2,side,side,0,0,512,512)
- sleeve.to=next;sleeve.start=performance.now();sleeve.length=hd?420:1120;sleeve.done=false
+ const wide=img.naturalWidth||img.width||1,tall=img.naturalHeight||img.height||1,side=Math.min(wide,tall),ticket=++sleeve.ticket
+ const place=(image,upright)=>{if(ticket!==sleeve.ticket)return;Object.assign(sleeve,{image,upright,start:performance.now(),length:hd?420:1120,version:sleeve.version+1})}
+ const byHand=()=>{const next=paper(512,512),cx=next.getContext('2d');cx.imageSmoothingQuality='high';cx.drawImage(img,(wide-side)/2,(tall-side)/2,side,side,0,0,512,512);place(next,false)}
+ // Scaled away from the page's thread, already the way up the graphics card expects.
+ try{createImageBitmap(img,(wide-side)/2,(tall-side)/2,side,side,{resizeWidth:512,resizeHeight:512,resizeQuality:'high',imageOrientation:'flipY',premultiplyAlpha:'premultiply'}).then(bitmap=>place(bitmap,true),byHand)}catch{byHand()}
 }
-function dissolveSleeve(){
- if(sleeve.done||!sleeve.to)return
- const x=sleeve.from&&!reduce?smooth((performance.now()-sleeve.start)/sleeve.length):1,cx=sleeve.sharp.getContext('2d')
- cx.globalAlpha=1;if(x<1)cx.drawImage(sleeve.from,0,0)
- cx.globalAlpha=x;cx.drawImage(sleeve.to,0,0)
- const blur=sleeve.soft.getContext('2d');blur.filter='blur(5px) saturate(1.25)';blur.drawImage(sleeve.sharp,-8,-8,144,144)
- sleeve.version++;sleeve.done=x===1
-}
-// The current verse as an image, placed exactly where the page shows each word.
-const verse={version:0,words:paper(1024,576),halo:paper(256,144),key:'',spot:[.5,.6]}
+// The verse as an image, placed exactly where the page shows each word. It is written once, before anyone sings it.
+const verse={version:0,ink:paper(1536,864),spare:paper(1536,864),key:'',spot:[.5,.6],boxes:[],old:[],oldPower:[],power:[],changed:0}
 function wordBoxes(){
  return [...$('cue').children].map((el,j)=>{
   let x=0,y=0;for(let n=el;n;n=n.offsetParent){x+=n.offsetLeft;y+=n.offsetTop}
   return {text:el.textContent,x,y,w:el.offsetWidth,h:el.offsetHeight,word:activeWords[j]}
  })
 }
-function writeWords(cx,boxes,scale,paint){
- const style=getComputedStyle($('cue')),size=parseFloat(style.fontSize)*scale
- cx.font=style.fontWeight+' '+size+'px '+style.fontFamily
- cx.letterSpacing=(parseFloat(style.letterSpacing)||0)*scale+'px'
- cx.textBaseline='alphabetic'
- for(const [j,b] of boxes.entries()){
-  if(!paint(b,j))continue
+const signColors=()=>[pal[1],pal[0],pal[2]].map(c=>rgbhex(blend(rgb(neon(c)),[255,255,255],.24)))
+function verseInk(mode){
+ const paint=mode===9?signColors():[mode===10?rgbhex(blend(rgb(pal[0]),[255,255,255],.35)):'#ffffff']
+ verse.boxes.forEach((b,j)=>b.ink=rgb(paint[j%paint.length]).map(x=>x/255))
+}
+function paintVerse(mode,rest){
+ const key=[mode,rest?-1:sceneKey,stageW,stageH].join('/')
+ if(verse.key===key)return
+ const same=verse.key.split('/')[0]===String(mode)
+ verse.key=key;verse.version++;verse.changed=performance.now()
+ verse.old=same?verse.boxes:[];verse.oldPower=verse.power;verse.power=[]
+ ;[verse.ink,verse.spare]=[verse.spare,verse.ink]
+ const w=1536,h=Math.max(1,Math.round(w*stageH/stageW)),cv=verse.ink,cx=cv.getContext('2d'),scale=w/stageW
+ if(cv.height!==h)cv.height=h
+ cx.clearRect(0,0,w,h)
+ if(rest){verse.boxes=[];return}
+ const boxes=wordBoxes(),style=getComputedStyle($('cue')),size=parseFloat(style.fontSize)*scale
+ cx.font=style.fontWeight+' '+size+'px '+style.fontFamily;cx.letterSpacing=(parseFloat(style.letterSpacing)||0)*scale+'px';cx.textBaseline='alphabetic';cx.fillStyle='#fff'
+ for(const b of boxes){
   const m=cx.measureText(b.text),up=m.fontBoundingBoxAscent,down=m.fontBoundingBoxDescent
   cx.fillText(b.text,b.x*scale,b.y*scale+(b.h*scale-up-down)/2+up)
  }
+ verse.boxes=boxes.map(b=>({at:[b.x/stageW,1-(b.y+b.h)/stageH,(b.x+b.w)/stageW,1-b.y/stageH],from:b.word?.from??0,middle:[(b.x+b.w/2)/stageW,1-(b.y+b.h/2)/stageH]}))
 }
-const signColors=()=>[pal[1],pal[0],pal[2]].map(c=>rgbhex(blend(rgb(neon(c)),[255,255,255],.24)))
-function paintVerse(mode,s,rest){
- const sung=rest?0:activeWords.filter(w=>w.from<=s).length,row=rest?-1:activeWords[0]?.row
- const key=[mode,row,sung,innerWidth,innerHeight,$('size').value,pal.join('')].join('/')
- if(verse.key===key)return
- verse.key=key;verse.version++
- const {words,halo}=verse,height=Math.max(1,Math.round(1024*innerHeight/innerWidth))
- if(words.height!==height){words.height=height;halo.height=Math.max(1,Math.round(height/4))}
- const cx=words.getContext('2d'),glow=halo.getContext('2d')
- cx.clearRect(0,0,words.width,words.height);glow.filter='none';glow.clearRect(0,0,halo.width,halo.height)
- if(rest){verse.spot=[.5,.6];return}
- const boxes=wordBoxes(),colors=signColors()
- writeWords(cx,boxes,1024/innerWidth,(b,j)=>{
-  if(j>=sung)return false
-  cx.fillStyle=mode===9?colors[j%3]:mode===10?rgbhex(blend(rgb(pal[0]),[255,255,255],.35)):'#fff';return true
- })
- for(const [size,alpha] of [[7,1],[17,1],[3,.55]]){glow.filter='blur('+size+'px)';glow.globalAlpha=alpha;glow.globalCompositeOperation='lighter';glow.drawImage(words,0,0,halo.width,halo.height)}
- glow.globalAlpha=1;glow.globalCompositeOperation='source-over'
- const now=boxes[Math.max(0,sung-1)];if(now)verse.goal=[(now.x+now.w/2)/innerWidth,1-(now.y+now.h/2)/innerHeight]
-}
-// Particles: a pool of points that already knows where every letter of the verse is.
-let dustRow=null,dustStart=0,dustLength=.8,dustData=null,dustRest=0
-const mask=paper(720,405),maskPen=mask.getContext('2d',{willReadFrequently:true})
-function verseSymbol(){
- for(const w of activeWords){const path=w.context||posterIcon(w.text);if(path)return path}
-}
-function gatherDust(s,rest){
- const row=rest?-1:activeWords[0]?.row??-1,total=eco?6500:16000,far=Math.round(total*.0052*+$('stars').value)
- const key=[row,innerWidth,innerHeight,$('size').value,total,far].join('/')
- if(dustRow===key)return false
- const size=total+far,old=dustData,fresh=!old||old.length!==size*10
- if(rest&&!fresh){dustRow=key;return false}
- dustRow=key
- const data=new Float32Array(size*10),rand=randomField(911),w=mask.width,h=mask.height=Math.max(1,Math.round(w*innerHeight/innerWidth))
- maskPen.clearRect(0,0,w,h)
- const boxes=rest?[]:wordBoxes(),scale=w/innerWidth,path=rest?null:verseSymbol()
- writeWords(maskPen,boxes,scale,(b,j)=>{maskPen.fillStyle='rgb('+(j+1)+',0,0)';return true})
- const pixels=maskPen.getImageData(0,0,w,h).data,text=[],icon=[]
- for(let p=3;p<pixels.length;p+=4)if(pixels[p]>200)text.push(p>>2,pixels[p-3]-1)
- const iconY=.775
- if(path){
-  const side=.17*h
-  maskPen.clearRect(0,0,w,h);maskPen.save();maskPen.translate(w/2-side/2,(1-iconY)*h-side/2);maskPen.scale(side/100,side/100);maskPen.fill(new Path2D(path),'evenodd');maskPen.restore()
-  const shape=maskPen.getImageData(0,0,w,h).data;for(let p=3;p<shape.length;p+=4)if(shape[p]>160)icon.push(p>>2)
- }
- const symbolCount=icon.length?Math.round(total*.17):0
- for(let i=0;i<size;i++){
-  const o=i*10,seed=rand(),k=rand(),spread=rand();let x=.5,y=.5,kind=2,from=0,to=0,extra=0
-  if(i>=total){x=rand();y=rand()}
-  else if(i<symbolCount){const p=icon[Math.floor((i*.61803399%1)*icon.length)];x=(p%w+spread)/w;y=1-((p/w|0)+rand())/h;kind=1;extra=iconY}
-  else if(text.length){
-   const p=Math.floor((i*.61803399%1)*(text.length/2))*2,word=boxes[text[p+1]]?.word
-   x=(text[p]%w+spread)/w;y=1-((text[p]/w|0)+rand())/h;kind=0;from=word?.from??0;to=word?.to??0
-  }else{x=.5+(rand()-.5)*.8;y=.55+(rand()-.5)*.3;kind=0;from=1e9;to=1e9}
-  data[o]=fresh?rand():old[o+2];data[o+1]=fresh?rand():old[o+3]
-  data[o+2]=x;data[o+3]=y;data[o+4]=seed;data[o+5]=k;data[o+6]=extra;data[o+7]=kind;data[o+8]=from;data[o+9]=to
- }
- dustData=data;dustStart=motionTime
- const next=lines[row+1]?.[0]??s+3
- dustLength=Math.min(.95,Math.max(.22,(next-(lines[row]?.[0]??s))*.42))*speedScale
- return true
-}
-// Mercury rises softly where the words are. Floats keep its slopes free of steps.
-const swelling={w:128,h:72,key:'',now:null,goal:null,cv:paper(128,72)}
-function swell(dt){
- const k=swelling
- if(k.key!==verse.key){
-  k.key=verse.key
-  const h=Math.max(8,Math.round(k.w*innerHeight/innerWidth)),pen=k.cv.getContext('2d',{willReadFrequently:true})
-  if(k.h!==h||!k.now){k.h=k.cv.height=h;k.now=new Float32Array(k.w*h)}
-  pen.clearRect(0,0,k.w,h);pen.drawImage(verse.words,0,0,k.w,h)
-  const px=pen.getImageData(0,0,k.w,h).data;let a=new Float32Array(k.w*h),b=new Float32Array(k.w*h)
-  for(let y=0;y<h;y++)for(let x=0;x<k.w;x++)a[(h-1-y)*k.w+x]=px[(y*k.w+x)*4+3]/255
-  for(let pass=0;pass<6;pass++)for(const [step,line,rows,n] of [[1,k.w,h,k.w],[k.w,1,k.w,h]]){
-   for(let j=0;j<rows;j++)for(let i=0;i<n;i++){let sum=0;for(let d=-2;d<=2;d++){const q=i+d;if(q>=0&&q<n)sum+=a[j*line+q*step]}b[j*line+i*step]=sum/5}
-   ;[a,b]=[b,a]
-  }
-  k.goal=a.map(v=>1.15*(1-Math.exp(-v*3.2)))
- }
- const f=reduce?1:1-Math.exp(-dt*6)
- for(let i=0;i<k.now.length;i++)k.now[i]+=(k.goal[i]-k.now[i])*f
- mainStage.swell(k.now,k.w,k.h)
-}
-let mainStage=null,lightStamp=0,mirror=1
+let mainStage=null,lightStamp=0,mirror=1,resting=0,lit=false,shown=null
 const lightPalette=()=>[pal[0],pal[1],pal[2]].map(c=>blend(rgb(neon(c)),rgb(c),.34).map(v=>v/255))
 function lightValues(){
  const [A,B,C]=lightPalette()
- return {T:reduce?4:motionTime,E:reduce?0:logoEnergy,G:+$('glow').value/100,D:+$('stars').value/100,K:0,L:verse.spot,A,B,C}
+ return {T:reduce?4:motionTime%36000,M:reduce?4:travel%36000,E:reduce?0:Math.min(1,energy),H:reduce?0:beat,S:reduce?0:surge,G:+$('glow').value/100,D:+$('stars').value/100,K:0,W:mirror,L:verse.spot,A,B,C}
 }
+// Sharpness follows the graphics card: the largest picture that leaves it time to spare on this screen.
+const widths=[640,800,960,1120,1280,1440,1600,1760,1920,2240,2560,3200,3840],detail={mode:-1,step:{},seen:0,wait:0,bad:0,ceiling:{}}
+let frameGap=16.7,framesLate=0,lateWindow=0,lateSeen=0
 function fitLight(mode){
- const canvas=$('light'),limit=mode===8?(eco?1100:1920):eco?720:1280
- const width=Math.min(limit,Math.round(innerWidth*devicePixelRatio)),height=Math.max(1,Math.round(width*innerHeight/Math.max(1,innerWidth)))
- if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}
+ const canvas=$('light'),full=Math.round(stageW*devicePixelRatio),limit=eco?960:mainStage.works?3840:1280
+ let step=detail.step[mode]??=widths.indexOf(1280)
+ if(detail.mode!==mode){detail.mode=mode;detail.seen=mainStage.samples;detail.wait=performance.now()+260;detail.bad=0}
+ else if(performance.now()>detail.wait&&!surge&&mainStage.samples-detail.seen>=4&&!mainStage.leaving){
+  detail.seen=mainStage.samples;detail.wait=performance.now()+420
+  detail.mean=detail.mean===undefined||detail.fresh?mainStage.cost:detail.mean*.5+mainStage.cost*.5;detail.fresh=false
+  const budget=Math.min(6,frameGap*.3),each=detail.mean/widths[step]**2,top=detail.ceiling[mode],most=top&&performance.now()<top.until?top.step:99
+  // Late frames count more than sharpness, whoever is using the graphics card.
+  if(lateWindow!==lateSeen&&(lateSeen=lateWindow)&&framesLate>.09&&step>4){step=Math.max(4,step-2);detail.ceiling[mode]={step,until:performance.now()+45000};detail.bad=0}
+  else if(detail.mean>budget*1.2){if(++detail.bad>1){while(step>0&&each*widths[step]**2>budget)step--;detail.ceiling[mode]={step,until:performance.now()+45000};detail.bad=0}}
+  else{detail.bad=0;let next=step;while(next<Math.min(widths.length-1,most)&&widths[next]<full&&each*widths[next+1]**2<budget*(next>7?.6:.86)&&framesLate<.05)next++;step=next}
+  if(step!==detail.step[mode]){detail.step[mode]=step;detail.fresh=true;detail.wait+=300}
+ }
+ // The canvas keeps its size and only a part of it is used: making a new one would stop the animation for a moment.
+ const most=Math.max(1,Math.min(full,limit)),tall=Math.max(1,Math.round(most*stageH/Math.max(1,stageW)))
+ if(canvas.width!==most||canvas.height!==tall){canvas.width=most;canvas.height=tall;canvas.style.width=most+'px';canvas.style.height=tall+'px';mainStage.w=0}
+ const width=Math.min(widths[step],most),height=Math.max(1,Math.min(tall,Math.round(width*stageH/Math.max(1,stageW))))
+ if(mainStage.w!==width||mainStage.h!==height){mainStage.w=width;mainStage.h=height;canvas.style.transform='scale('+(stageW+1)/width+','+(stageH+1)/height+')'}
 }
 function lightScene(mode,s,rest){
  mainStage??=lightStage($('light'))
- const dt=Math.min(.1,Math.max(0,motionTime-lightStamp));lightStamp=motionTime
- dissolveSleeve()
- dustRest=reduce?+rest:clamp01(dustRest+(rest?dt/1.5:-dt/.7))
- if(mode===8){if(gatherDust(s,rest))mainStage.points(dustData)}
- else{paintVerse(mode,s,rest);if(mode===12)swell(dt)}
- if(verse.goal&&!rest)verse.spot=verse.spot.map((v,k)=>v+(verse.goal[k]-v)*(reduce?1:1-Math.exp(-dt*7)))
- const values=lightValues()
- values.K=mode===8?dustRest:+rest
+ const dt=Math.min(.1,Math.max(0,motionTime-lightStamp)),name=sceneNames[mode];lightStamp=motionTime
+ if(shown&&shown.name!==name){mainStage.hold(shown.name,shown.values);resting=+rest}
+ fitLight(mode)
+ resting=reduce?+rest:clamp01(resting+(rest?dt/1.2:-dt/.6))
+ let sung=null
+ if(mode>=9&&mode<=13){
+  paintVerse(mode,rest);verseInk(mode)
+  const now=verse.boxes[Math.max(0,verse.boxes.findLastIndex(b=>b.from<=s))]
+  if(now)verse.spot=verse.spot.map((v,k)=>v+(now.middle[k]-v)*(reduce?1:1-Math.exp(-dt*7)))
+  sung={s,rise:mode===12?reduce?1:1-Math.exp(-dt*6):0}
+ }
+ const values=lightValues();values.K=smooth(resting)
  // Keep the translation readable where it overlaps the reflection.
  mirror+=((translation.some(Boolean)?.16:1)-mirror)*(reduce?1:1-Math.exp(-dt*5));values.W=mirror
- values.S=reduce?1e6:s;values.Q=reduce?9:motionTime-dustStart;values.N=dustLength;values.P=$('light').width/1500
- const drawn=mainStage.draw(lightModes[mode],values)
- $('light').style.opacity=drawn?1:0
- document.body.classList.toggle('noLight',!mainStage.works)
+ const drawn=mainStage.draw(name,values,sung)
+ if(drawn){shown={name,values}}
+ const on=mainStage.works&&(drawn||lit)
+ if(on!==lit){lit=on;document.body.classList.toggle('lit',on)}
 }
+function lightOff(){if(!lit)return;lit=false;shown=null;document.body.classList.remove('lit')}
 function lightWords(s,mode){
- const colors=mode===9?signColors():null,settled=reduce?1:smooth((motionTime-dustStart)/dustLength*1.1-.55),plain=mode===8&&mainStage?.works
+ const colors=mode===9?signColors():null
  for(const [j,el] of [...$('cue').children].entries()){
   const word=activeWords[j],length=Math.max(.12,word.to-word.from),u=(s-word.from)/length,on=u>=0,live=on&&u<1
   const pulse=live&&!reduce?Math.sin(Math.min(1,(s-word.from)/Math.min(.5,length))*Math.PI):0
   if(el.classList.contains('said')!==on)el.classList.toggle('said',on)
   if(el.classList.contains('now')!==live)el.classList.toggle('now',live)
-  if(colors)el.style.setProperty('--tube',colors[j%3])
-  if(mode===8){el.style.opacity=plain?settled*(on?.80:.26):on?1:.5;el.style.transform=reduce?'none':'scale('+(1+.02*pulse)+')';continue}
+  if(colors&&el._tube!==colors[j%3])el.style.setProperty('--tube',el._tube=colors[j%3])
   if(reduce||mode===9)continue
   const sway=Math.sin(motionTime*1.7+j*.85)
   if(mode===10)el.style.transform='translateY('+(.013*sway-.03*pulse)+'em)'
@@ -1696,35 +2055,19 @@ function lightWords(s,mode){
   else if(mode===13)el.style.transform='perspective(6em) rotateY('+(on?-32*Math.exp(-(s-word.from)*7)*Math.cos((s-word.from)*9):0)+'deg) scale('+(1+.075*pulse)+')'
  }
 }
-// The gallery shows each scene live, in the colors of the current song.
-let previews=null,previewAt=0,previewDots=null
-function dustPreview(cx,t){
- const text=document.querySelector('.sample.dust span').textContent
- if(previewDots?.text!==text){
-  const cv=paper(300,170),pen=cv.getContext('2d'),rand=randomField(77),dots=[]
-  pen.font='800 62px "Segoe UI Variable Display","Segoe UI",sans-serif';pen.textAlign='center';pen.textBaseline='middle';pen.fillText(text,150,85,270)
-  const px=pen.getImageData(0,0,300,170).data
-  for(let n=0;n<26000&&dots.length<2300;n++){const x=rand()*300,y=rand()*170;if(px[((y|0)*300+(x|0))*4+3]>120)dots.push([x,y,rand(),rand()*6.28])}
-  for(let n=0;n<170;n++)dots.push([rand()*300,rand()*170,rand()*.6,rand()*6.28])
-  previewDots={text,dots}
- }
- const inks=pal.map(c=>rgbhex(blend(rgb(neon(c)),[255,255,255],.5))),open=.5-.5*Math.cos(t*.8),away=open**6*46
- previewDots.dots.forEach(([x,y,k,a],i)=>{cx.globalAlpha=.45+.5*k;cx.fillStyle=inks[i%3];const w=1+k*1.3;cx.fillRect(x+Math.cos(a+t)*away*k,y+Math.sin(a+t)*away*k,w,w)})
- cx.globalAlpha=1
-}
-function drawPreviews(ms){
+// The gallery shows each scene live, in the colors of the current song. One card per frame keeps it light.
+let previews=null,previewTurn=0
+function drawPreviews(){
  if(!$('gallery').open){if(previews){previews.stage.close();previews=null}return}
- if(previews&&(reduce&&previews.done||ms-previewAt<(eco?200:50)))return
- previewAt=ms
- if(!previews){const canvas=paper(300,170);previews={canvas,stage:lightStage(canvas),done:false}}
- dissolveSleeve()
- let ready=true
- for(const target of document.querySelectorAll('.sample.light canvas')){
-  const values=lightValues();values.T=8+ms*.0011;values.K=1;values.L=[.5,.6]
-  if(previews.stage.draw(target.dataset.scene,values,false)){const cx=target.getContext('2d');cx.drawImage(previews.canvas,0,0);if(target.dataset.scene==='dust')dustPreview(cx,reduce?0:ms*.001)}
-  else ready=false
+ if(!previews){const canvas=paper(300,170);previews={stage:lightStage(canvas),canvas,left:new Set()};document.querySelectorAll('.sample.light canvas').forEach(el=>previews.left.add(el))}
+ const all=[...document.querySelectorAll('.sample.light canvas')]
+ for(let n=0;n<(eco?1:2);n++){
+  const el=all[previewTurn++%all.length]
+  if(reduce&&!previews.left.has(el))continue
+  const values=lightValues();values.K=1;values.L=[.5,.6];values.S=0
+  if(!running){values.T=8+performance.now()*.0011;values.M=values.T}
+  if(previews.stage.draw(el.dataset.scene,values)){el.getContext('2d').drawImage(previews.canvas,0,0);previews.left.delete(el)}
  }
- previews.done=ready
 }
 const cards=[...$('cards').children], phrase=$('phrase'), scene=$('scene'), trail=$('trail'), pen=trail.getContext('2d')
 let theme=storage.getItem("theme"), sceneKey='', wordList=[], activeWords=[], previousRows=null, cachedColor=''
@@ -1734,13 +2077,16 @@ function displayMode(value,save=true){
  document.body.classList.toggle('artOnly',value)
  if(value){document.body.classList.remove('focus');$('layout').classList.remove('on')}
  $('withText').setAttribute('aria-pressed',String(!value))
+ document.querySelectorAll('#letters button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.text==='0')===value)))
  $('withoutText').setAttribute('aria-pressed',String(value))
  if(save){storage.setItem('artOnly',Number(value));sceneKey='';restKey='';idx=-9}
 }
-$('withText').onclick=()=>displayMode(false)
-$('withoutText').onclick=()=>displayMode(true)
+function chooseText(hide){if(hide===artOnly)return;displayMode(hide);msg(tr(hide?'Sin letra · Portada y efectos':'Con letra'))}
+$('withText').onclick=()=>chooseText(false)
+$('withoutText').onclick=()=>chooseText(true)
+document.querySelectorAll('#letters button').forEach(b=>b.onclick=()=>chooseText(b.dataset.text==='0'))
 displayMode(artOnly,false)
-const themeIds=[0,1,2,3,4,6,7,8,9,10,11,12,13];if(!themeIds.includes(theme))theme=firstTheme
+const themeIds=[0,1,2,3,4,6,7,9,10,11,12,13];if(!themeIds.includes(theme))theme=firstTheme
 const targets=Array.from({length:8},()=>{let el=document.createElement('span');$('depth').append(el);return el})
 function selectTheme(n,save=true){
  theme=n;sceneKey='';idx=-9;if(n!==0){document.body.classList.remove('focus');$('layout').classList.remove('on')}
@@ -1756,6 +2102,7 @@ $('themes').onclick=()=>$('gallery').showModal()
 addEventListener('keydown',e=>{
  if(e.repeat||e.altKey||e.ctrlKey||document.querySelector('dialog[open]')||e.target.tagName==='SELECT')return
  if(e.key.toLowerCase()==='t')nextTheme()
+ if(e.key.toLowerCase()==='v'&&!isMini)chooseText(!artOnly)
 })
 selectTheme(theme,false);showArt(cover)
 function clockWords(rows,d){
@@ -2112,8 +2459,8 @@ function buildPoster(i,page){
  putMark(el,icons.get(j),j===0&&(i+page)%2===0)
  phrase.append(el)
  })
- let f=Math.min(innerWidth*.122,innerHeight*.239)*(+$('size').value/100)
- do{phrase.style.fontSize=f+'px';f*=.94}while(f>12&&(phrase.scrollHeight>innerHeight*.51||phrase.scrollWidth>phrase.clientWidth+4))
+ let f=Math.min(stageW*.122,stageH*.239)*(+$('size').value/100)
+ phrase.style.fontSize=f+'px';fit(phrase,f,12,()=>stageH*.51)
 }
 function poster(s){
  Array.from(phrase.children).forEach((el,j)=>{
@@ -2198,7 +2545,7 @@ function tunnelLines(now,pulse){
  beam.restore()
 }
 function tunnel(s,empty=false){
- const w=innerWidth,h=innerHeight
+ const w=stageW,h=stageH
  if(tunnelSource!==wordList){tunnelSource=wordList;tunnelMarks=planTunnelIcons(wordList)}
  const n=Math.max(0,wordList.findLastIndex(x=>x.from<=s)),word=wordList[n]||{from:0,to:1}
  const span=Math.max(.075,(wordList[n+1]?.from??word.to)-word.from)
@@ -2209,8 +2556,7 @@ function tunnel(s,empty=false){
  tunnelSpeed+=((empty?.83:Math.min(1.85,.65+.22/span))-tunnelSpeed)*(1-Math.exp(-dt*3))
  tunnelTravel+=dt*(.64+.30*tunnelSpeed+.18*accent)
  const now=reduce?0:tunnelTravel
- tunnelBackdrop(reduce?0:motionTime)
- tunnelLines(now,pulse)
+ if(flat2d()){tunnelBackdrop(reduce?0:motionTime);tunnelLines(now,pulse)}
  const ink=[pal[1],pal[2],pal[0]]
  if(empty)return
  targets.forEach((_,j)=>{
@@ -2232,13 +2578,18 @@ function tunnel(s,empty=false){
  const scale=z*Number(el.dataset.scale)*Math.min(1.13,+$('size').value/100)*(1+.038*pulse*Math.max(0,1-Math.abs(dist)))
  el.style.transform='translate(-50%,-50%) translate3d('+x+'px,'+y+'px,0) scale('+scale+')'
  el.style.opacity=dist<0?1-smooth(-dist):Math.max(0,1-dist*.215)
- const col=ink[index%3]
- el.style.color=rgbhex(blend([255,255,255],rgb(col),.46*smooth(dist)))
- el.style.filter=dist<-.08?'blur('+Math.min(10,-dist*9)+'px)':'none'
+ const col=ink[index%3],look=[col,Math.round(8*smooth(dist)),dist<.65].join()
+ if(el._look!==look){
+ el._look=look
+ el.style.color=rgbhex(blend([255,255,255],rgb(col),.46*Math.round(8*smooth(dist))/8))
  el.style.textShadow=dist<.65?'0 0 .10em '+col+'a8,0 0 .43em '+col+'a0,0 .025em .07em #000a':'0 0 .21em '+col+'88'
+ }
+ const haze=dist<-.08?'blur('+Math.min(10,Math.round(-dist*12)*.75)+'px)':'none';if(el._haze!==haze)el.style.filter=el._haze=haze
  if(mark)el.firstElementChild.style.opacity=reduce?1:1-smooth(Math.abs(dist)/.78)
  })
 }
+// Without a graphics card the first versions of the backgrounds still work.
+const flat2d=()=>!!mainStage&&!mainStage.works
 const artDeck=$('decor'),brush=artDeck.getContext('2d')
 function featureLayout(i,mode){
  let cue=$('cue');cue.replaceChildren()
@@ -2247,14 +2598,12 @@ function featureLayout(i,mode){
  if(j&&!glue)cue.append(' ')
  let token=document.createElement('span');token.textContent=text;cue.append(token)
  })
- $('feature').classList.toggle('symbol',mode===8&&!!verseSymbol())
- $('hintLine').textContent=lines[i+1]?.[1]||''
+  $('hintLine').textContent=lines[i+1]?.[1]||''
  cue.style.fontSize=''
- let size=parseFloat(getComputedStyle(cue).fontSize)
- while(size>13&&(cue.offsetHeight>$('scripted').offsetHeight*.79||cue.scrollWidth>cue.clientWidth+3)){size*=.93;cue.style.fontSize=size+'px'}
- if(!reduce&&mode!==8&&mode!==9)cue.animate([{opacity:.05,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:verseDuration(i,390),easing:'ease-out'})
- if(mode>=8)return
- let width=Math.min(Math.round(innerWidth*devicePixelRatio),2304),height=Math.round(width*innerHeight/innerWidth);if(artDeck.width!==width||artDeck.height!==height){artDeck.width=width;artDeck.height=height}
+ fit(cue,parseFloat(getComputedStyle(cue).fontSize),13,()=>$('scripted').offsetHeight*.79)
+ if(!reduce&&mode!==9)cue.animate([{opacity:.05,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:verseDuration(i,390),easing:'ease-out'})
+ if(!flat2d())return
+ let width=Math.min(Math.round(stageW*devicePixelRatio),2304),height=Math.round(width*stageH/stageW);if(artDeck.width!==width||artDeck.height!==height){artDeck.width=width;artDeck.height=height}
 }
 
 // Derive luminous accents from the sleeve.
@@ -2343,7 +2692,7 @@ function flightWords(s,t,centerX,centerY){
   let elapsed=s-current.from
   if(!item||(slot===0&&elapsed>.24)||(reduce&&slot!==1)){el.hidden=true;continue}
   el.hidden=false
-  let signature=innerWidth+':'+innerHeight+':'+$('size').value
+  let signature=stageW+':'+stageH+':'+$('size').value
   if(el._phrase!==item||el._size!==signature){
    el._phrase=item;el._size=signature;el.replaceChildren()
    const icons=item.tokens.some(w=>w.context||posterIcon(w.text))||item.tokens[0].j===0?marks(item.tokens,k,1):new Map()
@@ -2351,8 +2700,8 @@ function flightWords(s,t,centerX,centerY){
     if(j&&!glue)el.append(' ')
     let tok=document.createElement('span');tok.textContent=text;putMark(tok,icons.get(j),j===0&&k%3===0);el.append(tok)
    })
-   el.style.fontSize=Math.min(innerWidth*.109,innerHeight*.187)*$('size').value/100+'px'
-   let maxW=innerWidth*.76
+   el.style.fontSize=Math.min(stageW*.109,stageH*.187)*$('size').value/100+'px'
+   let maxW=stageW*.76
    if(el.offsetWidth>maxW)el.style.fontSize=parseFloat(el.style.fontSize)*maxW/el.offsetWidth+'px'
   }
   let x=0,y=0,scale=1,alpha=1,blur=0,dir=k%2?1:-1
@@ -2376,25 +2725,22 @@ function flightWords(s,t,centerX,centerY){
    blur=far?3-1.6*q:1.4*(1-q)
   }
   if(reduce){x=0;y=0;scale=1;blur=0;alpha=1}
-  el.style.transform='translate(-50%,-50%) translate3d('+((centerX-.5+x)*innerWidth)+'px,'+((centerY-.5+y)*innerHeight)+'px,0) scale('+scale+')'
+  el.style.transform='translate(-50%,-50%) translate3d('+((centerX-.5+x)*stageW)+'px,'+((centerY-.5+y)*stageH)+'px,0) scale('+scale+')'
   el.style.opacity=alpha;el.style.zIndex=String(5-slot)
-  el.style.filter=blur>.3?'blur('+blur+'px)':'none'
+  const haze=blur>.3?'blur('+(Math.round(blur*2)/2)+'px)':'none';if(el._haze!==haze)el.style.filter=el._haze=haze
   item.tokens.forEach((w,j)=>{
     let token=el.children[j],progress=clamp01((s-w.from)/Math.max(.12,w.to-w.from))
     let live=s>=w.from&&s<w.to
-    token.style.color='#fff'
-    token.style.opacity=reduce||live||s>=w.from||slot!==1?1:.83
+    const face=reduce||live||s>=w.from||slot!==1?'1':'.83'
+    if(token._face!==face)token.style.opacity=token._face=face
     if(token.firstElementChild)token.firstElementChild.style.opacity=reduce?1:.5+.5*smooth((s-w.from+.12)/.22)
-    token.style.textShadow=live?'0 0 .16em #ffffff66,0 0 .38em #ffffff32':'0 0 .12em #0008'
+    if(token._live!==live){token._live=live;token.style.textShadow=live?'0 0 .16em #ffffff66,0 0 .38em #ffffff32':'0 0 .12em #0008'}
     if(!reduce)token.style.transform='translateY('+(-.037*Math.sin(progress*Math.PI))+'em)'
   })
  }
 }
 let travelTime=0,travelSpeed=1,travelStamp=0
 function cosmos(s){
- const v=brush,w=artDeck.width,h=artDeck.height
- if(!dust.length)initDust()
- if(!nebula)clouds()
  const delta=Math.min(.09,Math.max(0,motionTime-travelStamp));travelStamp=motionTime
  const n=wordList.findLastIndex(w=>w.from<=s)
  const start=Math.max(0,n-3),end=Math.min(wordList.length-1,n+4)
@@ -2403,6 +2749,13 @@ function cosmos(s){
  travelTime+=delta*(travelSpeed+logoEnergy*.15)
  const t=reduce?0:travelTime,light=+$('glow').value/100
  const centerX=.5+.037*Math.sin(t*.36),centerY=.47+.019*Math.sin(t*.59)
+ if(flat2d())spaceBackdrop(t,light,centerX,centerY)
+ if(!flightPhase)flightWords(s,t,centerX,centerY)
+}
+function spaceBackdrop(t,light,centerX,centerY){
+ const v=brush,w=artDeck.width,h=artDeck.height
+ if(!dust.length)initDust()
+ if(!nebula)clouds()
  const cx=centerX*w,cy=centerY*h
  const ink=[neon(pal[1]),neon(pal[2]),neon(pal[0]),'#ffffff']
  v.globalAlpha=1;v.fillStyle='#000003';v.fillRect(0,0,w,h)
@@ -2441,21 +2794,20 @@ function cosmos(s){
   }
  }
  v.restore()
- if(!flightPhase)flightWords(s,t,centerX,centerY)
 }
 function feature(s,mode){
  if(mode===6){cosmos(s);return}
- if(mode>=8){lightWords(s,mode);lightScene(mode,s,false);return}
+ if(mode>=9){lightWords(s,mode);return}
  let t=reduce?0:motionTime,pulse=0
  Array.from($('cue').children).forEach((el,j)=>{
  let word=activeWords[j],u=(s-word.from)/Math.max(.1,word.to-word.from)
  let live=u>=0&&u<1
  if(live)pulse=Math.sin(u*Math.PI)
- el.style.opacity=u<0?.51:1;el.style.color=live?'var(--a)':'white'
+ if(el._live!==live||el._sung!==u>=0){el._live=live;el._sung=u>=0;el.style.opacity=u<0?.51:1;el.style.color=live?'var(--a)':'white'}
  if(!reduce)el.style.transform='translateY('+((live?-.045:0)+.014*Math.sin(motionTime*1.8+j*.84))+'em)'
  })
  if(reduce)pulse=0
- if(mode===7){$('backArt').style.transform='scale('+(1.16+.07*Math.sin(t*.19))+') translateX('+(3*Math.cos(t*.21))+'%)';return}
+ if(mode===7){if(flat2d())$('backArt').style.transform='scale('+(1.16+.07*Math.sin(t*.19))+') translateX('+(3*Math.cos(t*.21))+'%)';return}
  if(mode===4){$('vinyl').style.rotate=(t*17)+'deg';return}
 }
 
@@ -2463,19 +2815,21 @@ let restKey='',flightPhase=false
 const waves=[...document.querySelectorAll('.flowbars')].map(root=>Array.from({length:36},()=>{let bar=document.createElement('i');root.append(bar);return bar}))
 function restView(mode,s,i,d,changed){
  const t=motionTime,wrap=mode?$('interlude'):$('prismRest')
- let ref=[mode,$('song').textContent,$('artist').textContent,innerWidth,innerHeight,serial,document.body.classList.contains('focus')].join('|')
+ let ref=[mode,$('song').textContent,$('artist').textContent,stageW,stageH,serial,document.body.classList.contains('focus')].join('|')
  if(restKey!==ref||changed){
   restKey=ref
   let title=$('song').textContent,artist=$('artist').textContent
   if(artist===tr('Audio local · Abre un LRC')||/\.lrc$/i.test(artist))artist=tr('Audio local')
+  if(mode===20){title=/livi/i.test(djName())?'DJ Livi':djName();artist=tr('Tu DJ está al micrófono')}
   $('restTitle').textContent=title;$('restArtist').textContent=artist
   $('prismText').textContent=title
   let credit=document.createElement('small');credit.textContent=artist;$('prismText').append(credit)
   const label=mode?$('restTitle'):$('prismText')
   label.style.fontSize=''
   let f=parseFloat(getComputedStyle(label).fontSize)
-  while(f>13&&(wrap.scrollHeight>wrap.clientHeight+3||label.offsetHeight>wrap.clientHeight*(mode===6||mode===2?.25:.61))){f*=.93;label.style.fontSize=f+'px'}
-  if(!trackTransition&&!reduce)wrap.animate([{opacity:0,transform:'translateY(16px) scale(.97)'},{opacity:1,transform:'none'}],{duration:520,easing:'cubic-bezier(.2,.73,.3,1)'})
+  const tallest=wrap.clientHeight,most=tallest*(mode===6||mode===2?.25:.61)
+  for(let n=0;n<8&&f>13;n++){const over=Math.max(wrap.scrollHeight/(tallest+3),label.offsetHeight/most);if(over<=1)break;f*=Math.min(.96,Math.max(.6,Math.sqrt(1/over)));label.style.fontSize=f+'px'}
+  arrive(wrap)
  }
  if(!reduce){
   wrap.style.translate=(.6*Math.sin(t*.75))+'vw '+(.84*Math.cos(t*1.12))+'vh'
@@ -2484,40 +2838,34 @@ function restView(mode,s,i,d,changed){
  }
  waves[mode?0:1].forEach((el,j)=>{
   let form=.17+.82*Math.pow(Math.sin((j+1)*Math.PI/37),.64)
-  let wave=.52+.22*Math.sin(4.3*t-j*.4)+.13*Math.cos(j*.82+t*2.6)+.1*Math.cos(j*.55-t*6.2)
+  let wave=(.62+.75*energy)*(.52+.22*Math.sin(4.3*t-j*.4)+.13*Math.cos(j*.82+t*2.6)+.1*Math.cos(j*.55-t*6.2))
   el.style.transform='scaleY('+(form*wave+.055)+')'
  })
  if(mode===6)cosmos(s)
- if(mode>=8)lightScene(mode,s,true)
  if(mode===2)tunnel(s,true)
  if(mode===4)$('vinyl').style.rotate=t*17+'deg'
- if(mode===7)$('backArt').style.transform='scale('+(1.16+.07*Math.sin(t*.19))+') translateX('+(3*Math.cos(t*.21))+'%)'
+ if(mode===7&&flat2d())$('backArt').style.transform='scale('+(1.16+.07*Math.sin(t*.19))+') translateX('+(3*Math.cos(t*.21))+'%)'
 }
 function silentLine(i){
  return !lines.length||i<0||/^[♪♫♬🎵🎶\s.·…]*$/u.test(lines[i][1])||/^\[?(instrumental|intro|music|interlude|outro)\]?$/i.test(lines[i][1].trim())
 }
 
 function renderScene(s,i,d){
- let available=!remote||connected,rest=available&&(artOnly||silentLine(i))&&!isMini
+ const mode=arrangeScene(s,i,d)
+ if(isMini)lightOff();else lightScene(mode,s,flightPhase||remote&&!connected)
+}
+function arrangeScene(s,i,d){
+ let available=!remote||connected,rest=available&&(artOnly||djOn||silentLine(i))&&!isMini
  const phaseChange=rest!==flightPhase
- if(phaseChange&&!rest&&!reduce&&available&&!isMini&&!trackTransition){
- const node=prevMode?$('interlude'):$('prismRest')
- const old=node.cloneNode(true)
- old.removeAttribute('id')
- old.querySelectorAll('canvas').forEach((el,j)=>el.getContext('2d').drawImage(node.querySelectorAll('canvas')[j],0,0))
- let box=node.getBoundingClientRect()
- old.style.cssText='position:fixed;display:flex;pointer-events:none;flex-direction:column;align-items:'+getComputedStyle(node).alignItems+';justify-content:'+getComputedStyle(node).justifyContent+';text-align:'+getComputedStyle(node).textAlign+';gap:'+getComputedStyle(node).gap+';z-index:3;top:'+box.top+'px;left:'+box.left+'px;width:'+box.width+'px;height:'+box.height+'px'
- document.body.append(old)
- let exit=old.animate([{opacity:1},{opacity:0,transform:'translateY(-14px) scale(1.03)',filter:'blur(10px)'}],{duration:240,easing:'ease-in',fill:'forwards'})
- exit.onfinish=()=>old.remove()
- const next=prevMode===6?$('flight'):prevMode===1?$('burst'):prevMode===2?$('depth'):prevMode?$('scripted'):$('verses')
- next.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:365,easing:'ease-out'})
+ if(phaseChange&&available&&!isMini){
+ farewell([wordsNode()])
+ if(!rest)arrive(prevMode===6?$('flight'):prevMode===1?$('burst'):prevMode===2?$('depth'):prevMode?$('scripted'):$('verses'))
  }
  if(phaseChange){flightPhase=rest;document.body.classList.toggle('interlude',rest);sceneKey='';restKey=''}
  let block=lines.length&&!artOnly?mixIndex(i):Math.floor(Math.max(0,s)/16)
  let mode=theme===3?mixOrder[(mixStart+block)%mixOrder.length]:theme
- if(!available||isMini)mode=0
  if(theme===3&&available&&!isMini)lastMix=mode
+ if(!available||isMini)mode=0;else if(djOn)mode=20
  if(mode===4){
   const progress=clamp01(time()/Math.max(1,d))
   // Stylus tip (380,228) rotates around the fixed pivot (405,47).
@@ -2526,48 +2874,58 @@ function renderScene(s,i,d){
   $('mechanism').style.setProperty('--arm',angle+'rad')
  }
  const switching=prevMode!==mode
- if(switching){if(!trackTransition&&!phaseChange)sweep();prevMode=mode;sky(phase)}
+ if(switching){
+  if(!phaseChange&&available)farewell(prevMode===0?[document.querySelector('.record'),wordsNode()]:prevMode===4?[$('vinyl'),wordsNode()]:[wordsNode()])
+  prevMode=mode;if(!lit)sky(phase)
+ }
  if(!mode){
  if(switching)idx=-9
  if(rest)restView(0,s,i,d,phaseChange)
- if(!trackTransition&&switching&&!reduce&&!isMini)document.querySelector('.stage').animate([{opacity:.16,transform:'scale(.97)'},{opacity:1,transform:'none'}],{duration:560})
+ if(switching&&!reduce&&!isMini)document.querySelector('.stage').animate([{opacity:.16,transform:'scale(.97)'},{opacity:1,transform:'none'}],{duration:560})
  if(document.body.dataset.fx)delete document.body.dataset.fx
  sceneKey=''
- return
+ return mode
  }
  if(previousRows!==lines){previousRows=lines;wordList=clockWords(lines,d);sceneKey=''}
  const page=mode===1&&!rest?posterPage(i,s):0
- const key=[mode,rest?-1:i,page,innerWidth,innerHeight,$('size').value].join('/')
- scenePalette()
+ const key=[mode,rest?-1:i,page,stageW,stageH,$('size').value].join('/')
+ if(!colorJob)scenePalette()
  if(sceneKey!==key){
  let entering=!sceneKey||sceneKey.split('/')[0]!==String(mode)
  sceneKey=key;document.body.dataset.fx=modeNames[mode]
  $('fxLabel').textContent=$('song').textContent+'   ·   '+$('artist').textContent
  if(mode===1){if(!rest)buildPoster(i,page)}
- else if(mode===6){let width=Math.min(eco?860:1560,Math.round(innerWidth*devicePixelRatio)),height=Math.round(width*innerHeight/innerWidth);if(artDeck.width!==width||artDeck.height!==height){artDeck.width=width;artDeck.height=height}}
- else if(mode>=8){fitLight(mode);if(!rest)featureLayout(i,mode)}
+ else if(mode===6&&flat2d()){let width=Math.min(eco?860:1560,Math.round(stageW*devicePixelRatio)),height=Math.round(width*stageH/stageW);if(artDeck.width!==width||artDeck.height!==height){artDeck.width=width;artDeck.height=height}}
  else if(mode>=4){if(!rest)featureLayout(i,mode)}
- else if(mode===2){
+ else if(mode===2&&flat2d()){
   for(const canvas of [trail,rays]){
-   const width=canvas===trail?420:Math.min(eco?860:1600,Math.round(innerWidth*devicePixelRatio))
-   const height=Math.max(1,Math.round(width*innerHeight/Math.max(1,innerWidth)))
+   const width=canvas===trail?420:Math.min(eco?860:1600,Math.round(stageW*devicePixelRatio))
+   const height=Math.max(1,Math.round(width*stageH/Math.max(1,stageW)))
    if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}
   }
  }
- if(!trackTransition&&!reduce&&!phaseChange){
+ if(!reduce&&!phaseChange){
  if(entering&&mode!==1&&(mode!==2||switching))scene.animate([{opacity:.2},{opacity:1}],{duration:430,easing:'ease-out'})
  else if(mode===1&&!rest)phrase.animate([{translate:'0 .06em'},{translate:'0 0'}],{duration:Math.min(180,Math.max(70,((activeWords.at(-1)?.to??s+.8)-s)*240)),easing:'ease-out'})
  }
  }
- if(rest){restView(mode,s,i,d,phaseChange);return}
- if(mode===1)poster(s);else if(mode===2)tunnel(s);else feature(s,mode)
+ if(rest)restView(mode,s,i,d,phaseChange);else if(mode===1)poster(s);else if(mode===2)tunnel(s);else feature(s,mode)
+ return mode
 }
 $('tryTheme').onclick=()=>{$('gallery').close();$('demo').click();play()}
 if(init[10]===1)$('source').value='auto'
 updateMode()
 connect()
 let eco=false,ecoAt=0
-function frame(ms){if(!document.hidden&&(!eco||ms-ecoAt>=30)){ecoAt=ms;tick(ms);drawPreviews(ms)}requestAnimationFrame(frame)}requestAnimationFrame(frame);setInterval(()=>{if(document.hidden&&running&&!remote)tick(performance.now())},120)
+const gaps=[];let frameLast=0
+function frame(ms){
+ requestAnimationFrame(frame)
+ if(document.hidden||eco&&ms-ecoAt<30)return
+ if(ms-frameLast<70){gaps.push(ms-frameLast);if(gaps.length>=45){frameGap=gaps.sort((a,b)=>a-b)[15];framesLate=gaps.filter(x=>x>frameGap*1.5).length/gaps.length;lateWindow++;gaps.length=0}}
+ frameLast=ecoAt=ms;frameTime=ms
+ try{tick(ms);drawPreviews()}finally{frameTime=0}
+}
+requestAnimationFrame(frame);setInterval(()=>{if(document.hidden&&running&&!remote)tick(performance.now())},120)
 </script></html>
 
 

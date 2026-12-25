@@ -98,7 +98,7 @@ sealed partial class Player {
         }
         else if (full) Bounds = area.Bounds;
         else { Bounds = saved; WindowState = state == FormWindowState.Minimized ? FormWindowState.Normal : state; }
-        UpdateOpacity();
+        UpdateOpacity(); UpdateMeter();
         Send(new { compact, full });
         if (!test) SaveState();
     }
@@ -181,7 +181,7 @@ sealed partial class Player {
     void UpdatePower() {
         bool on = Pref(P.Eco) == 1 || Pref(P.Eco) == 0 && SystemInformation.PowerStatus.PowerLineStatus == PowerLineStatus.Offline;
         if (powerSent && on == eco) return;
-        eco = on; meterClock.Interval = on ? 90 : 30;
+        eco = on; meter.Interval = on ? 90 : 16;
         if (ready) { powerSent = true; Send(new { eco }); }
     }
 
