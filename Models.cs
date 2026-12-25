@@ -15,5 +15,8 @@ namespace LyricOverlay.Lyrics {
 
 namespace LyricOverlay.Services {
     public sealed record PlaybackSnapshot(
-        string Title, string Artist, string Album, TimeSpan Position, TimeSpan Duration, bool IsPlaying, string SourceApp);
+        string Title, string Artist, string Album, TimeSpan Position, TimeSpan Duration, bool IsPlaying, string SourceApp) {
+        /// <summary>Set when the song belongs to jw.org's catalogue.</summary>
+        public LyricOverlay.Lyrics.JwItem? Jw { get; init; }
+    }
 }

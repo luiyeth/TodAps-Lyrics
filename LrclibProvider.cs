@@ -20,6 +20,9 @@ public sealed class LrclibProvider
     /// </summary>
     private const double DurationTolerance = 2.5;
 
+    /// <summary>Radio edits and album versions are rarely further apart than this.</summary>
+    private const double NearestEdition = 32;
+
     /// <summary>Seconds of duration mismatch that real word timings are worth.</summary>
     private const double WordSyncBonus = 1.25;
 
@@ -108,6 +111,62 @@ public sealed class LrclibProvider
             Log.Error("lrclib lookup failed", ex);
             return Failure(ex.Message);
         }
+    }
+
+    /// <summary>
+    /// For songs without lyrics at their exact length. A wider search first; then the closest edition of the
+    /// same version ("approx"); then the words alone, spread over the song ("plain").
+    /// </summary>
+    public async Task<(LyricsResult Result, string Source)> NearestAsync(PlaybackSnapshot song)
+    {
+        var none = (new LyricsResult(LyricsState.NotFound, null, "no other edition"), "lrclib");
+        var playing = song.Duration.TotalSeconds;
+        if (playing is <= 20 or > 3600 || TrackMatch.IsRemix(song.Title)) return none;
+        string title = TrackMatch.BaseTitle(song.Title), artist = TrackMatch.LeadArtist(song.Artist);
+        var failed = 0;
+        var found = new Dictionary<long, (double Off, double Cost, LyricsResult Result, string Plain)>();
+        foreach (var url in new[] { "https://lrclib.net/api/search?q=" + Uri.EscapeDataString(artist + " " + title), SearchUrl(title, artist) })
+        {
+            string? body = null;
+            try { (_, body) = await FetchAsync(url); }
+            catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException) { Log.Info($"lrclib wider search: {ex.GetType().Name}"); }
+            if (body is null) { failed++; continue; }
+            using var json = JsonDocument.Parse(body);
+            if (json.RootElement.ValueKind != JsonValueKind.Array) continue;
+            foreach (var record in json.RootElement.EnumerateArray())
+            {
+                string name = Field(record, "trackName");
+                var length = Seconds(record);
+                var cost = TrackMatch.Penalty(song.Title, name);
+                // Another take or a remix is a different recording, not another edition.
+                if (length <= 1 || cost >= 3 || TrackMatch.IsRemix(name) || !MatchesVersion(record, song)) continue;
+                var result = ReadRecord(record);
+                if (result.State == LyricsState.Instrumental) continue;
+                found[result.Id] = (Math.Abs(length - playing), cost, result, Field(record, "plainLyrics"));
+            }
+        }
+        var near = found.Values.Where(f => f.Off <= NearestEdition).OrderBy(f => f.Off + f.Cost).ToList();
+        if (near.FirstOrDefault(f => f.Result.State == LyricsState.Synced) is { Result: { } synced } best)
+            return (synced, best.Off <= DurationTolerance ? "lrclib" : "approx");
+        foreach (var f in near)
+            if (Spread(f.Plain, playing) is { } document) return (new LyricsResult(LyricsState.Synced, document, "plain", null, f.Result.Id), "plain");
+        return failed == 2 ? (Failure("lrclib unreachable"), "lrclib") : none;
+    }
+
+    /// <summary>Words without times, placed along the song by the length of each line.</summary>
+    public static LrcDocument? Spread(string plain, double seconds)
+    {
+        var lines = plain.ReplaceLineEndings("\n").Split('\n').Select(l => l.Trim()).ToList();
+        if (lines.Count(l => l.Length > 0) < 4) return null;
+        static double Weight(string line) => line.Length > 0 ? 14 + line.Length : 16;
+        double from = Math.Clamp(seconds * .06, 3, 16), room = seconds * .95 - from, all = lines.Sum(Weight), at = 0;
+        var timed = new List<LyricLine>();
+        foreach (var line in lines)
+        {
+            if (line.Length > 0) timed.Add(new LyricLine(TimeSpan.FromSeconds(from + room * at / all), line));
+            at += Weight(line);
+        }
+        return LrcDocument.FromTimed(timed);
     }
 
     /// <summary>Every synced transcription for the track, or for a free-text query, best match first.</summary>

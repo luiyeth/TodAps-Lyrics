@@ -35,8 +35,8 @@ sealed partial class Player {
             if (found.State == LyricsState.Error) {
                 if (saved?.State == LyricsState.Synced) { Publish(saved, snap.Duration); return; }
                 Send(new { status = "offline" });
-                if (attempt >= RetrySeconds.Length) return;
-                await Task.Delay(RetrySeconds[attempt] * 1000);
+                // The connection may take a while to come back: keep asking while this song plays.
+                await Task.Delay(RetrySeconds[Math.Min(attempt, RetrySeconds.Length - 1)] * 1000);
                 if (v == generation && !IsDisposed) await Lookup(snap, v, attempt + 1, refresh);
                 return;
             }
@@ -50,6 +50,7 @@ sealed partial class Player {
     }
 
     async Task<(LyricsResult Result, string Source)> Find(PlaybackSnapshot snap, int v) {
+        if (snap.Jw is { } item) return (await jw.LyricsAsync(item), "jw");
         var r = await provider.GetAsync(snap);
         if (v == generation && r.State == LyricsState.NotFound && !TrackMatch.IsRemix(snap.Title)) {
             var artist = TrackMatch.LeadArtist(snap.Artist);
@@ -57,6 +58,7 @@ sealed partial class Player {
             if (artist != snap.Artist || title != snap.Title) r = await provider.GetAsync(snap with { Artist = artist, Title = title, Album = "" });
         }
         if (v == generation && extra && r.State is LyricsState.Error or LyricsState.NotFound && await Fallback.Find(snap) is { } other) return (other, "kugou");
+        if (v == generation && r.State == LyricsState.NotFound) return await provider.NearestAsync(snap);
         return (r, "lrclib");
     }
 

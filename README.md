@@ -1,6 +1,6 @@
 # TodAps Lyrics
 
-[![Instalar en Windows](docs/instalar-windows.svg)](https://github.com/luiyeth/TodAps-Lyrics/releases/download/v3.3.0/TodAps-Lyrics-3.3.0-Windows-x64.exe)
+[![Instalar en Windows](docs/instalar-windows.svg)](https://github.com/luiyeth/TodAps-Lyrics/releases/download/v4.0.0/TodAps-Lyrics-4.0.0-Windows-x64.exe)
 
 **Gratis · Windows 10 y 11 · x64 · 56 MB**<br/>Abre el archivo `.exe` descargado y sigue el asistente. El instalador aún no tiene firma digital, por lo que Windows puede mostrar «Editor desconocido».
 
@@ -13,10 +13,22 @@ Letras sincronizadas para Spotify y otros reproductores en Windows. La app lee l
 ## Para escuchar
 
 1. Instala TodAps Lyrics en Windows 10 (2004 o posterior) o Windows 11 de 64 bits.
-2. Reproduce una canción en Spotify en la misma PC. Para usar el navegador, selecciona **Windows · Auto**.
+2. Reproduce música en la misma PC, en Spotify, el navegador, jw.org, JW Library u otro reproductor. La app lo detecta sola.
 3. Pulsa **T** para cambiar de tema y **F** para activar la pantalla completa. También puedes abrir audio y letras LRC desde tu equipo.
 
-Elige Cristal, Cosmo, Vinilo, Cartel, Túnel, Cine, Neón, Aurora, Lluvia, Mercurio o Caleidoscopio. Mezcla alterna entre los once estilos. Si no hay letra sincronizada, se muestran la carátula y los datos de la canción.
+Elige Cristal, Cosmo, Vinilo, Cartel, Túnel, Cine, Neón, Aurora, Lluvia, Mercurio o Caleidoscopio. Si no hay letra sincronizada, se muestran la carátula y los datos de la canción.
+
+## Novedades de la 4.0
+
+- Detecta sola de dónde viene la música: Spotify, Apple Music, TIDAL, VLC, YouTube en el navegador y cualquier reproductor que informe a Windows. Si suenan varios, sigue la música que empezó después.
+- Compatible con jw.org y con JW Library: reconoce el cántico, muestra su portada y usa los tiempos oficiales de cada verso cuando existen.
+- Mercurio es nuevo: pliegues anchos de metal que fluyen sin temblar.
+- Cartel mueve su degradado con claridad y avanza con cada golpe de la música.
+- La ventana flotante muestra el tema elegido, con su fondo, su tipografía y su movimiento.
+- Reconoce todas las voces del DJ de Spotify, entre ellas Nico y Fabi.
+- Encuentra más letras. Si tu edición no tiene letra exacta, usa la más cercana y lo avisa.
+- Portadas en alta definición, también en Cine y en otros reproductores.
+- Se quitó Mezcla. La app mantiene el tema que elijas.
 
 ## Novedades de la 3.3.0
 
@@ -50,10 +62,10 @@ Para probar la integración, ejecuta `TodapsLyrics.exe --test` desde una carpeta
 
 ## Privacidad
 
-La búsqueda automática usa metadatos de la canción para consultar LRCLIB y, de forma opcional, KuGou. Para mejorar la portada de Spotify se consulta el catálogo de Apple. La traducción es opcional y envía el texto de la letra a MyMemory. Una vez al día se consulta GitHub para avisar de versiones nuevas, y se puede desactivar. El medidor, las letras guardadas y el registro de errores permanecen en el equipo. La app no solicita contraseñas de Spotify ni envía audio. Consulta la [guía](docs/GUIA.md) para conocer los datos enviados y las limitaciones de sincronización.
+La búsqueda automática usa metadatos de la canción para consultar LRCLIB y, de forma opcional, KuGou. Para mejorar la portada se consulta el catálogo de Apple. La traducción es opcional y envía el texto de la letra a MyMemory. Una vez al día se consulta GitHub para avisar de versiones nuevas, y se puede desactivar. El medidor, las letras guardadas y el registro de errores permanecen en el equipo. La app no solicita contraseñas de Spotify ni envía audio. Consulta la [guía](docs/GUIA.md) para conocer los datos enviados y las limitaciones de sincronización.
 
 ## Licencia
 
 El código original se distribuye bajo la [licencia MIT](LICENSE). La marca TodAps, el logotipo y las imágenes promocionales quedan fuera de esa licencia. Las letras y portadas consultadas pertenecen a sus respectivos titulares.
 
-Se conservan los avisos de [LyricsOverlay](LICENSE-LyricsOverlay.txt), [NAudio](LICENSE-NAudio.txt), [.NET y WebView2](setup/notices/). TodAps Lyrics es una aplicación independiente de Spotify.
+Se conservan los avisos de [LyricsOverlay](LICENSE-LyricsOverlay.txt), [NAudio](LICENSE-NAudio.txt), [.NET y WebView2](setup/notices/). TodAps Lyrics es una aplicación independiente de Spotify y de Watch Tower.

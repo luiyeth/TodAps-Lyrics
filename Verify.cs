@@ -64,12 +64,35 @@ sealed partial class Player {
                     await Is("window.fps>0", 6); report.Add($"     fotogramas por segundo en {name}: {await Js("window.fps")}");
                 }
             }
+            // JW Library gives Windows a length and nothing else.
+            var clockJw = Environment.TickCount64;
+            await jw.LoadAsync(["S", "E"]);
+            var song28 = jw.Match(141.888, "", true, true);
+            Check("cántico reconocido por su duración", song28?.Key == "pub-sjjm_28_VIDEO", $"{song28?.Name} · {song28?.By} · {Environment.TickCount64 - clockJw} ms");
+            var web119 = jw.Match(264.473, "Videoteca en línea | Videos de jw.org en español", true, false);
+            Check("video de jw.org en el navegador", web119?.Key == "pub-osg_119_VIDEO", web119?.Name);
+            foreach (var (item, at) in new[] { (song28, 30), (web119, 40), (jw.Match(158.95509, "1. Las cualidades principales de Jehová | jw.org", false, false), 40), (jw.Match(143.236, "Apréndete los libros de la Biblia | jw.org", false, false), 40) }) {
+                if (item == null) { Check("letra de jw.org", false, "sin coincidencia"); continue; }
+                var jwSong = new PlaybackSnapshot(item.Name, item.By, item.Key + "/" + item.Language, TimeSpan.FromSeconds(at), TimeSpan.FromSeconds(item.Duration), true, "WatchtowerBible.Prueba!App") { Jw = item };
+                await Js("selectTheme(12,false)"); await Play(jwSong); await JwCover(item, generation);
+                Check("letra y portada de jw.org", shown is { Document.Lines.Count: > 8 } && entry.Source == "jw" && hasArt, $"{item.Key}, {shown?.Document?.Lines.Count} líneas"); await Task.Delay(1600); await Shot("jw-" + item.Key);
+            }
+            // The song that Spotify has in an edition nobody transcribed, and its sleeve in the size a television needs.
+            var kylie = new PlaybackSnapshot("Can't Get You out of My Head", "Kylie Minogue", "Fever (XXV Edition)", TimeSpan.FromSeconds(30), TimeSpan.FromSeconds(208), true, "Spotify");
+            await Js("selectTheme(7,false)"); await Play(kylie);
+            Check("letra de la edición más cercana", shown != null && entry.Source == "approx", $"{entry.Source}, {shown?.Document?.Lines.Count} líneas");
+            using (var http = new HttpClient()) {
+                var small = await http.GetByteArrayAsync("https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e1/0e/c1/e10ec1e0-d576-e531-15a1-0f99d619c775/827568018267.jpg/300x300bb.jpg");
+                Send(new { cover = Convert.ToBase64String(small) }); _ = Upgrade(kylie, small, generation);
+            }
+            Check("portada en alta en Cine", await Is("$('art').lastElementChild.naturalWidth>=1200&&shown.values.U===1", 25), await Js("$('art').lastElementChild.naturalWidth+' px, escena '+mainStage.w+' px'")); await Shot("cine-alta");
+            await Js("selectTheme(13,false)"); await Play(yellow);
             await Js("document.querySelector('#letters [data-text=\"0\"]').click()"); await Task.Delay(900);
             Check("sin letra desde la barra", await Is("artOnly&&document.body.classList.contains('interlude')&&$('withoutText').getAttribute('aria-pressed')==='true'")); await Shot("sin-letra");
             await Js("document.querySelector('#letters [data-text=\"1\"]').click()"); Check("con letra desde la barra", await Is("!artOnly"));
             await Js("$('gallery').showModal()"); await Task.Delay(1200); await Shot("temas"); await Js("$('gallery').close()");
-            Send(new { track = true, changed = true, dj = true, title = "DJ", artist = "DJ Livi", playing = true, position = 1, duration = 20, source = "Spotify", rate = 1 }); await Task.Delay(1800);
-            Check("escena del DJ, en azul", await Is("prevMode===20&&$('restTitle').textContent==='DJ Livi'&&pal.every(isBlue)"), await Js("pal.join(' ')")); await Shot("dj");
+            Send(new { track = true, changed = true, dj = true, title = "Siguiente", artist = "DJ Nico", playing = true, position = 1, duration = 0, source = "Spotify", rate = 1 }); await Task.Delay(1800);
+            Check("escena del DJ, en azul", await Is("prevMode===20&&$('restTitle').textContent==='DJ Nico'&&pal.every(isBlue)"), await Js("pal.join(' ')")); await Shot("dj");
             await Play(yellow); await Task.Delay(700); Check("vuelve la canción después del DJ", await Is("!djOn&&prevMode===13&&lines.length>1"), await Js("[djOn,prevMode,lines.length,document.hidden,theme,connected,remote,Math.round(performance.now()-frameLast)].join(' ')"));
             Send(new { eco = true }); await Task.Delay(400);
             Check("modo ahorro", await Is("eco&&document.body.classList.contains('eco')")); await Shot("ahorro"); Send(new { eco = false });
@@ -90,7 +113,14 @@ sealed partial class Player {
             prefs[P.MiniOpacity] = 60; await Command("mini"); await Task.Delay(500);
             Check("ventana flotante", compact && TopMost && Math.Abs(Opacity - .6) < .01, Bounds);
             Bounds = new Rectangle(Bounds.X + 40, Bounds.Y - 60, 640, 190); var placed = Bounds;
-            await Task.Delay(500); await Shot("flotante");
+            await Task.Delay(500); await Play(yellow);
+            // Every theme keeps its own look in the floating window.
+            var looks = new HashSet<string>();
+            foreach (var (name, id) in new[] { ("cristal", 0), ("cartel", 1), ("tunel", 2), ("vinilo", 4), ("cosmo", 6), ("cine", 7), ("neon", 9), ("aurora", 10), ("lluvia", 11), ("mercurio", 12), ("caleidoscopio", 13) }) {
+                await Js($"selectTheme({id},false)"); await Task.Delay(700); await Shot("flotante-" + name);
+                looks.Add(await Js("lit&&!document.body.dataset.fx?document.body.dataset.mini+' '+shown.name:'sin escena'"));
+            }
+            Check("cada tema en la ventana flotante", looks.Count == 11 && !looks.Contains("\"sin escena\""), looks.Count + " distintos");
             await Command("mini"); await Task.Delay(300); Check("vuelve a la ventana normal", !compact && Opacity == 1);
             await Command("mini"); await Task.Delay(300); Check("posición flotante recordada", Bounds == placed, Bounds); await Command("mini");
 

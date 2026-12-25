@@ -17,6 +17,8 @@ public sealed class SongEntry
     public LyricsChoice Choice { get; set; }
     /// <summary>Sync adjustment for this recording, in tenths of a second.</summary>
     public int DelayTicks { get; set; }
+    /// <summary>Which version of the search found (or missed) these lyrics.</summary>
+    public int Rules { get; set; }
     public LyricsState? State { get; set; }
     public string Source { get; set; } = "";
     public long Id { get; set; }
@@ -28,18 +30,27 @@ public sealed class SongEntry
     [System.Text.Json.Serialization.JsonIgnore]
     public bool Personal => Choice != LyricsChoice.Auto || DelayTicks != 0;
 
+    /// <summary>Goes up when the search improves, so that songs it used to miss are asked for again.</summary>
+    public const int CurrentRules = 1;
+
+    /// <summary>Lyrics whose times come from another edition, or from no edition at all.</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public bool Approximate => Source is "approx" or "plain";
+
     public bool IsFresh(DateTime now) => State switch
     {
+        LyricsState.Synced when Approximate && Choice == LyricsChoice.Auto => Lines is { Count: > 0 } && now - Saved < TimeSpan.FromDays(2),
         LyricsState.Synced => Lines is { Count: > 0 } && (Choice != LyricsChoice.Auto || now - Saved < TimeSpan.FromDays(60)),
         LyricsState.Instrumental => now - Saved < TimeSpan.FromDays(60),
         // New transcriptions appear every day: ask again soon.
-        LyricsState.NotFound => now - Saved < TimeSpan.FromHours(12),
+        LyricsState.NotFound => Rules == CurrentRules && now - Saved < TimeSpan.FromHours(12),
         _ => false
     };
 
     public void SetLyrics(LyricsResult result, string source, DateTime now)
     {
         State = result.State;
+        Rules = CurrentRules;
         Source = source;
         Id = result.Id;
         Saved = now;

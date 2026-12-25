@@ -20,14 +20,16 @@ sealed partial class Player : Form {
     WebView2 web = new();
     Manager? manager;
     Session? active;
-    string mode = "spotify", key = "";
+    string mode = "auto", key = "", following = "";
+    readonly Dictionary<string, (long Since, long Last)> heard = [];
+    readonly JwMedia jw;
     bool busy, ready, meterPlaying, spotifyMeter;
     int generation;
     readonly Queue<long> crashes = new();
 
     public Player(bool verify, string profile) {
         test = verify; folder = profile;
-        store = new SongStore(Path.Combine(folder, "songs"));
+        store = new SongStore(Path.Combine(folder, "songs")); jw = new JwMedia(Path.Combine(folder, "catalog"));
         Text = "TodAps Lyrics"; Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); BackColor = Night;
         LoadPrefs(); LoadState(); PlaceWindow();
         clock.Tick += async (_, _) => { UpdatePower(); UpdateMeter(); await Poll(); };
@@ -119,7 +121,7 @@ sealed partial class Player : Form {
         catch (Exception e) when (e is InvalidOperationException or System.Runtime.InteropServices.COMException) { Log.Error("message not delivered", e); }
     }
 
-    bool Metering => ready && meterPlaying && !compact && Visible && WindowState != FormWindowState.Minimized && mode != "local";
+    bool Metering => ready && meterPlaying && Visible && WindowState != FormWindowState.Minimized && mode != "local";
     void UpdateMeter() { meter.SpotifyOnly = spotifyMeter; meter.Active = Metering; }
     void SendPeak(float peak) { if (Metering) Send(new { peak = Math.Round(peak, 4) }); }
 
@@ -130,20 +132,52 @@ sealed partial class Player : Form {
     static bool Playing(Session s) => s.GetPlaybackInfo()?.PlaybackStatus == GlobalSystemMediaTransportControlsSessionPlaybackStatus.Playing;
     static bool Own(string id) => id.Contains("TodapsMusic", StringComparison.OrdinalIgnoreCase) || id.Contains("TodapsLyrics", StringComparison.OrdinalIgnoreCase);
 
+    /// <summary>The player that is sounding. The most recent music wins, wherever it comes from.</summary>
+    async Task<Session?> Listen(Manager from) {
+        var list = from.GetSessions().Where(x => !Own(x.SourceAppUserModelId)).ToList();
+        if (mode == "spotify") return list.FirstOrDefault(x => Spotify(x.SourceAppUserModelId));
+        long now = Environment.TickCount64;
+        int sounding = list.Count(Playing);
+        var names = new List<string>(); var all = new List<Players.Heard>();
+        foreach (var s in list) {
+            string id = s.SourceAppUserModelId, name = id + "#" + names.Count(n => n.StartsWith(id + "#", StringComparison.Ordinal));
+            bool playing = Playing(s), music = true;
+            var (since, last) = heard.GetValueOrDefault(name);
+            // Players pause for an instant between two songs: that is not starting again.
+            if (playing) { if (last == 0 || now - last > 3500) since = now; last = now; }
+            heard[name] = (since, last);
+            if (playing && sounding > 1) {
+                try {
+                    var m = await s.TryGetMediaPropertiesAsync(); var seconds = s.GetTimelineProperties().EndTime.TotalSeconds;
+                    music = m != null && Players.Musical(id, m.Title, m.Artist, seconds);
+                    // Song pages of jw.org look like any other tab: the catalogue tells them apart.
+                    if (m != null && !music && JwMedia.Page(id, m.Title.Trim(), m.Artist.Trim())) {
+                        music = jw.Match(seconds, m.Title, m.PlaybackType == Windows.Media.MediaPlaybackType.Video, false) != null;
+                        if (!music) _ = LoadJw();
+                    }
+                }
+                catch (System.Runtime.InteropServices.COMException) { music = false; }
+            }
+            names.Add(name); all.Add(new(id, playing, music, since, name == following));
+        }
+        int chosen = Players.Choose(all);
+        following = chosen < 0 ? "" : names[chosen];
+        return chosen < 0 ? null : list[chosen];
+    }
+
+    IEnumerable<string> JwLanguages => [JwMedia.Code(English ? "en" : "es"), JwMedia.Code(CultureInfo.InstalledUICulture.TwoLetterISOLanguageName), "S", "E"];
+
     async Task Poll() {
         if (!ready || busy || mode == "local") return;
         busy = true;
         try {
             int v = generation;
             manager ??= await Manager.RequestAsync();
-            var current = manager.GetCurrentSession();
-            var list = manager.GetSessions().Where(x => !Own(x.SourceAppUserModelId));
-            var s = mode == "auto"
-                ? list.OrderByDescending(Playing).ThenByDescending(x => Spotify(x.SourceAppUserModelId)).ThenByDescending(x => x.SourceAppUserModelId == current?.SourceAppUserModelId).FirstOrDefault()
-                : list.FirstOrDefault(x => Spotify(x.SourceAppUserModelId));
+            var s = await Listen(manager);
             var m = s == null ? null : await s.TryGetMediaPropertiesAsync();
             if (v != generation || IsDisposed) return;
-            if (s == null || m == null || string.IsNullOrWhiteSpace(m.Title)) {
+            bool library = s != null && JwMedia.Library(s.SourceAppUserModelId);
+            if (s == null || m == null || string.IsNullOrWhiteSpace(m.Title) && !library) {
                 if (key != "") { key = ""; Advance(); }
                 meterPlaying = false; active = null; song = null;
                 Send(new { waiting = true }); return;
@@ -155,7 +189,7 @@ sealed partial class Player : Form {
             meterPlaying = playing; spotifyMeter = Spotify(s.SourceAppUserModelId);
             var drift = DateTimeOffset.Now - tl.LastUpdatedTime;
             if (playing && drift.TotalSeconds >= 0 && drift.TotalSeconds < Math.Max(30, dur.TotalSeconds + 5)) pos += drift * (info?.PlaybackRate ?? 1);
-            var snap = new PlaybackSnapshot(m.Title.Trim(), m.Artist.Trim(), m.AlbumTitle.Trim(), pos, dur, playing, s.SourceAppUserModelId);
+            var snap = Describe(m, s.SourceAppUserModelId, library, pos, dur, playing);
             bool dj = DjVoice.Is(snap.SourceApp, snap.Title, snap.Artist, dur.TotalSeconds);
             // The timeline can lag behind the titles, so a late change of verdict counts as a new track.
             var next = string.Join("\u241f", snap.SourceApp, snap.Artist, snap.Title, snap.Album, dur.TotalSeconds > 1, dj);
@@ -164,7 +198,7 @@ sealed partial class Player : Form {
             Send(new {
                 track = true, changed, dj, title = snap.Title, artist = snap.Artist, playing,
                 position = Math.Max(0, pos.TotalSeconds), duration = Math.Max(0, dur.TotalSeconds),
-                source = Spotify(snap.SourceApp) ? "Spotify" : Path.GetFileNameWithoutExtension(snap.SourceApp), rate = info?.PlaybackRate ?? 1
+                source = snap.Jw != null && !library ? "jw.org" : Players.Name(snap.SourceApp), rate = info?.PlaybackRate ?? 1
             });
             if (changed) {
                 ResetArt();
@@ -181,6 +215,23 @@ sealed partial class Player : Form {
             manager = null; active = null; key = ""; Advance();
             Send(new { waiting = true, error = "session" });
         } finally { busy = false; UpdateMeter(); }
+    }
+
+    PlaybackSnapshot Describe(GlobalSystemMediaTransportControlsSessionMediaProperties m, string id, bool library, TimeSpan pos, TimeSpan dur, bool playing) {
+        string title = m.Title.Trim(), artist = m.Artist.Trim();
+        if (library || JwMedia.Page(id, title, artist)) {
+            if (jw.Match(dur.TotalSeconds, title, m.PlaybackType == Windows.Media.MediaPlaybackType.Video, library) is { } item)
+                return new(item.Name, item.By, $"{item.Key}/{item.Language}", pos, dur, playing, id) { Jw = item };
+            _ = LoadJw();
+            if (title.Length == 0) return new("JW Library", artist, "", pos, dur, playing, id);
+        }
+        (title, artist, var album) = Players.Tidy(id, title, artist, m.AlbumTitle);
+        return new(title, artist, album, pos, dur, playing, id);
+    }
+
+    async Task LoadJw() {
+        try { await jw.LoadAsync(JwLanguages); }
+        catch (Exception e) { Log.Error("jw catalogue", e); }
     }
 
     async Task Command(string cmd) {

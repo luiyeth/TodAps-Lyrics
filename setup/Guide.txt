@@ -1,8 +1,8 @@
-﻿TodAps Lyrics   /   3.3.0
+﻿TodAps Lyrics   /   4.0.0
 Windows 10 (2004 or later) and Windows 11 · x64
 
 Getting started
-Play music in Spotify on this PC. If you use a browser or another player, choose Windows · Auto. You can also try the demo or open audio and LRC lyrics from your computer.
+Play music on this PC, in Spotify, the browser, jw.org, JW Library or another player. The app finds it by itself. You can also try the demo or open audio and LRC lyrics from your computer.
 
 Controls
 T switches themes. F or double click toggles full screen. Esc returns to the window. The + and − keys adjust the lyrics of the current song and the change is remembered. If the lyrics are wrong, use the button in the bottom bar to choose others.
@@ -10,7 +10,7 @@ T switches themes. F or double click toggles full screen. Esc returns to the win
 Connection and privacy
 .NET is included. If Microsoft Edge WebView2 is missing, the Microsoft installer downloads it, which needs an internet connection.
 
-With Spotify or Windows · Auto, the app sends title, artist, album and length to LRCLIB to find lyrics. If you turn on KuGou, it is also asked by title, artist and length. To improve Spotify covers, Apple is asked by title and artist. Lyrics are saved on your computer to show them instantly and offline. If you turn on translation, the lyrics text is sent to MyMemory. GitHub is checked once a day for new versions. You can turn that off in Customize.
+The app sends title, artist, album and length to LRCLIB to find lyrics. If you turn on KuGou, it is also asked by title, artist and length. To improve covers, Apple is asked by title and artist. Lyrics are saved on your computer to show them instantly and offline. If you turn on translation, the lyrics text is sent to MyMemory. GitHub is checked once a day for new versions. You can turn that off in Customize.
 
 The volume meter works on your computer. TodAps does not record or send audio and never asks for your Spotify password.
 

@@ -114,6 +114,56 @@ public class LrclibTests
     }
 }
 
+public class NearestEditionTests
+{
+    static string Record(string title, double length, string? synced, string? plain = null, int id = 1) => JsonSerializer.Serialize(
+        new { id, trackName = title, artistName = "Artista", albumName = "Disco", duration = length, instrumental = false, plainLyrics = plain, syncedLyrics = synced });
+
+    static async Task<(LyricsResult Result, string Source)> Near(double seconds, params string[] records) =>
+        await new LrclibProvider(new FakeHttp((_, _) => (200, "[" + string.Join(",", records) + "]")), _ => Task.CompletedTask)
+            .NearestAsync(new("Home", "Artista", "Disco", default, TimeSpan.FromSeconds(seconds), true, "Spotify"));
+
+    [Fact]
+    public async Task Takes_the_closest_edition_and_says_so()
+    {
+        var (result, source) = await Near(208, Record("Home", 230, "[00:10.00]lejos", id: 1), Record("Home", 215, "[00:10.00]cerca", id: 2), Record("Home (Live)", 209, "[00:10.00]en vivo", id: 3));
+        Assert.Equal(("cerca", "approx"), (result.Document!.Lines[0].Text, source));
+    }
+
+    [Fact]
+    public async Task Leaves_other_recordings_alone()
+    {
+        var (result, _) = await Near(208, Record("Home", 300, "[00:10.00]extendida", id: 1), Record("Home (Club Mix)", 208, "[00:10.00]mezcla", id: 2), Record("Away", 208, "[00:10.00]otra", id: 3));
+        Assert.Equal(LyricsState.NotFound, result.State);
+    }
+
+    [Fact]
+    public async Task Words_without_times_are_spread_over_the_song()
+    {
+        var (result, source) = await Near(200, Record("Home", 200, null, "uno\ndos\n\ntres\ncuatro\ncinco"));
+        var lines = result.Document!.Lines;
+        Assert.Equal("plain", source);
+        Assert.Equal(["uno", "dos", "tres", "cuatro", "cinco"], lines.Select(l => l.Text));
+        Assert.True(lines.Zip(lines.Skip(1), (a, b) => a.Time < b.Time).All(x => x) && lines[^1].Time.TotalSeconds < 190);
+    }
+
+    [Fact]
+    public async Task An_outage_is_not_a_missing_song()
+    {
+        var provider = new LrclibProvider(new FakeHttp((_, _) => (0, "")), _ => Task.CompletedTask);
+        Assert.Equal(LyricsState.Error, (await provider.NearestAsync(new("Home", "Artista", "", default, TimeSpan.FromSeconds(200), true, ""))).Result.State);
+    }
+
+    [Fact]
+    public void Songs_missed_by_an_older_search_are_asked_again()
+    {
+        var now = DateTime.UtcNow;
+        Assert.False(new SongEntry { State = LyricsState.NotFound, Saved = now }.IsFresh(now));
+        var entry = new SongEntry(); entry.SetLyrics(new(LyricsState.NotFound, null, ""), "lrclib", now);
+        Assert.True(entry.IsFresh(now));
+    }
+}
+
 public class TrackMatchTests
 {
     [Theory]
@@ -306,6 +356,7 @@ public class DjVoiceTests
     [InlineData("Up next", "DJ X"), InlineData("DJ Livi", ""), InlineData("Hablando", "dj  lívi"), InlineData("Livi", "Livi")]
     [InlineData("DJ", "Spotify"), InlineData("DJ for you", "Spotify"), InlineData("Your DJ", ""), InlineData("AI DJ", "AI DJ")]
     [InlineData("Tu DJ", "Spotify"), InlineData("Welcome", "Spotify DJ")]
+    [InlineData("Siguiente", "DJ Nico"), InlineData("Siguiente", "DJ Fabi"), InlineData("Hola", "DJ Nico"), InlineData("À suivre", "DJ Maïa"), InlineData("Up next", "DJ Somebody New")]
     public void Recognises_the_dj(string title, string artist) => Assert.True(DjVoice.Is(App, title, artist, 30));
 
     [Theory]
@@ -319,6 +370,11 @@ public class DjVoiceTests
     {
         Assert.False(DjVoice.Is("chrome.exe", "Up next", "DJ X", 30));
         Assert.False(DjVoice.Is(App, "Up next", "DJ X", 151));
+        // Spotify gives no length for these segments.
+        Assert.True(DjVoice.Is(App, "Siguiente", "DJ Nico", 0));
+        // A track of an artist with the same name, before and after its length is known.
+        Assert.False(DjVoice.Is(App, "Mi canción", "DJ Alex", 0));
+        Assert.False(DjVoice.Is(App, "Mi canción", "DJ Alex", 140));
         Assert.True(DjVoice.Is("SpotifyAB.SpotifyMusic_zpdnekdrzrea0!Spotify", "Up next", "DJ X", 0));
     }
 }
