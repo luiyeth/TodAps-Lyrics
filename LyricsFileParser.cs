@@ -21,7 +21,8 @@ namespace LyricOverlay.Lyrics;
 /// </summary>
 public static class LyricsFileParser
 {
-    public static (LrcDocument Document, IReadOnlyList<IReadOnlyList<TimedWord>> Words)? Parse(string? yaml)
+    /// <summary><c>Words</c> is null when the document only times whole lines.</summary>
+    public static (LrcDocument Document, IReadOnlyList<IReadOnlyList<TimedWord>>? Words)? Parse(string? yaml)
     {
         if (string.IsNullOrWhiteSpace(yaml))
         {
@@ -107,6 +108,8 @@ public static class LyricsFileParser
             }
         }
 
+        // Lines and their words must stay paired, so both are put in time order together.
+        raw = raw.OrderBy(entry => entry.Start).ToList();
         var lines = new List<LyricLine>();
         var wordsPerLine = new List<IReadOnlyList<TimedWord>>();
 
@@ -127,6 +130,7 @@ public static class LyricsFileParser
 
             // Fill in missing word ends from the following word, then from the line end.
             var words = new List<TimedWord>();
+            var cursor = 0;
             for (var w = 0; w < entry.Words.Count; w++)
             {
                 var word = entry.Words[w];
@@ -141,7 +145,16 @@ public static class LyricsFileParser
                         ? entry.Words[w + 1].StartMs
                         : lineEnd;
 
-                words.Add(new TimedWord(word.Text.Trim(), word.StartMs, Math.Max(word.StartMs + 60, wordEnd)));
+                // Syllables and CJK characters follow the previous token with no space in the line.
+                var token = word.Text.Trim();
+                var found = text.IndexOf(token, cursor, StringComparison.Ordinal);
+                var glued = words.Count > 0 && found == cursor;
+                if (found >= 0)
+                {
+                    cursor = found + token.Length;
+                }
+
+                words.Add(new TimedWord(token, word.StartMs, Math.Max(word.StartMs + 60, wordEnd), glued));
             }
 
             lines.Add(new LyricLine(TimeSpan.FromMilliseconds(entry.Start), text));
@@ -154,7 +167,7 @@ public static class LyricsFileParser
             return null;
         }
 
-        return (document, wordsPerLine);
+        return (document, wordsPerLine.Any(words => words.Count > 0) ? wordsPerLine : null);
     }
 
     private static bool TryNumber(string trimmed, string key, out double value)

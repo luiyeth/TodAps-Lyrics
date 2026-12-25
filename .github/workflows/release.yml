@@ -1,0 +1,38 @@
+name: Publicar versión
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Comprobar que la etiqueta coincide con la versión
+        shell: pwsh
+        run: |
+          $version = ([xml](Get-Content TodapsMusic.csproj)).SelectSingleNode('//Version').InnerText
+          if ("v$version" -ne $env:GITHUB_REF_NAME) { throw "La etiqueta $env:GITHUB_REF_NAME no corresponde a la versión $version" }
+      - name: Preparar Inno Setup
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress }
+          if (-not (Test-Path $iscc)) { throw 'No se encontró Inno Setup' }
+          "ISCC=$iscc" >> $env:GITHUB_ENV
+      - name: Probar, compilar y empaquetar
+        shell: pwsh
+        run: ./setup/Build-Release.ps1 -InnoSetup $env:ISCC
+      - name: Publicar en Releases
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $files = Get-ChildItem instalador -File | ForEach-Object FullName
+          gh release create $env:GITHUB_REF_NAME $files --verify-tag --title "TodAps Lyrics $($env:GITHUB_REF_NAME.TrimStart('v')) para Windows" --notes-file .github/release.md
+          if ($LASTEXITCODE) { throw 'No se pudo crear la versión' }

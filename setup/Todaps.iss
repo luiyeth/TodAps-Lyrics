@@ -1,13 +1,17 @@
-﻿#define Ver "3.1.0"
+﻿#define Exe "..\dist\TodapsLyrics.exe"
+#define Ver GetStringFileInfo(Exe, "ProductVersion")
 #define Product "TodAps Lyrics"
 [Setup]
 AppId={{4F5FFD4A-D077-4A94-833A-CADAC15D1A5C}
 AppName={#Product}
 AppVersion={#Ver}
 AppPublisher=TodAps
+AppPublisherURL=https://todaps.com/lyrics/
+AppSupportURL=https://github.com/luiyeth/TodAps-Lyrics/issues
+AppUpdatesURL=https://github.com/luiyeth/TodAps-Lyrics/releases
 VersionInfoCompany=TodAps
 VersionInfoVersion={#Ver}.0
-VersionInfoDescription=Instalador de TodAps Lyrics
+VersionInfoDescription=TodAps Lyrics Setup
 DefaultDirName={localappdata}\Programs\TodAps Lyrics
 PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
@@ -24,17 +28,24 @@ SolidCompression=yes
 CloseApplications=yes
 RestartApplications=no
 DisableWelcomePage=no
-InfoBeforeFile=Guia.txt
+ShowLanguageDialog=auto
 [Languages]
-Name: "es"; MessagesFile: "compiler:Languages\Spanish.isl"
+Name: "es"; MessagesFile: "compiler:Languages\Spanish.isl"; InfoBeforeFile: "Guia.txt"
+Name: "en"; MessagesFile: "compiler:Default.isl"; InfoBeforeFile: "Guide.txt"
 [Messages]
-WelcomeLabel1=Te damos la bienvenida a TodAps Lyrics
-WelcomeLabel2=Disfruta de letras sincronizadas y fondos animados con los colores de cada álbum.%n%nLa instalación se realiza para tu usuario de Windows. Tus ajustes se conservan al actualizar.
+es.WelcomeLabel1=Te damos la bienvenida a TodAps Lyrics
+es.WelcomeLabel2=Disfruta de letras sincronizadas y fondos animados con los colores de cada álbum.%n%nLa instalación se realiza para tu usuario de Windows. Tus ajustes se conservan al actualizar.
+en.WelcomeLabel1=Welcome to TodAps Lyrics
+en.WelcomeLabel2=Enjoy synced lyrics and animated backgrounds in the colors of every album.%n%nIt installs for your Windows user only. Your settings are kept when you update.
+[CustomMessages]
+es.Runtime=Se necesita Microsoft Edge WebView2. Comprueba tu conexión a internet y vuelve a intentarlo.
+en.Runtime=Microsoft Edge WebView2 is required. Check your internet connection and try again.
 [Tasks]
-Name: "desktopicon"; Description: "Crear un acceso directo en el escritorio"; Flags: unchecked
+Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; Flags: unchecked
 [Files]
-Source: "..\dist\TodapsLyrics.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#Exe}"; DestDir: "{app}"; Flags: ignoreversion
 Source: "Guia.txt"; DestDir: "{app}"; Flags: ignoreversion
+Source: "Guide.txt"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\LICENSE-*.txt"; DestDir: "{app}\Licencias"; Flags: ignoreversion
 Source: "notices\*"; DestDir: "{app}\Licencias"; Flags: ignoreversion
 Source: "MicrosoftEdgeWebview2Setup.exe"; Flags: dontcopy
@@ -42,7 +53,7 @@ Source: "MicrosoftEdgeWebview2Setup.exe"; Flags: dontcopy
 Name: "{userprograms}\TodAps Lyrics"; Filename: "{app}\TodapsLyrics.exe"; WorkingDir: "{app}"
 Name: "{userdesktop}\TodAps Lyrics"; Filename: "{app}\TodapsLyrics.exe"; WorkingDir: "{app}"; Tasks: desktopicon
 [Run]
-Filename: "{app}\TodapsLyrics.exe"; Description: "Abrir TodAps Lyrics"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\TodapsLyrics.exe"; Description: "{cm:LaunchProgram,{#Product}}"; Flags: nowait postinstall skipifsilent
 [Code]
 function RuntimeAt(Root: Integer): Boolean;
 var V: String;
@@ -60,7 +71,5 @@ begin
  if HasRuntime then exit;
  ExtractTemporaryFile('MicrosoftEdgeWebview2Setup.exe');
  if not Exec(ExpandConstant('{tmp}\MicrosoftEdgeWebview2Setup.exe'), '/silent /install', '', SW_HIDE, ewWaitUntilTerminated, Code) or not HasRuntime then
-   Result := 'Se necesita Microsoft Edge WebView2. Comprueba tu conexión a internet y vuelve a intentarlo.';
+   Result := CustomMessage('Runtime');
 end;
-
-

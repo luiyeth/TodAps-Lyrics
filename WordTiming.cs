@@ -65,7 +65,7 @@ public static class WordTiming
         end = Math.Max(end, start + 600);
 
         // Weight Latin words by length, CJK characters evenly.
-                    var weights = tokens.Select(t => IsCjkToken(t.Text) ? 1.0 : Math.Max(1, t.Text.Length)).ToArray();
+        var weights = tokens.Select(t => IsCjkToken(t.Text) ? 1.0 : Math.Max(1, t.Text.Length)).ToArray();
         var total = weights.Sum();
 
         // Lines are often followed by an instrumental gap or a held note. Stretching the words
@@ -162,21 +162,28 @@ public static class WordTiming
     {
         var result = new List<TimedWord>();
         var matches = InlineStamp.Matches(text);
+        // Files that write their spaces next to the stamps also tell syllables apart from words.
+        var spaced = Regex.IsMatch(text, @"\s<\d|\d>\s");
+        var separated = true;
 
         for (var i = 0; i < matches.Count; i++)
         {
             var match = matches[i];
             var wordStart = StampToMs(match);
             var contentEnd = i + 1 < matches.Count ? matches[i + 1].Index : text.Length;
-            var content = text[(match.Index + match.Length)..contentEnd].Trim();
+            var chunk = text[(match.Index + match.Length)..contentEnd];
+            var content = chunk.Trim();
             if (content.Length == 0)
             {
+                separated |= chunk.Length > 0;
                 continue;
             }
 
+            var glued = result.Count > 0 && !separated && !char.IsWhiteSpace(chunk[0]) &&
+                        (spaced || ContainsCjk(content));
+            separated = char.IsWhiteSpace(chunk[^1]);
             var wordEnd = i + 1 < matches.Count ? StampToMs(matches[i + 1]) : lineEnd.TotalMilliseconds;
-            // Stamped lyrics are Latin in practice; spacing stays word-separated.
-            result.Add(new TimedWord(content, wordStart, Math.Max(wordStart + 80, wordEnd)));
+            result.Add(new TimedWord(content, wordStart, Math.Max(wordStart + 80, wordEnd), glued));
         }
 
         var leading = text[..matches[0].Index].Trim();

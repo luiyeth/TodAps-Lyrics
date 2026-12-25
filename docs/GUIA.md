@@ -1,8 +1,8 @@
-# TodAps Lyrics 3.1.0 para Windows
+# TodAps Lyrics 3.2.0 para Windows
 
 Las siete barras del logo dentro de la app siguen los picos de volumen. En Windows, [NAudio](https://github.com/naudio/NAudio) lee el nivel de la sesión de Spotify. Para otros reproductores del modo automático se usa la salida multimedia predeterminada, que puede incluir sonidos de otras apps. Los archivos locales y la demo se analizan dentro de WebView2. No se usa el micrófono ni se guarda o envía audio. El logo vuelve a su forma original al pausar. El icono de Windows es estático.
 
-Abre **TodAps-Lyrics-3.1.0-Windows-x64.exe** en Windows 10 (compilación 19041 o superior) o Windows 11 de 64 bits. El asistente instala la aplicación en tu perfil y agrega un acceso en Inicio. El acceso del escritorio es opcional. Si falta WebView2 se necesita internet. Para actualizar, cierra la aplicación y vuelve a ejecutar el asistente. Para quitarla, usa Aplicaciones instaladas en Windows. La desinstalación conserva la caché y los ajustes en tu perfil. La aplicación incluye .NET y utiliza el motor WebView2 de Windows. No modifica Spotify, no agrega servicios y conserva las preferencias de TodAps Music. Sus ajustes se guardan en %LOCALAPPDATA%\TodapsMusicLyrics.
+Abre **TodAps-Lyrics-3.2.0-Windows-x64.exe** en Windows 10 (compilación 19041 o superior) o Windows 11 de 64 bits. El asistente instala la aplicación en tu perfil y agrega un acceso en Inicio. El acceso del escritorio es opcional. Si falta WebView2 se necesita internet. Para actualizar, cierra la aplicación y vuelve a ejecutar el asistente. Para quitarla, usa Aplicaciones instaladas en Windows. La desinstalación conserva la caché y los ajustes en tu perfil. La aplicación incluye .NET y utiliza el motor WebView2 de Windows. No modifica Spotify, no agrega servicios y conserva las preferencias de TodAps Music. Sus ajustes se guardan en %LOCALAPPDATA%\TodapsMusicLyrics.
 
 ## Temas de letras
 
@@ -18,7 +18,14 @@ Pulsa **Temas** en la parte superior o usa **T** para cambiar sin interrumpir la
 - **Vinilo** muestra la portada en el 88 % del diámetro del disco y deja un borde de surcos. El brazo avanza desde el borde hacia el centro según la posición de reproducción y se levanta al cambiar de disco. Al pausar, la aguja se aparta del disco.
 - **Cosmo** simula un viaje por un campo de estrellas y nebulosas con los colores de la carátula. Las letras y los iconos permanecen blancos incluso en el fondo. Las frases con iconos se acercan, pasan a los lados y se desvanecen. La velocidad se ajusta a la cadencia de la letra y a los picos del audio. Cuando muchas palabras llegan seguidas se agrupan y cada una se ilumina en su momento.
 - **Cine** amplía la portada, la desplaza suavemente y sitúa la letra en la zona inferior.
-- **Mezcla** recorre los seis estilos cada cuatro líneas o más. Si la letra va muy rápido, espera a que el bloque dure al menos 4.2 segundos. Sin letra cambia de escena cada 16 segundos. Empieza en un punto distinto al cambiar de canción y evita repetir el último estilo.
+- **Mezcla** recorre los doce estilos cada cuatro líneas o más. Si la letra va muy rápido, espera a que el bloque dure al menos 4.2 segundos. Sin letra cambia de escena cada 16 segundos. Empieza en un punto distinto al cambiar de canción y evita repetir el último estilo.
+- **Polvo** forma cada verso con unas 16 000 partículas. Si el verso menciona algo con icono, también lo dibujan. Sin letra se convierten en una galaxia alrededor de la portada.
+- **Neón** enciende cada palabra como un rótulo al cantarla. Su luz tiñe los ladrillos y se refleja en el suelo mojado.
+- **Aurora** mueve luces del norte con los colores de la portada y refleja los versos en un lago.
+- **Lluvia** muestra la portada tras un cristal con gotas que la refractan. Las palabras se enfocan al cantarse.
+- **Mercurio** es metal líquido que se eleva bajo las palabras y ondula con los picos del audio.
+- **Caleidoscopio** multiplica la portada en espejos que giran con la música.
+- Estos seis temas necesitan WebGL 2. Si el equipo no lo ofrece, se muestra la letra sobre un fondo con los colores de la portada.
 
 Durante la introducción se mantiene el tema seleccionado y aparece el título con el artista. Al cambiar de pista, la portada anterior se mantiene hasta recibir la nueva o hasta que vence la espera. Los colores se mezclan durante 1,38 segundos y la portada de alta resolución aparece sin reiniciar el color. Cosmo mantiene la forma de la nebulosa mientras cambia su iluminación. Si el equipo tiene activo el modo de movimiento reducido se omite la transición animada.
 
@@ -32,14 +39,24 @@ El icono adapta la [marca oficial TodAps](https://todaps.com/assets/home/todaps-
 - **L** alterna entre portada con versos y solo letras. Pulsa **Esc** para salir de pantalla completa o de la ventana flotante. La ventana flotante se mueve arrastrando desde el centro.
 - Usa la barra espaciadora para reproducir o pausar. Haz clic sobre otro verso para ir a él, o usa las flechas izquierda y derecha. Estos controles dependen de lo que admita el reproductor.
 - El selector superior permite elegir Spotify de escritorio, Windows automático o archivos locales. Para Spotify Web, prueba Windows automático. La música debe reproducirse en esta computadora y el navegador debe publicar los datos multimedia.
-- En **Abrir** puedes cargar audio y letras LRC, sustituir las letras de la canción en curso o activar la demo. En Personalizar puedes ajustar tamaño, luz, partículas, velocidad y desfase. Se conservan la fuente remota elegida, la búsqueda opcional y la sincronización. El botón de restablecer solo modifica los ajustes visuales y el desfase. El desfase positivo retrasa la letra.
+- En **Abrir** puedes cargar audio y letras LRC, sustituir las letras de la canción en curso o activar la demo. En Personalizar puedes ajustar tamaño, luz, partículas, velocidad y desfase. Se conservan la fuente remota elegida, la búsqueda opcional y la sincronización. El botón de restablecer solo modifica los ajustes visuales y el desfase. El desfase positivo retrasa la letra. Los archivos LRC admiten tiempos por palabra, desfase interno y codificación antigua de Windows.
 - Todos los temas ajustan automáticamente el color y el contraste a la portada. En **Personalizar** puedes consultar la resolución y la fuente de la imagen. Para archivos MP3 y FLAC se buscan imágenes JPEG o PNG en los primeros 16 MB de metadatos. Si no se encuentra una portada se usa la ilustración local.
+
+## Letras a tu manera
+
+- **¿Letra incorrecta?** Pulsa el botón de la lupa en la barra inferior o el crédito para ver otras versiones, buscar por título, artista o verso, abrir un LRC u ocultar la letra en esa canción. La elección se recuerda.
+- **Ajuste por canción.** Las teclas **+** y **−** retrasan o adelantan la letra 0,1 segundos solo en la canción actual. El ajuste general se suma a todas.
+- **Traducción.** Se muestra bajo cada verso en el idioma de la interfaz. Envía el texto a [MyMemory](https://mymemory.translated.net/doc/spec.php), que permite unos 5000 caracteres gratuitos al día. Las traducciones obtenidas se guardan.
+- **Ventana flotante.** Arrástrala desde el centro y cambia su tamaño desde los bordes. Recuerda posición, tamaño y opacidad.
+- **Bandeja y atajos.** Son opcionales. Ctrl+Alt+O muestra u oculta la app, Ctrl+Alt+L abre las letras flotantes y Ctrl+Alt+T cambia de tema.
+- **Ahorro de energía.** Con batería reduce los fotogramas, las partículas y los efectos de cristal. Puedes activarlo siempre o nunca.
+- **Si algo falla.** La vista se recupera sola si se cierra su proceso. En Personalizar puedes abrir el registro de errores, que no contiene títulos ni letras y no se envía.
 
 ## Datos y cobertura
 
 Para Spotify de escritorio, TodAps consulta artista y título en el [catálogo de Apple](https://developer.apple.com/library/archive/documentation/AudioVideo/Conceptual/iTuneSearchAPI/UnderstandingSearchResults.html). Busca una portada de hasta 3000 × 3000 píxeles y compara la imagen en el equipo con la miniatura de Windows. Si la candidata es diferente, es más pequeña o el servicio no responde, conserva la imagen original. La resolución indica el tamaño de la imagen recibida. El detalle también depende del archivo que publicó el sello.
 
-La sesión multimedia de Windows proporciona la posición, el título, el artista, el álbum y la portada cuando están disponibles. Para buscar letras se envían título, artista, álbum y duración a [LRCLIB](https://lrclib.net/). Puedes habilitar KuGou en Personalizar como segunda búsqueda por título, artista y duración. No se piden credenciales de Spotify. La disponibilidad y sincronización dependen de la grabación y del catálogo. Si solo hay tiempos de línea, los tiempos de palabra se estiman. Pulsa el crédito inferior para repetir la búsqueda. En los remixes se comprueban título, créditos y duración. Si faltan créditos de la remezcla en el catálogo, es posible que no haya letra disponible.
+La sesión multimedia de Windows proporciona la posición, el título, el artista, el álbum y la portada cuando están disponibles. Para buscar letras se envían título, artista, álbum y duración a [LRCLIB](https://lrclib.net/). Puedes habilitar KuGou en Personalizar como segunda búsqueda por título, artista y duración. No se piden credenciales de Spotify. La disponibilidad y sincronización dependen de la grabación y del catálogo. Si solo hay tiempos de línea, los tiempos de palabra se estiman. Las letras encontradas se guardan en %LOCALAPPDATA%\TodapsMusicLyrics\songs. Se conservan hasta 800 canciones y siempre las que hayas ajustado. En los remixes se comprueban título, créditos y duración. Si faltan créditos de la remezcla en el catálogo, es posible que no haya letra disponible.
 
 ## Investigación de diseño
 
@@ -57,4 +74,4 @@ El efecto visual es una implementación para Windows inspirada en Liquid Glass. 
 ## Compilación
 
 Con el SDK de .NET 10 para Windows, ejecuta `dotnet publish TodapsMusic.csproj -c Release -r win-x64 -o dist` en la carpeta del código fuente. El HTML usa el puente nativo del ejecutable. El argumento de desarrollo `--test` genera capturas y un informe en la carpeta de trabajo, consulta las fuentes de letras y cierra la instancia de prueba.
-Para generar el instalador después de publicar en dist, compila setup\Todaps.iss con Inno Setup 7. La carpeta instalador contendrá el archivo para distribuir.
+Para generar el instalador ejecuta `setup\Build-Release.ps1`. Prueba, publica, firma si indicas un certificado y deja el archivo en la carpeta instalador junto a su SHA-256.

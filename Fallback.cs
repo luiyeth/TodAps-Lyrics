@@ -26,6 +26,6 @@ static class Fallback {
  string raw=Encoding.UTF8.GetString(lyric.RootElement.GetProperty("content").GetBytesFromBase64());
  var doc=LrcDocument.Parse(raw);
  return doc!=null?new LyricsResult(LyricsState.Synced,doc,"KuGou"):null;
- }catch{return null;}
+ }catch(Exception e){LyricOverlay.Diagnostics.Log.Error("KuGou",e);return null;}
  }
 }

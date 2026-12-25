@@ -6,8 +6,9 @@
 <RuntimeIdentifier>win-x64</RuntimeIdentifier><SelfContained>true</SelfContained>
 <PublishSingleFile>true</PublishSingleFile><IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
 <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile><DebugType>none</DebugType>
-<RootNamespace>TodapsMusic</RootNamespace><AssemblyName>TodapsLyrics</AssemblyName><Product>TodAps Lyrics</Product><Title>TodAps Lyrics</Title><Company>TodAps</Company><Description>Letras sincronizadas para Windows</Description><Version>3.1.0</Version><ApplicationIcon>TodapsLyrics.ico</ApplicationIcon>
+<RootNamespace>TodapsMusic</RootNamespace><AssemblyName>TodapsLyrics</AssemblyName><Product>TodAps Lyrics</Product><Title>TodAps Lyrics</Title><Company>TodAps</Company><Description>Letras sincronizadas para Windows</Description><Version>3.2.0</Version><IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion><ApplicationIcon>TodapsLyrics.ico</ApplicationIcon>
 </PropertyGroup>
+<ItemGroup><Compile Remove="tests/**;setup/**" /></ItemGroup>
 <ItemGroup><PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4370.26" />
 <PackageReference Include="NAudio.Wasapi" Version="2.2.1" />
 <EmbeddedResource Include="TodapsMusic.html" /><EmbeddedResource Include="LICENSE-*.txt" /></ItemGroup>

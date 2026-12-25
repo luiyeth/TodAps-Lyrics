@@ -15,7 +15,12 @@ public sealed class LrcDocument
         @"\[(\d{1,3}):(\d{1,2})(?:[.:](\d{1,3}))?\]",
         RegexOptions.Compiled);
 
-    /// <summary>A <c>[offset:±ms]</c> tag shifts every timestamp by that many milliseconds.</summary>
+    private static readonly Regex InlineRegex = new(@"<(\d{1,3}):(\d{1,2})(?:[.:](\d{1,3}))?>", RegexOptions.Compiled);
+
+    /// <summary>
+    /// A positive <c>[offset:±ms]</c> makes the lyrics appear sooner, so it is subtracted
+    /// from every timestamp.
+    /// </summary>
     private static readonly Regex OffsetRegex = new(@"\[offset:\s*([+-]?\d+)\s*\]", RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
     private LrcDocument(IReadOnlyList<LyricLine> lines) => Lines = lines;
@@ -31,6 +36,13 @@ public sealed class LrcDocument
             .ToList();
 
         return ordered.Count == 0 ? null : new LrcDocument(ordered);
+    }
+
+    /// <summary>Restores saved lines exactly, blank pauses included, so word timings stay paired.</summary>
+    public static LrcDocument? FromTimed(IEnumerable<LyricLine> lines)
+    {
+        var all = lines.ToList();
+        return all.Count == 0 ? null : new LrcDocument(all);
     }
 
     public static LrcDocument? Parse(string? lrc)
@@ -61,21 +73,14 @@ public sealed class LrcDocument
             }
 
             var text = StampRegex.Replace(raw, string.Empty).Trim();
+            if (offset != TimeSpan.Zero)
+            {
+                text = InlineRegex.Replace(text, m => Inline(ReadStamp(m) - offset));
+            }
+
             foreach (Match stamp in stamps)
             {
-                var minutes = int.Parse(stamp.Groups[1].Value, CultureInfo.InvariantCulture);
-                var seconds = int.Parse(stamp.Groups[2].Value, CultureInfo.InvariantCulture);
-
-                var fractionMs = 0;
-                if (stamp.Groups[3].Success)
-                {
-                    var fraction = stamp.Groups[3].Value;
-                    // ".5" => 500ms, ".50" => 500ms, ".500" => 500ms
-                    fractionMs = int.Parse(fraction, CultureInfo.InvariantCulture) *
-                                 (fraction.Length == 1 ? 100 : fraction.Length == 2 ? 10 : 1);
-                }
-
-                var stampTime = TimeSpan.FromMinutes(minutes) + TimeSpan.FromSeconds(seconds) + TimeSpan.FromMilliseconds(fractionMs) + offset;
+                var stampTime = ReadStamp(stamp) - offset;
                 if (stampTime < TimeSpan.Zero)
                 {
                     stampTime = TimeSpan.Zero;
@@ -91,6 +96,28 @@ public sealed class LrcDocument
         }
 
         return new LrcDocument(lines.OrderBy(l => l.Time).ToList());
+    }
+
+    private static TimeSpan ReadStamp(Match stamp)
+    {
+        var fractionMs = 0;
+        if (stamp.Groups[3].Success)
+        {
+            var fraction = stamp.Groups[3].Value;
+            // ".5" => 500ms, ".50" => 500ms, ".500" => 500ms
+            fractionMs = int.Parse(fraction, CultureInfo.InvariantCulture) *
+                         (fraction.Length == 1 ? 100 : fraction.Length == 2 ? 10 : 1);
+        }
+
+        return TimeSpan.FromMinutes(int.Parse(stamp.Groups[1].Value, CultureInfo.InvariantCulture)) +
+               TimeSpan.FromSeconds(int.Parse(stamp.Groups[2].Value, CultureInfo.InvariantCulture)) +
+               TimeSpan.FromMilliseconds(fractionMs);
+    }
+
+    private static string Inline(TimeSpan time)
+    {
+        var ms = Math.Max(0, (long)time.TotalMilliseconds);
+        return string.Create(CultureInfo.InvariantCulture, $"<{ms / 60000:00}:{ms / 1000 % 60:00}.{ms % 1000:000}>");
     }
 
     /// <summary>The last non-empty line at or before <paramref name="position"/>.</summary>
